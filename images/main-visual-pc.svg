@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1440 900">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1920 900">
   <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
   <defs>
     <style>
@@ -46,7 +46,7 @@
       <stop offset="1" stop-color="#00648c"/>
     </linearGradient>
   </defs>
-  <g id="_レイヤー_1" data-name="レイヤー_1">
+  <g id="_レイヤー_1" data-name="レイヤー_1" transform="scale(1.333333 1)">
     <g>
       <rect class="st5" x="82.5" y="60.24" width="1275" height="782.31"/>
 <path class="st4" d="M1355,62.74v777.3H85V62.74h1270ZM1360,57.74H80v787.3h1280v-787.3h0Z"/>
@@ -98,7 +98,7 @@
       <line class="st0" x1="433.25" y1="550.67" x2="433.25" y2="505.5"/>
     </g>
   </g>
-  <g id="Bottom_row" transform="translate(0 225)">
+  <g id="Bottom_row" transform="translate(0 225) scale(1.333333 1)">
     <g>
       <rect class="st6" x="82.5" y="577.6" width="1275" height="39.94"/>
       <path class="st4" d="M1355,580.1v34.94H85v-34.94h1270ZM1360,575.1H80v44.94h1280v-44.94h0Z"/>
@@ -107,7 +107,7 @@
     <circle class="st4" cx="1299.13" cy="597.57" r="8.25"/>
     <circle class="st4" cx="1270.06" cy="597.57" r="8.25"/>
   </g>
-  <g id="Upper_row">
+  <g id="Upper_row" transform="scale(1.333333 1)">
     <g>
       <g>
         <rect class="st6" x="82.5" y="57.46" width="1275" height="48.69"/>
