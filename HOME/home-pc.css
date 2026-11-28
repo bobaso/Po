@@ -11,10 +11,10 @@
 
     width: min(
         100vw,
-        calc(100vh * 1440 / 900)
+        calc(100vh * 1920 / 900)
     );
 
-    aspect-ratio: 1440 / 900;
+    aspect-ratio: 1920 / 900;
 
     transform: translate(-50%, -50%);
 
