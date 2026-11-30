@@ -5,13 +5,12 @@
 
 .visual-area {
     position: fixed;
-
     top: 50%;
     left: 50%;
 
     width: min(
-        100vw,
-        calc(100vh * 1920 / 1000)
+        90vw,
+        calc(90vh * 1920 / 1000)
     );
 
     aspect-ratio: 1920 / 1000;
