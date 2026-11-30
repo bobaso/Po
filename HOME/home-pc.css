@@ -77,6 +77,7 @@
 
 /* =========================================
    PC版 新しいボタン
+   基準サイズ：1920 × 1000
 ========================================= */
 
 .main-visual-button {
@@ -95,18 +96,18 @@
 /* ボタン01：WORK */
 
 .button01 {
-    left: 42px;
-    top: 231px;
-    width: 400px;
-    height: 130px;
+    left: 2.1875%;
+    top: 23.1%;
+    width: 20.8333%;
+    height: 13%;
 }
 
 
 /* ボタン02：PROFILE */
 
 .button02 {
-    left: 42px;
-    top: 390px;
-    width: 400px;
-    height: 130px;
+    left: 2.1875%;
+    top: 39%;
+    width: 20.8333%;
+    height: 13%;
 }
