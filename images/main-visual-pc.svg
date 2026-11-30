@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1920 1000">
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #294089;
+      }
+
+      .st1 {
+        fill: #3cc8d7;
+      }
+
+      .st2, .st3 {
+        fill: #fff;
+      }
+
+      .st3, .st4 {
+        stroke: #3cc8d7;
+        stroke-miterlimit: 10;
+        stroke-width: 5px;
+      }
+
+      .st4 {
+        fill: none;
+      }
+
+      .st5 {
+        fill: #008296;
+      }
+
+      .st6 {
+        fill: url(#_名称未設定グラデーション);
+      }
+    </style>
+        <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="960" y1="226.15" x2="960" y2="1215.67" gradientTransform="translate(0 1223) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset=".16" stop-color="#004f8c"/>
+      <stop offset="1" stop-color="#00648c"/>
+    </linearGradient>
+
+    <!-- 白いバーの表示範囲を左から右へ広げる -->
+    <clipPath id="barReveal" clipPathUnits="userSpaceOnUse">
+      <rect x="524.33" y="858.69" width="0" height="50">
+        <animate
+          attributeName="width"
+          from="0"
+          to="894.68"
+          dur="8s"
+          repeatCount="indefinite"
+        />
+      </rect>
+    </clipPath>
+
+  </defs>
+  <g id="_レイヤー_1">
+    <g id="_レイヤー_11">
+      <g>
+        <rect class="st6" x="3.75" y="7.33" width="1912.5" height="989.52"/>
+        <path class="st1" d="M1912.5,10.49v983.18H7.5V10.49h1905ZM1920,4.17H0v995.83h1920V4.17h0Z"/>
+      </g>
+      <rect class="st3" x="477.53" y="87.37" width="988.5" height="736.85"/>
+      <rect class="st4" x="7.27" y="87.37" width="470.37" height="855.78"/>
+      <rect class="st4" x="1465.89" y="87.37" width="447.05" height="855.78"/>
+    </g>
+    <g id="_レイヤー_2">
+      <g id="Bottom_row">
+        <g>
+          <rect class="st5" x="3.75" y="936.34" width="1912.5" height="59.91"/>
+          <path class="st1" d="M1912.5,940.09v52.41H7.5v-52.41h1905ZM1920,932.59H0v67.41h1920v-67.41h0Z"/>
+        </g>
+        <circle class="st1" cx="1872.3" cy="966.3" r="12.38"/>
+        <circle class="st1" cx="1828.7" cy="966.3" r="12.37"/>
+        <circle class="st1" cx="1785.09" cy="966.3" r="12.38"/>
+      </g>
+    </g>
+    <g id="_レイヤー_3">
+      <g id="Upper_row">
+        <g>
+          <g>
+            <rect class="st5" x="3.75" y="3.75" width="1912.5" height="73.03"/>
+            <path class="st1" d="M1912.5,7.5v65.55H7.5V7.5h1905ZM1920,0H0v80.55h1920V0h0Z"/>
+          </g>
+          <path class="st0" d="M48.67,24.25l-18.5,32.04c-1.15,2,.29,4.5,2.6,4.5h36.99c2.31,0,3.75-2.5,2.59-4.5l-18.5-32.04c-1.15-2-4.04-2-5.19,0h.01Z"/>
+          <path class="st0" d="M161.55,24.25l-18.5,32.04c-1.16,2,.29,4.5,2.59,4.5h36.99c2.31,0,3.75-2.5,2.59-4.5l-18.5-32.04c-1.16-2-4.04-2-5.19,0h.02Z"/>
+          <path class="st0" d="M110.31,56.28l18.5-32.04c1.16-2-.29-4.5-2.59-4.5h-36.99c-2.31,0-3.75,2.5-2.59,4.5l18.5,32.04c1.16,2,4.04,2,5.19,0h-.02Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+    <g id="_レイヤー_21" data-name="レイヤー_2">
+    <g id="_レイヤー_4" clip-path="url(#barReveal)">
+      <g>
+        <rect class="st2" x="1385.88" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1407.97" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1363.78" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1341.69" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1319.6" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1297.51" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1275.42" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1253.33" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1231.24" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1209.15" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1187.06" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1164.97" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1142.87" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1120.78" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1098.69" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1076.6" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1054.51" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="1032.42" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="1010.33" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="988.24" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="966.15" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="944.06" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="921.97" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="899.88" y="858.69" width="11.04" height="50"/>
+        <rect class="st2" x="877.78" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="855.69" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="833.6" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="811.51" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="789.42" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="767.33" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="745.24" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="723.15" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="701.06" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="678.97" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="656.88" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="634.78" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="612.69" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="590.6" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="568.51" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="546.42" y="858.69" width="11.05" height="50"/>
+        <rect class="st2" x="524.33" y="858.69" width="11.05" height="50"/>
+      </g>
+    </g>
+  </g>
+</svg>
