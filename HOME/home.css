@@ -842,3 +842,15 @@ background-image:
     cursor: pointer;
 }
 
+/* =========================================
+   スマホ版 screen-object01-text
+   配置・サイズ
+========================================= */
+
+.screen-object01-text {
+    left: 37.5%;
+    top: 38.0741%;
+
+    width: 21.3194%;
+    height: 8.2963%;
+}
