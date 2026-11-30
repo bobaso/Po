@@ -48,19 +48,9 @@
 
 /* =========================================
    PC版 screen-object01
-   画像ズームアウト調整
+   画像表示調整
 ========================================= */
 
 .screen-object01-image {
-    transform: scale(1.15);
-}
-
-@keyframes screenObject01ZoomOut {
-    from {
-        transform: scale(1.15);
-    }
-
-    to {
-        transform: scale(1);
-    }
+    object-fit: cover;
 }
