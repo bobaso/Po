@@ -54,3 +54,23 @@
 .screen-object01-image {
     object-fit: cover;
 }
+
+/* =========================================
+   screen-object01-text
+   画像配置
+========================================= */
+
+.screen-object01-text {
+    position: absolute;
+
+    left: 40.8333%;
+    top: 42.1%;
+
+    width: auto;
+    height: auto;
+
+    display: block;
+
+    z-index: 6;
+    pointer-events: none;
+}
