@@ -848,9 +848,16 @@ background-image:
 ========================================= */
 
 .screen-object01-text {
+    position: absolute;
+
     left: 37.5%;
     top: 38.0741%;
 
     width: 21.3194%;
     height: 8.2963%;
+
+    z-index: 6;
+
+    display: block;
+    pointer-events: none;
 }
