@@ -33,3 +33,16 @@
 
     object-fit: fill;
 }
+
+.screen-object01 {
+    position: absolute;
+
+    left: 25%;
+    top: 8.9%;
+
+    width: 51.1458%;
+    height: 73.1%;
+
+    overflow: hidden;
+    z-index: 5;
+}
