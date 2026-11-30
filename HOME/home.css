@@ -808,3 +808,38 @@ background-image:
     display: block;
     pointer-events: none;
 }
+
+/* =========================================
+   スマホ版 新しいボタン
+   基準サイズ：1440 × 675
+========================================= */
+
+.main-visual-button {
+    position: absolute;
+    display: block;
+    z-index: 6;
+}
+
+.main-visual-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* ボタン01：WORK */
+
+.button01 {
+    left: 7.5%;
+    top: 27.5556%;
+    width: 13.4722%;
+}
+
+
+/* ボタン02：PROFILE */
+
+.button02 {
+    left: 7.5%;
+    top: 39.1111%;
+    width: 13.4722%;
+}
