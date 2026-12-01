@@ -111,3 +111,16 @@
     width: 20.8333%;
     height: 13%;
 }
+/* =========================================
+   SVGオブジェクト01
+========================================= */
+
+.main-visual-object01 {
+    position: absolute;
+    left: 8.3854%;
+    top: 14.4%;
+    width: 8.4375%;
+    height: 6.6%;
+    display: block;
+    z-index: 2;
+}
