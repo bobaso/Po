@@ -18,18 +18,32 @@
       .st3 {
         fill: #008296;
       }
-      /* ホバー時の色変更 */
+            /* ホバー時の色変更 */
       .hover-fill {
         fill: #3cc8d7;
-        clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
-        transition: clip-path 0.5s ease;
+        clip-path: url(#hover-clip);
       }
 
-      svg:hover .hover-fill {
-        clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+      #hover-clip-rect {
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+      }
+
+      svg:hover #hover-clip-rect {
+        transform: scaleX(1);
       }
       
     </style>
+        <clipPath id="hover-clip">
+      <rect
+        id="hover-clip-rect"
+        x="5"
+        y="5"
+        width="390"
+        height="120"
+      />
+    </clipPath>
   </defs>
   <g id="_レイヤー_1">
     <polygon class="st1" points="0 0 0 89.02 41.65 130 400 130 400 40.98 358.35 0 0 0"/>
