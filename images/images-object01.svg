@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 155.78 41.69">
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        isolation: isolate;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g class="st0">
+    <g class="st0">
+      <path class="st1" d="M0,0h7.62l13.94,33.47L35.5,0h7.62v41.69h-6.19V11.08h-.24l-12.69,30.61h-4.88L6.37,11.08h-.18v30.61H0V0Z"/>
+      <path class="st1" d="M50.02,0h27.1v5.42h-20.9v12.51h19.12v4.94h-19.12v13.4h21.5v5.42h-27.69V0Z"/>
+      <path class="st1" d="M82.89,0h6.67l20.37,31.98h.18V0h6.19v41.69h-6.91l-20.19-31.68h-.12v31.68h-6.19V0Z"/>
+      <path class="st1" d="M122.97,25.91V0h6.19v25.49c0,7.38,3.81,11.38,10.18,11.38s10.18-3.99,10.18-11.38V0h6.25v25.91c0,10.72-6.55,16.38-16.44,16.38s-16.38-5.66-16.38-16.38Z"/>
+    </g>
+  </g>
+</svg>
