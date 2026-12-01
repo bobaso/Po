@@ -59,15 +59,11 @@
 
 .screen-object01-text {
     position: absolute;
-
-    left: 40.8333%;
-    top: 42.1%;
-
+    left: 50.7292%;
+    top: 43.4%;
     width: 19.4271%;
     height: 6.9%;
-
     z-index: 6;
-
     display: block;
     pointer-events: none;
 }
