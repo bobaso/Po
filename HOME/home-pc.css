@@ -115,3 +115,13 @@
     width: 6.8229%;
     height: 5.3%;
 }
+
+.main-visual-text01 {
+    position: absolute;
+    left: 11.1979%;
+    top: 1.9%;
+    width: 9.9479%;
+    height: 4.1%;
+    display: block;
+    z-index: 6;
+}
