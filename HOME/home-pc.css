@@ -237,6 +237,7 @@
 }
 
 
+
 /* =========================================
    PROFILEボタン：ホバー色・タイピング
 ========================================= */
@@ -254,9 +255,16 @@
     }
 }
 
-/* 元のPROFILE文字は非表示 */
+/* 元のPROFILE文字：通常時は表示 */
 .button02 #_x30_4_x5F_Profile_x5F_TEXT {
-    display: none;
+    display: inline;
+}
+
+/* ホバー時は元の文字を隠す */
+@media (hover: hover) and (pointer: fine) {
+    .button02:hover #_x30_4_x5F_Profile_x5F_TEXT {
+        display: none;
+    }
 }
 
 /* タイピング文字：初期状態は非表示 */
@@ -290,17 +298,8 @@
     0%, 49% {
         opacity: 1;
     }
+
     50%, 100% {
         opacity: 0;
     }
-
-   /* 通常時は元のPROFILE文字を表示 */
-.button02 #_x30_4_x5F_Profile_x5F_TEXT {
-    display: inline;
-}
-
-/* ホバー時は元の文字を隠す */
-.button02:hover #_x30_4_x5F_Profile_x5F_TEXT {
-    display: none;
-}
 }
