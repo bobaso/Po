@@ -523,8 +523,9 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+
 /* =========================================
-   WORKボタン：「作品一覧」タイピングアニメーション
+   WORKボタン：タイピングアニメーション
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -533,90 +534,77 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!button) return;
 
-    // PCのマウス操作のみ
-    const isPC = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    ).matches;
+    const typingText = button.querySelector("#typing-text tspan");
+    const cursor = button.querySelector("#typing-cursor");
 
-    if (!isPC) return;
+    if (!typingText || !cursor) return;
 
-    // 4文字のパスを取得
-    const typingChars = [
-        button.querySelector("#typing-char-1"),
-        button.querySelector("#typing-char-2"),
-        button.querySelector("#typing-char-3"),
-        button.querySelector("#typing-char-4")
-    ];
+    const message = ["作", "品", "一", "覧"];
 
-    // カーソルを取得
-    const cursor = button.querySelector(
-        "#_x30_6_x5F_TYPING_x5F_CURSOR"
-    );
+    let typingTimer = null;
+    let currentIndex = 0;
 
-    if (typingChars.some(char => !char) || !cursor) {
-        return;
+    // カーソル位置を文字の末尾に合わせる
+    function updateCursorPosition() {
+
+        const textWidth = typingText.getComputedTextLength();
+
+        cursor.setAttribute(
+            "x",
+            140.68 + textWidth + 5
+        );
     }
 
-    let typingTimers = [];
-
-    // タイマーをすべて解除
-    function clearTypingTimers() {
-
-        typingTimers.forEach(function (timer) {
-            clearTimeout(timer);
-        });
-
-        typingTimers = [];
-    }
-
-    // 文字とカーソルを初期状態に戻す
-    function resetTyping() {
-
-        clearTypingTimers();
-
-        typingChars.forEach(function (char) {
-            char.classList.remove("is-visible");
-        });
-
-        cursor.classList.remove("is-visible");
-    }
-
-    // ホバー時のタイピング開始
+    // 文字入力開始
     function startTyping() {
 
-        resetTyping();
+        clearTimeout(typingTimer);
 
-        const startDelay = 250;
-        const characterDelay = 180;
+        typingText.textContent = "";
 
-        typingChars.forEach(function (char, index) {
+        currentIndex = 0;
 
-            const timer = setTimeout(function () {
+        cursor.classList.remove("is-visible");
 
-                char.classList.add("is-visible");
+        cursor.setAttribute("x", "145.68");
 
-            }, startDelay + characterDelay * index);
+        typingTimer = setTimeout(function typeNext() {
 
-            typingTimers.push(timer);
+            if (currentIndex < message.length) {
 
-        });
+                typingText.textContent += message[currentIndex];
 
-        // 4文字目の表示後にカーソルを点滅
-        const cursorTimer = setTimeout(function () {
+                currentIndex++;
 
-            cursor.classList.add("is-visible");
+                updateCursorPosition();
 
-        }, startDelay + characterDelay * typingChars.length);
+                typingTimer = setTimeout(typeNext, 180);
 
-        typingTimers.push(cursorTimer);
+            } else {
+
+                cursor.classList.add("is-visible");
+
+            }
+
+        }, 250);
     }
 
-    // マウスを乗せたとき
+    // マウスを離したとき
+    function resetTyping() {
+
+        clearTimeout(typingTimer);
+
+        typingText.textContent = "";
+
+        currentIndex = 0;
+
+        cursor.classList.remove("is-visible");
+
+        cursor.setAttribute("x", "340");
+    }
+
     button.addEventListener("mouseenter", startTyping);
 
-    // マウスを離したとき
     button.addEventListener("mouseleave", resetTyping);
 
 });
-
-
