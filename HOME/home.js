@@ -591,8 +591,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         resetTyping();
 
-        const startDelay = 250;
-        const characterDelay = 180;
+        const startDelay = 150;
+        const characterDelay = 100;
 
         typingChars.forEach(function (char, index) {
 
