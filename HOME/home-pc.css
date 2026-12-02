@@ -168,3 +168,50 @@
     }
 }
 
+/* =========================================
+   WORKボタン：タイピングアニメーション
+========================================= */
+
+/* WORKの文字 */
+
+.button01 #text2 {
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+/* 作品一覧の文字 */
+
+.button01 #text1 {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* ホバー時：WORKを消す */
+
+.button01:hover #text2 {
+    opacity: 0;
+}
+
+/* ホバー時：作品一覧を表示 */
+
+.button01:hover #text1 {
+    opacity: 1;
+}
+
+/* カーソル */
+
+.button01 #typing-cursor {
+    opacity: 0;
+}
+
+/* ホバー時のカーソル点滅 */
+
+.button01:hover #typing-cursor {
+    animation: typingCursorBlink 0.6s steps(2, start) infinite;
+}
+
+@keyframes typingCursorBlink {
+    to {
+        visibility: hidden;
+    }
+}
