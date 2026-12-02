@@ -724,27 +724,27 @@ background-image:
 }
 
 /* =========================================
-   スマホ版 screen-object01-text
-   配置・サイズ
-   基準サイズ：1440 × 675
+   screen-object01-text
+   スクロールオブジェクトの中央に配置
 ========================================= */
 
 .screen-object01-text {
     position: absolute;
 
-    left: 67.6389%;
-    top: 64.2963%;
+    left: 59.4444%;
+    top: 47.6296%;
 
     width: 25.9674%;
     height: auto;
 
+    transform: translate(-50%, -50%);
+
     display: block;
 
-    z-index: 6;
+    z-index: 11;
 
     pointer-events: none;
 }
-
 /* =========================================
    スマホ版 新しいボタン
    基準サイズ：1440 × 675
