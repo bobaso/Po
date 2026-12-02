@@ -771,3 +771,43 @@ background-image:
     top: 39.1111%;
     width: 15%;
 }
+
+
+/* =========================================
+   スマホ版：ボタンのタップアニメーション
+========================================= */
+
+.button01 svg,
+.button02 svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 通常時：色を隠す */
+
+.button01 .hover-fill,
+.button02 .hover-fill {
+    fill: #3cc8d7;
+
+    clip-path: polygon(
+        -200% 0,
+        -20% 0,
+        -40% 100%,
+        -200% 100%
+    );
+
+    transition: clip-path 0.5s ease;
+}
+
+/* タップ時：左から右へ色を広げる */
+
+.button01.is-active .hover-fill,
+.button02.is-active .hover-fill {
+    clip-path: polygon(
+        -200% 0,
+        120% 0,
+        100% 100%,
+        -200% 100%
+    );
+}
