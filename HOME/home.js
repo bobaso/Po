@@ -533,25 +533,41 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!button) return;
 
     const typingText = button.querySelector("#typing-text tspan");
+    const cursor = button.querySelector("#typing-cursor");
 
-    if (!typingText) return;
+    if (!typingText || !cursor) return;
 
     const message = ["作", "品", "一", "覧"];
 
     let typingTimer = null;
     let currentIndex = 0;
 
-    // タイピング開始
+    // カーソル位置を文字の末尾に合わせる
+    function updateCursorPosition() {
+
+        const textElement = button.querySelector("#typing-text");
+
+        const textWidth = typingText.getComputedTextLength();
+
+        cursor.setAttribute(
+            "x",
+            140.68 + textWidth + 5
+        );
+
+    }
+
+    // 文字入力開始
     function startTyping() {
 
-        // 以前のタイマーを停止
         clearTimeout(typingTimer);
 
-        // 文字をリセット
         typingText.textContent = "";
         currentIndex = 0;
 
-        // WORKが消える時間を待ってから開始
+        cursor.classList.remove("is-visible");
+
+        cursor.setAttribute("x", "145.68");
+
         typingTimer = setTimeout(function typeNext() {
 
             if (currentIndex < message.length) {
@@ -560,30 +576,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 currentIndex++;
 
+                updateCursorPosition();
+
                 typingTimer = setTimeout(typeNext, 180);
+
+            } else {
+
+                cursor.classList.add("is-visible");
 
             }
 
         }, 250);
+
     }
 
-    // タイピング終了・リセット
+    // マウスを離したとき
     function resetTyping() {
 
         clearTimeout(typingTimer);
 
         typingText.textContent = "";
+
         currentIndex = 0;
+
+        cursor.classList.remove("is-visible");
+
+        cursor.setAttribute("x", "340");
+
     }
 
-    // マウスを乗せたとき
-    button.addEventListener("mouseenter", function () {
-        startTyping();
-    });
+    button.addEventListener("mouseenter", startTyping);
 
-    // マウスを外したとき
-    button.addEventListener("mouseleave", function () {
-        resetTyping();
-    });
+    button.addEventListener("mouseleave", resetTyping);
 
 });
+
