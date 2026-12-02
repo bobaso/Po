@@ -726,6 +726,7 @@ background-image:
 /* =========================================
    スマホ版 screen-object01-text
    配置・サイズ
+   基準サイズ：1440 × 675
 ========================================= */
 
 .screen-object01-text {
@@ -734,12 +735,13 @@ background-image:
     left: 67.6389%;
     top: 64.2963%;
 
-    width: 25.9028%;
-    height: 10.2222%;
+    width: 25.9674%;
+    height: auto;
+
+    display: block;
 
     z-index: 6;
 
-    display: block;
     pointer-events: none;
 }
 
