@@ -863,6 +863,16 @@ background-image:
     animation: commonButtonCursorBlink 0.7s steps(1) infinite;
 }
 
+/* PROFILE：通常時の文字を表示 */
+.button02 #_x30_4_x5F_Profile_x5F_TEXT {
+    display: inline !important;
+    opacity: 1;
+}
+
+/* PROFILE：アニメーション中は通常文字を隠す */
+.button02.is-active #_x30_4_x5F_Profile_x5F_TEXT {
+    opacity: 0;
+}
 @keyframes commonButtonCursorBlink {
     0%, 49% {
         opacity: 1;
