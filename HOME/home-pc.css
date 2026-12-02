@@ -293,4 +293,14 @@
     50%, 100% {
         opacity: 0;
     }
+
+   /* 通常時は元のPROFILE文字を表示 */
+.button02 #_x30_4_x5F_Profile_x5F_TEXT {
+    display: inline;
+}
+
+/* ホバー時は元の文字を隠す */
+.button02:hover #_x30_4_x5F_Profile_x5F_TEXT {
+    display: none;
+}
 }
