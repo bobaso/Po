@@ -521,3 +521,69 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+/* =========================================
+   WORKボタン：タイピングアニメーション
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const button = document.querySelector(".button01");
+
+    if (!button) return;
+
+    const typingText = button.querySelector("#typing-text tspan");
+
+    if (!typingText) return;
+
+    const message = ["作", "品", "一", "覧"];
+
+    let typingTimer = null;
+    let currentIndex = 0;
+
+    // タイピング開始
+    function startTyping() {
+
+        // 以前のタイマーを停止
+        clearTimeout(typingTimer);
+
+        // 文字をリセット
+        typingText.textContent = "";
+        currentIndex = 0;
+
+        // WORKが消える時間を待ってから開始
+        typingTimer = setTimeout(function typeNext() {
+
+            if (currentIndex < message.length) {
+
+                typingText.textContent += message[currentIndex];
+
+                currentIndex++;
+
+                typingTimer = setTimeout(typeNext, 180);
+
+            }
+
+        }, 250);
+    }
+
+    // タイピング終了・リセット
+    function resetTyping() {
+
+        clearTimeout(typingTimer);
+
+        typingText.textContent = "";
+        currentIndex = 0;
+    }
+
+    // マウスを乗せたとき
+    button.addEventListener("mouseenter", function () {
+        startTyping();
+    });
+
+    // マウスを外したとき
+    button.addEventListener("mouseleave", function () {
+        resetTyping();
+    });
+
+});
