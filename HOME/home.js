@@ -482,8 +482,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+
 /* =========================================
-   スマホ版：ボタンのタップアニメーション
+   WORK・PROFILE共通
+   PC：ホバー / スマホ：タップ
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -492,232 +494,127 @@ document.addEventListener("DOMContentLoaded", function () {
         ".main-visual-button.button01, .main-visual-button.button02"
     );
 
+    const isPC = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
     buttons.forEach(function (button) {
 
-        button.addEventListener("click", function (event) {
+        const typingChars = [
+            button.querySelector("#typing-char-1"),
+            button.querySelector("#typing-char-2"),
+            button.querySelector("#typing-char-3"),
+            button.querySelector("#typing-char-4")
+        ];
 
-            // PCでは既存のリンク動作を維持
-            if (window.matchMedia(
-                "(hover: hover) and (pointer: fine)"
-            ).matches) {
-                return;
-            }
+        const cursor = button.querySelector(
+            "#_x30_6_x5F_TYPING_x5F_CURSOR"
+        );
 
-            // タップ時のページ遷移を一旦停止
-            event.preventDefault();
+        if (typingChars.some(char => !char) || !cursor) {
+            console.log("Button typing elements not found");
+            return;
+        }
 
-            // アニメーション開始
+        let typingTimers = [];
+        let navigationTimer = null;
+
+        // タイマーを停止
+        function clearTypingTimers() {
+
+            typingTimers.forEach(function (timer) {
+                clearTimeout(timer);
+            });
+
+            typingTimers = [];
+
+        }
+
+        // 通常状態に戻す
+        function resetTyping() {
+
+            clearTypingTimers();
+
+            button.classList.remove("is-active");
+
+            typingChars.forEach(function (char) {
+                char.classList.remove("is-visible");
+            });
+
+            cursor.classList.remove("is-visible");
+
+        }
+
+        // タイピング開始
+        function startTyping() {
+
+            clearTypingTimers();
+
             button.classList.add("is-active");
 
-            // アニメーション完了後にページ遷移
-            setTimeout(function () {
+            typingChars.forEach(function (char) {
+                char.classList.remove("is-visible");
+            });
 
-                window.location.href = button.href;
+            cursor.classList.remove("is-visible");
 
-            }, 550);
+            const startDelay = 200;
+            const characterDelay = 140;
 
-        });
+            typingChars.forEach(function (char, index) {
+
+                const timer = setTimeout(function () {
+                    char.classList.add("is-visible");
+                }, startDelay + characterDelay * index);
+
+                typingTimers.push(timer);
+
+            });
+
+            // 全文字表示後にカーソルを表示
+            const cursorTimer = setTimeout(function () {
+
+                cursor.classList.add("is-visible");
+
+            }, startDelay + characterDelay * typingChars.length);
+
+            typingTimers.push(cursorTimer);
+
+        }
+
+        // PC：マウスホバー
+        if (isPC) {
+
+            button.addEventListener("mouseenter", startTyping);
+
+            button.addEventListener("mouseleave", resetTyping);
+
+        }
+
+        // スマホ：タップ
+        else {
+
+            button.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                clearTimeout(navigationTimer);
+
+                startTyping();
+
+                // タイピング完了後にページ遷移
+                navigationTimer = setTimeout(function () {
+
+                    window.location.href = button.href;
+
+                }, 900);
+
+            });
+
+        }
 
     });
 
 });
 
 
-
-
-/* =========================================
-   WORKボタン：タイピングアニメーション
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const button = document.querySelector(".button01");
-
-    if (!button) return;
-
-    // PCのみ実行
-    const isPC = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    ).matches;
-
-    if (!isPC) return;
-
-    // 新しいSVGの文字パーツを取得
-    const typingChars = [
-        button.querySelector("#typing-char-1"),
-        button.querySelector("#typing-char-2"),
-        button.querySelector("#typing-char-3"),
-        button.querySelector("#typing-char-4")
-    ];
-
-    // 新しいSVGのカーソルグループを取得
-    const cursor = button.querySelector(
-        "#_x30_6_x5F_TYPING_x5F_CURSOR"
-    );
-
-    if (typingChars.some(char => !char) || !cursor) {
-        console.log("WORK typing elements not found");
-        return;
-    }
-
-    let typingTimers = [];
-
-    // タイマーを停止
-    function clearTypingTimers() {
-
-        typingTimers.forEach(function (timer) {
-            clearTimeout(timer);
-        });
-
-        typingTimers = [];
-
-    }
-
-    // 表示をリセット
-    function resetTyping() {
-
-        clearTypingTimers();
-
-        typingChars.forEach(function (char) {
-            char.classList.remove("is-visible");
-        });
-
-        cursor.classList.remove("is-visible");
-
-    }
-
-    // タイピング開始
-    function startTyping() {
-
-        resetTyping();
-
-        const startDelay = 200;
-        const characterDelay = 140;
-
-        typingChars.forEach(function (char, index) {
-
-            const timer = setTimeout(function () {
-
-                char.classList.add("is-visible");
-
-            }, startDelay + characterDelay * index);
-
-            typingTimers.push(timer);
-
-        });
-
-        // 全文字表示後にカーソルを表示
-        const cursorTimer = setTimeout(function () {
-
-            cursor.classList.add("is-visible");
-
-        }, startDelay + characterDelay * typingChars.length);
-
-        typingTimers.push(cursorTimer);
-
-    }
-
-    button.addEventListener("mouseenter", startTyping);
-
-    button.addEventListener("mouseleave", resetTyping);
-
-});
-
-
-/* =========================================
-   PROFILEボタン：タイピングアニメーション
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const button = document.querySelector(".button02");
-
-    if (!button) return;
-
-    // PCのみ実行
-    const isPC = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    ).matches;
-
-    if (!isPC) return;
-
-    // 新しいSVGの文字パーツを取得
-    const typingChars = [
-        button.querySelector("#typing-char-1"),
-        button.querySelector("#typing-char-2"),
-        button.querySelector("#typing-char-3"),
-        button.querySelector("#typing-char-4")
-    ];
-
-    // 新しいSVGのカーソルグループを取得
-    const cursor = button.querySelector(
-        "#_x30_6_x5F_TYPING_x5F_CURSOR"
-    );
-
-    if (typingChars.some(char => !char) || !cursor) {
-        console.log("PROFILE typing elements not found");
-        return;
-    }
-
-    let typingTimers = [];
-
-    // タイマーを停止
-    function clearTypingTimers() {
-
-        typingTimers.forEach(function (timer) {
-            clearTimeout(timer);
-        });
-
-        typingTimers = [];
-
-    }
-
-    // 表示をリセット
-    function resetTyping() {
-
-        clearTypingTimers();
-
-        typingChars.forEach(function (char) {
-            char.classList.remove("is-visible");
-        });
-
-        cursor.classList.remove("is-visible");
-
-    }
-
-    // タイピング開始
-    function startTyping() {
-
-        resetTyping();
-
-        const startDelay = 200;
-        const characterDelay = 140;
-
-        typingChars.forEach(function (char, index) {
-
-            const timer = setTimeout(function () {
-
-                char.classList.add("is-visible");
-
-            }, startDelay + characterDelay * index);
-
-            typingTimers.push(timer);
-
-        });
-
-        // 全文字表示後にカーソルを表示
-        const cursorTimer = setTimeout(function () {
-
-            cursor.classList.add("is-visible");
-
-        }, startDelay + characterDelay * typingChars.length);
-
-        typingTimers.push(cursorTimer);
-
-    }
-
-    button.addEventListener("mouseenter", startTyping);
-
-    button.addEventListener("mouseleave", resetTyping);
-
-});
