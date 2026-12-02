@@ -33,10 +33,24 @@
         fill: url(#_名称未設定グラデーション);
       }
     </style>
-    <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="720" y1="58.45" x2="720" y2="615.76" gradientTransform="translate(0 676) scale(1 -1)" gradientUnits="userSpaceOnUse">
+        <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="720" y1="58.45" x2="720" y2="615.76" gradientTransform="translate(0 676) scale(1 -1)" gradientUnits="userSpaceOnUse">
       <stop offset=".16" stop-color="#004f8c"/>
       <stop offset="1" stop-color="#00648c"/>
     </linearGradient>
+
+    <!-- 白いプログレスバーのアニメーション -->
+    <clipPath id="progress-clip" clipPathUnits="userSpaceOnUse">
+      <rect x="391.66" y="536.78" width="0" height="25.67">
+        <animate
+          attributeName="width"
+          from="0"
+          to="459.31"
+          dur="8s"
+          repeatCount="indefinite"
+        />
+      </rect>
+    </clipPath>
+
   </defs>
   <g id="_レイヤー_1" data-name="レイヤー_1">
     <rect class="st6" x="82.5" y="60.24" width="1275" height="557.31"/>
@@ -65,16 +79,62 @@
       </g>
     </g>
   </g>
-  <g id="_レイヤー_2" data-name="レイヤー_2">
+    <g id="_レイヤー_2" data-name="レイヤー_2">
     <g id="_レイヤー_21">
-      <polygon class="st5" points="965.45 536.78 907.69 536.78 907.69 562.45 965.45 562.45 982.43 536.78 965.45 536.78"/>
-      <polygon class="st5" points="1088.02 536.78 1030.26 536.78 1013.29 562.45 1030.26 562.45 1088.02 562.45 1105 536.78 1088.02 536.78"/>
-      <polygon class="st1" points="1210.59 536.78 1152.83 536.78 1135.86 562.45 1152.83 562.45 1210.59 562.45 1227.57 536.78 1210.59 536.78"/>
-      <polygon class="st5" points="1275.4 536.78 1258.43 562.45 1275.4 562.45 1333.16 562.45 1333.16 536.78 1275.4 536.78"/>
+
+      <!-- 画像01 -->
+      <polygon fill="#008296" points="965.45 536.78 907.69 536.78 907.69 562.45 965.45 562.45 982.43 536.78 965.45 536.78">
+        <animate
+          attributeName="fill"
+          values="#3cc8d7;#008296;#008296;#008296;#3cc8d7"
+          keyTimes="0;0.25;0.5;0.75;1"
+          calcMode="discrete"
+          dur="32s"
+          repeatCount="indefinite"
+        />
+      </polygon>
+
+      <!-- 画像02 -->
+      <polygon fill="#008296" points="1088.02 536.78 1030.26 536.78 1013.29 562.45 1030.26 562.45 1088.02 562.45 1105 536.78 1088.02 536.78">
+        <animate
+          attributeName="fill"
+          values="#008296;#3cc8d7;#008296;#008296;#008296"
+          keyTimes="0;0.25;0.5;0.75;1"
+          calcMode="discrete"
+          dur="32s"
+          repeatCount="indefinite"
+        />
+      </polygon>
+
+      <!-- 画像03 -->
+      <polygon fill="#008296" points="1210.59 536.78 1152.83 536.78 1135.86 562.45 1152.83 562.45 1210.59 562.45 1227.57 536.78 1210.59 536.78">
+        <animate
+          attributeName="fill"
+          values="#008296;#008296;#3cc8d7;#008296;#008296"
+          keyTimes="0;0.25;0.5;0.75;1"
+          calcMode="discrete"
+          dur="32s"
+          repeatCount="indefinite"
+        />
+      </polygon>
+
+      <!-- 画像04 -->
+      <polygon fill="#008296" points="1275.4 536.78 1258.43 562.45 1275.4 562.45 1333.16 562.45 1333.16 536.78 1275.4 536.78">
+        <animate
+          attributeName="fill"
+          values="#008296;#008296;#008296;#3cc8d7;#008296"
+          keyTimes="0;0.25;0.5;0.75;1"
+          calcMode="discrete"
+          dur="32s"
+          repeatCount="indefinite"
+        />
+      </polygon>
+
     </g>
   </g>
-  <g id="_レイヤー_3" data-name="レイヤー_3">
-    <g id="_レイヤー_31">
+  </g>
+    <g id="_レイヤー_3" data-name="レイヤー_3">
+    <g id="_レイヤー_31" clip-path="url(#progress-clip)">
       <g id="_レイヤー_4">
         <g>
           <rect class="st2" x="833.96" y="536.78" width="5.67" height="25.67"/>
