@@ -480,3 +480,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+/* =========================================
+   スマホ版：ボタンのタップアニメーション
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buttons = document.querySelectorAll(
+        ".main-visual-button.button01, .main-visual-button.button02"
+    );
+
+    buttons.forEach(function (button) {
+
+        let isNavigating = false;
+
+        button.addEventListener("click", function (event) {
+
+            // マウス操作では実行しない
+            if (window.matchMedia(
+                "(hover: hover) and (pointer: fine)"
+            ).matches) {
+                return;
+            }
+
+            // 二重タップ防止
+            if (isNavigating) {
+                event.preventDefault();
+                return;
+            }
+
+            // アニメーション開始
+            event.preventDefault();
+
+            isNavigating = true;
+
+            button.classList.add("is-active");
+
+            // アニメーション完了後にリンク先へ移動
+            setTimeout(function () {
+
+                window.location.href = button.href;
+
+            }, 550);
+
+        });
+
+    });
+
+});
