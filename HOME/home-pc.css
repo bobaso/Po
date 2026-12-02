@@ -125,61 +125,52 @@
     display: block;
     z-index: 6;
 }
+
 /* =========================================
-   PROFILEボタン：ホバー時の色変更
+   ボタン：ホバー・タップ時の色変更
 ========================================= */
 
+.button01 svg,
 .button02 svg {
     display: block;
     width: 100%;
     height: 100%;
 }
 
-/* 通常時はホバー色を隠す */
+/* 通常時 */
+
+.button01 .hover-fill,
 .button02 .hover-fill {
     fill: #3cc8d7;
+
     clip-path: polygon(
         -200% 0,
         -20% 0,
         -40% 100%,
         -200% 100%
     );
+
     transition: clip-path 0.5s ease;
 }
 
-/* マウスを乗せると左から右へ色が広がる */
-.button02:hover .hover-fill {
-    clip-path: polygon(
-        -200% 0,
-        120% 0,
-        100% 100%,
-        -200% 100%
-    );
-}
-/* =========================================
-   WORKボタン：ホバー時の色変更
-========================================= */
+/* PC：ホバー時 */
 
-.button01 svg {
-    display: block;
-    width: 100%;
-    height: 100%;
+@media (hover: hover) and (pointer: fine) {
+    .button01:hover .hover-fill,
+    .button02:hover .hover-fill {
+        clip-path: polygon(
+            -200% 0,
+            120% 0,
+            100% 100%,
+            -200% 100%
+        );
+    }
 }
 
-/* 通常時はホバー色を隠す */
-.button01 .hover-fill {
-    fill: #3cc8d7;
-    clip-path: polygon(
-        -200% 0,
-        -20% 0,
-        -40% 100%,
-        -200% 100%
-    );
-    transition: clip-path 0.5s ease;
-}
+/* スマホ：タップ時 */
 
-/* マウスを乗せると左から右へ色が広がる */
-.button01:hover .hover-fill {
+.button01.is-active .hover-fill,
+.button02.is-active .hover-fill {
     clip-path: polygon(
         -200% 0,
         120% 0,
