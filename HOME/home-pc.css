@@ -168,47 +168,43 @@
     }
 }
 
+
 /* =========================================
    WORKボタン：文字切り替え
 ========================================= */
 
-/* WORK文字：通常時に表示 */
-.button01 #_x30_4_x5F_WORK_x5F_TEXT {
+/* 通常時：WORKを表示 */
+.button01 #text2 {
     opacity: 1;
     transition: opacity 0.25s ease;
 }
 
-/* WORK文字：ホバー時に非表示 */
+/* 通常時：「作品一覧」を非表示 */
+.button01 #text1 {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* PC：ホバー時 */
 @media (hover: hover) and (pointer: fine) {
-    .button01:hover #_x30_4_x5F_WORK_x5F_TEXT {
+
+    .button01:hover #text2 {
         opacity: 0;
     }
-}
 
-/* 「作品一覧」：通常時は非表示 */
-.button01 #typing-char-1,
-.button01 #typing-char-2,
-.button01 #typing-char-3,
-.button01 #typing-char-4 {
-    opacity: 0;
-    transition: opacity 0.12s ease;
-}
+    .button01:hover #text1 {
+        opacity: 1;
+    }
 
-/* JavaScriptで順番に表示する文字 */
-.button01 #typing-char-1.is-visible,
-.button01 #typing-char-2.is-visible,
-.button01 #typing-char-3.is-visible,
-.button01 #typing-char-4.is-visible {
-    opacity: 1;
 }
 
 /* カーソル：通常時は非表示 */
-.button01 #_x30_6_x5F_TYPING_x5F_CURSOR {
+.button01 #typing-cursor {
     opacity: 0;
 }
 
 /* 入力完了後のカーソル点滅 */
-.button01 #_x30_6_x5F_TYPING_x5F_CURSOR.is-visible {
+.button01 #typing-cursor.is-visible {
     animation: workCursorBlink 0.7s steps(1) infinite;
 }
 
@@ -221,5 +217,4 @@
         opacity: 0;
     }
 }
-
 
