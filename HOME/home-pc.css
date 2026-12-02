@@ -242,18 +242,31 @@
    PROFILEボタン：ホバー色・タイピング
 ========================================= */
 
-/* ホバー色：通常時は非表示 */
+
+/* ホバー色：通常時は左側に隠す */
 .button02 #hover-fill {
-    opacity: 0;
-    transition: opacity 0.25s ease;
+    opacity: 1;
+    clip-path: polygon(
+        -200% 0,
+        -20% 0,
+        -40% 100%,
+        -200% 100%
+    );
+    transition: clip-path 0.5s ease;
 }
 
-/* ホバー時に水色へ変更 */
+/* ホバー時に左から水色へ変更 */
 @media (hover: hover) and (pointer: fine) {
     .button02:hover #hover-fill {
-        opacity: 1;
+        clip-path: polygon(
+            -200% 0,
+            120% 0,
+            100% 100%,
+            -200% 100%
+        );
     }
 }
+
 
 /* 元のPROFILE文字：通常時は表示 */
 .button02 #_x30_4_x5F_Profile_x5F_TEXT {
