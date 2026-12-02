@@ -522,8 +522,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
 /* =========================================
-   WORKボタン：タイピングアニメーション
+   WORKボタン：「作品一覧」タイピングアニメーション
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -532,82 +533,90 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!button) return;
 
-    const typingText = button.querySelector("#typing-text tspan");
-    const cursor = button.querySelector("#typing-cursor");
+    // PCのマウス操作のみ
+    const isPC = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
 
-    if (!typingText || !cursor) return;
+    if (!isPC) return;
 
-    const message = ["作", "品", "一", "覧"];
+    // 4文字のパスを取得
+    const typingChars = [
+        button.querySelector("#typing-char-1"),
+        button.querySelector("#typing-char-2"),
+        button.querySelector("#typing-char-3"),
+        button.querySelector("#typing-char-4")
+    ];
 
-    let typingTimer = null;
-    let currentIndex = 0;
+    // カーソルを取得
+    const cursor = button.querySelector(
+        "#_x30_6_x5F_TYPING_x5F_CURSOR"
+    );
 
-    // カーソル位置を文字の末尾に合わせる
-    function updateCursorPosition() {
-
-        const textElement = button.querySelector("#typing-text");
-
-        const textWidth = typingText.getComputedTextLength();
-
-        cursor.setAttribute(
-            "x",
-            140.68 + textWidth + 5
-        );
-
+    if (typingChars.some(char => !char) || !cursor) {
+        return;
     }
 
-    // 文字入力開始
-    function startTyping() {
+    let typingTimers = [];
 
-        clearTimeout(typingTimer);
+    // タイマーをすべて解除
+    function clearTypingTimers() {
 
-        typingText.textContent = "";
-        currentIndex = 0;
+        typingTimers.forEach(function (timer) {
+            clearTimeout(timer);
+        });
 
-        cursor.classList.remove("is-visible");
-
-        cursor.setAttribute("x", "145.68");
-
-        typingTimer = setTimeout(function typeNext() {
-
-            if (currentIndex < message.length) {
-
-                typingText.textContent += message[currentIndex];
-
-                currentIndex++;
-
-                updateCursorPosition();
-
-                typingTimer = setTimeout(typeNext, 180);
-
-            } else {
-
-                cursor.classList.add("is-visible");
-
-            }
-
-        }, 250);
-
+        typingTimers = [];
     }
 
-    // マウスを離したとき
+    // 文字とカーソルを初期状態に戻す
     function resetTyping() {
 
-        clearTimeout(typingTimer);
+        clearTypingTimers();
 
-        typingText.textContent = "";
-
-        currentIndex = 0;
+        typingChars.forEach(function (char) {
+            char.classList.remove("is-visible");
+        });
 
         cursor.classList.remove("is-visible");
-
-        cursor.setAttribute("x", "340");
-
     }
 
+    // ホバー時のタイピング開始
+    function startTyping() {
+
+        resetTyping();
+
+        const startDelay = 250;
+        const characterDelay = 180;
+
+        typingChars.forEach(function (char, index) {
+
+            const timer = setTimeout(function () {
+
+                char.classList.add("is-visible");
+
+            }, startDelay + characterDelay * index);
+
+            typingTimers.push(timer);
+
+        });
+
+        // 4文字目の表示後にカーソルを点滅
+        const cursorTimer = setTimeout(function () {
+
+            cursor.classList.add("is-visible");
+
+        }, startDelay + characterDelay * typingChars.length);
+
+        typingTimers.push(cursorTimer);
+    }
+
+    // マウスを乗せたとき
     button.addEventListener("mouseenter", startTyping);
 
+    // マウスを離したとき
     button.addEventListener("mouseleave", resetTyping);
 
 });
+
 
