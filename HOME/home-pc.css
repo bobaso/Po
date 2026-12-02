@@ -167,5 +167,52 @@
         );
     }
 }
+/* =========================================
+   WORKボタン：文字切り替え
+========================================= */
 
+/* 通常時：WORKを表示 */
+.button01 #text2 {
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+/* 通常時：作品一覧を非表示 */
+.button01 #text1 {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* ホバー時：WORKを消す */
+@media (hover: hover) and (pointer: fine) {
+
+    .button01:hover #text2 {
+        opacity: 0;
+    }
+
+    .button01:hover #text1 {
+        opacity: 1;
+    }
+
+}
+
+/* カーソル：通常時は非表示 */
+.button01 #typing-cursor {
+    opacity: 0;
+}
+
+/* 文字入力完了後の点滅 */
+.button01 #typing-cursor.is-visible {
+    animation: workCursorBlink 0.7s steps(1) infinite;
+}
+
+@keyframes workCursorBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+
+    50%, 100% {
+        opacity: 0;
+    }
+}
 
