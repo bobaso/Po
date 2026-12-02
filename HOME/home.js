@@ -481,6 +481,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
 /* =========================================
    スマホ版：ボタンのタップアニメーション
 ========================================= */
@@ -493,31 +494,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     buttons.forEach(function (button) {
 
-        let isNavigating = false;
-
         button.addEventListener("click", function (event) {
 
-            // マウス操作では実行しない
+            // PCでは既存のリンク動作を維持
             if (window.matchMedia(
                 "(hover: hover) and (pointer: fine)"
             ).matches) {
                 return;
             }
 
-            // 二重タップ防止
-            if (isNavigating) {
-                event.preventDefault();
-                return;
-            }
-
-            // アニメーション開始
+            // タップ時のページ遷移を一旦停止
             event.preventDefault();
 
-            isNavigating = true;
-
+            // アニメーション開始
             button.classList.add("is-active");
 
-            // アニメーション完了後にリンク先へ移動
+            // アニメーション完了後にページ遷移
             setTimeout(function () {
 
                 window.location.href = button.href;
