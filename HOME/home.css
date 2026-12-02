@@ -386,12 +386,23 @@ body::before {
     display: block;
     z-index: 10;
 }
+/* =========================================
+   images-object01.svg
+   配置：Illustrator座標基準 1440 × 675
+========================================= */
 
-.overlay01 {
+.main-visual-object01 {
+    position: absolute;
+
     left: 12.7778%;
     top: 23.1111%;
+
     width: 5.2083%;
-    height: 2.9630%;
+    height: 2.963%;
+
+    display: block;
+
+    z-index: 10;
 }
 
 /* =========================================
