@@ -169,46 +169,63 @@
 }
 
 
+
 /* =========================================
-   WORKボタン：文字切り替え
+   WORKボタン：文字切り替え・タイピング
 ========================================= */
 
-/* 通常時：WORKを表示 */
-.button01 #text2 {
+/* WORK文字：通常時は表示 */
+.button01 #_x30_4_x5F_WORK_x5F_TEXT {
     opacity: 1;
     transition: opacity 0.25s ease;
 }
 
-/* 通常時：「作品一覧」を非表示 */
-.button01 #text1 {
-    opacity: 0;
-    transition: opacity 0.25s ease;
-}
-
-/* PC：ホバー時 */
+/* WORK文字：ホバー時は非表示 */
 @media (hover: hover) and (pointer: fine) {
 
-    .button01:hover #text2 {
+    .button01:hover #_x30_4_x5F_WORK_x5F_TEXT {
         opacity: 0;
     }
 
-    .button01:hover #text1 {
-        opacity: 1;
-    }
-
 }
 
-/* カーソル：通常時は非表示 */
-.button01 #typing-cursor {
+/* =========================================
+   作品一覧：初期状態はすべて非表示
+========================================= */
+
+.button01 #typing-char-1,
+.button01 #typing-char-2,
+.button01 #typing-char-3,
+.button01 #typing-char-4 {
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+/* タイピングで表示する文字 */
+.button01 #typing-char-1.is-visible,
+.button01 #typing-char-2.is-visible,
+.button01 #typing-char-3.is-visible,
+.button01 #typing-char-4.is-visible {
+    opacity: 1;
+}
+
+/* =========================================
+   カーソル
+========================================= */
+
+/* 通常時は非表示 */
+.button01 #_x30_6_x5F_TYPING_x5F_CURSOR {
     opacity: 0;
 }
 
-/* 入力完了後のカーソル点滅 */
-.button01 #typing-cursor.is-visible {
+/* タイピング完了後に点滅 */
+.button01 #_x30_6_x5F_TYPING_x5F_CURSOR.is-visible {
     animation: workCursorBlink 0.7s steps(1) infinite;
 }
 
+/* カーソル点滅 */
 @keyframes workCursorBlink {
+
     0%, 49% {
         opacity: 1;
     }
@@ -216,5 +233,8 @@
     50%, 100% {
         opacity: 0;
     }
+
+}
+
 }
 
