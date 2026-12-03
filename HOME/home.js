@@ -39,6 +39,146 @@ const object03Terminal =
 const terminalText =
     document.getElementById("terminal-text");
 
+  
+/* =====================================
+   SVG・screen-object 同期制御
+===================================== */
+
+const mainVisualSvg =
+    document.getElementById("main-visual-svg");
+
+const screenImages =
+    document.querySelectorAll(".screen-object01-image");
+
+const screenLink =
+    document.querySelector("#screen-object01-link");
+
+let svgReady = false;
+let visualStartRequested = false;
+let screenSlideshowStarted = false;
+
+/* =====================================
+   screen-object01 スライドショー
+===================================== */
+
+function startScreenSlideshow() {
+
+    if (screenSlideshowStarted) return;
+    if (!screenImages.length || !screenLink) return;
+
+    screenSlideshowStarted = true;
+
+    const urls = [
+        "https://bobaso.github.io/Po/work/works/work02/index.html",
+        "https://bobaso.github.io/Po/work/works/work07/index.html",
+        "https://bobaso.github.io/Po/work/works/work06/index.html",
+        "https://bobaso.github.io/Po/work/works/work01/index.html"
+    ];
+
+    let currentIndex = 0;
+
+    const zoomDuration = 8000;
+    const blurDuration = 1500;
+
+    screenImages.forEach(function (image) {
+        image.classList.remove(
+            "active",
+            "zoom-out",
+            "blur-out"
+        );
+    });
+
+    screenLink.href = urls[0];
+
+    screenImages[0].classList.add(
+        "active",
+        "zoom-out"
+    );
+
+    function showNextImage() {
+
+        const currentImage =
+            screenImages[currentIndex];
+
+        currentIndex =
+            (currentIndex + 1) % screenImages.length;
+
+        const nextImage =
+            screenImages[currentIndex];
+
+        screenLink.href = urls[currentIndex];
+
+        nextImage.classList.add("active");
+
+        void nextImage.offsetWidth;
+
+        nextImage.classList.add("zoom-out");
+
+        currentImage.classList.add("blur-out");
+
+        setTimeout(function () {
+
+            currentImage.classList.remove(
+                "active",
+                "zoom-out",
+                "blur-out"
+            );
+
+        }, blurDuration);
+
+        setTimeout(showNextImage, zoomDuration);
+    }
+
+    setTimeout(showNextImage, zoomDuration);
+}
+
+/* =====================================
+   両方のアニメーションを同時に開始
+===================================== */
+
+function startSynchronizedAnimations() {
+
+    if (!visualStartRequested || !svgReady) return;
+
+    const svgRoot =
+        mainVisualSvg.contentDocument.documentElement;
+
+    svgRoot.setCurrentTime(0);
+    svgRoot.unpauseAnimations();
+
+    startScreenSlideshow();
+}
+
+/* =====================================
+   SVG読み込み
+===================================== */
+
+mainVisualSvg.addEventListener("load", function () {
+
+    const svgDocument =
+        mainVisualSvg.contentDocument;
+
+    if (!svgDocument) return;
+
+    const svgRoot =
+        svgDocument.documentElement;
+
+    svgRoot.pauseAnimations();
+    svgRoot.setCurrentTime(0);
+
+    svgReady = true;
+
+    startSynchronizedAnimations();
+});
+
+/* SVGファイルを読み込む */
+
+mainVisualSvg.data =
+    window.matchMedia("(min-width: 769px)").matches
+        ? "../images/main-visual-pc.svg"
+        : "../images/main-visual.svg";
+
+
     console.log("bootScreen:", bootScreen);
     console.log("loadingBar:", loadingBar);
     console.log("loadingScreen:", loadingScreen);
@@ -108,6 +248,7 @@ const terminalText =
 
     }
 
+   
 /* =========================================
    object03 MS-DOS風ターミナル
 ========================================= */
@@ -125,7 +266,7 @@ const terminalLines = [
 "C:\\COM.SYS    19542  1-50-82 20",
 ];
 
-
+let loadingFinished = false;
 function startTerminalAnimation() {
 
     if (!terminalText) {
@@ -186,6 +327,7 @@ function startTerminalAnimation() {
     }
 
     showNextLine();
+   
 }
    /* =====================================
    ローディング完了処理
@@ -193,6 +335,9 @@ function startTerminalAnimation() {
 
 function finishLoading() {
 
+   if (loadingFinished) return;
+
+loadingFinished = true;
     /* =============================
        ローディング画面を終了
     ============================= */
@@ -212,6 +357,12 @@ requestAnimationFrame(function () {
         mainVisual.classList.add(
             "is-visible"
         );
+
+        /* 同期アニメーション開始を許可 */
+
+        visualStartRequested = true;
+
+        startSynchronizedAnimations();
 
     });
 
@@ -408,79 +559,6 @@ if (skipLoading) {
 }
 
 });
-
-/* =========================================
-   screen object01
-   4枚の画像を順番に切り替える
-========================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const images = document.querySelectorAll(".screen-object01-image");
-    const link = document.querySelector("#screen-object01-link");
-
-    if (!images.length || !link) return;
-
-    const urls = [
-        "https://bobaso.github.io/Po/work/works/work02/index.html",
-        "https://bobaso.github.io/Po/work/works/work07/index.html",
-        "https://bobaso.github.io/Po/work/works/work06/index.html",
-        "https://bobaso.github.io/Po/work/works/work01/index.html"
-    ];
-
-    let currentIndex = 0;
-
-    const zoomDuration = 8000;
-    const blurDuration = 1500;
-
-    function showNextImage() {
-
-        const currentImage = images[currentIndex];
-
-        // 次の画像へ進む
-        currentIndex = (currentIndex + 1) % images.length;
-
-        const nextImage = images[currentIndex];
-
-        // リンク先も次の画像に変更
-        link.href = urls[currentIndex];
-
-        // 次の画像を表示
-        nextImage.classList.add("active");
-
-        // アニメーションを再スタート
-        void nextImage.offsetWidth;
-
-        nextImage.classList.add("zoom-out");
-
-        // 現在の画像をぼかして消す
-        currentImage.classList.add("blur-out");
-
-        setTimeout(() => {
-
-            currentImage.classList.remove(
-                "active",
-                "zoom-out",
-                "blur-out"
-            );
-
-        }, blurDuration);
-
-        setTimeout(showNextImage, zoomDuration);
-
-    }
-
-    // 最初の画像のリンク先
-    link.href = urls[0];
-
-    // 最初の画像のアニメーション開始
-    images[0].classList.add("active", "zoom-out");
-
-    setTimeout(showNextImage, zoomDuration);
-
-});
-
-
 
 
 /* =========================================
