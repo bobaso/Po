@@ -326,28 +326,45 @@ function initializeMainVisualSvg() {
 
     if (!svgDocument) return;
 
+    // HTML文書ではなくSVG文書か確認
+    const svgRoot = svgDocument.documentElement;
+
+    if (
+        !svgRoot ||
+        svgRoot.tagName.toLowerCase() !== "svg"
+    ) {
+        console.log("SVG読み込み待機中:", svgRoot);
+        return;
+    }
+
     // 同じSVGを二重に初期化しない
     if (initializedSvgDocument === svgDocument) return;
 
     initializedSvgDocument = svgDocument;
 
-    
-const svgRoot =
-    svgDocument.documentElement;
+    if (typeof svgRoot.pauseAnimations === "function") {
+        svgRoot.pauseAnimations();
+    }
 
-// SafariなどでSVGアニメーション制御に対応している場合のみ実行
-if (typeof svgRoot.pauseAnimations === "function") {
-    svgRoot.pauseAnimations();
-}
+    if (typeof svgRoot.setCurrentTime === "function") {
+        svgRoot.setCurrentTime(0);
+    }
 
-if (typeof svgRoot.setCurrentTime === "function") {
-    svgRoot.setCurrentTime(0);
-}
+    console.log(
+        "SVG読み込み成功:",
+        mainVisualSvg.getAttribute("data")
+    );
 
-svgReady = true;
+    console.log(
+        "SVG内のバー取得数:",
+        svgDocument.querySelectorAll(".screen-dot").length
+    );
+
+    svgReady = true;
 
     startSynchronizedAnimations();
 }
+
 
 // SVGの読み込み完了時
 mainVisualSvg.addEventListener(
@@ -356,6 +373,44 @@ mainVisualSvg.addEventListener(
 );
 
 
+/* =====================================
+   PC・スマホ別SVG読み込み
+===================================== */
+
+const pcMediaQuery = window.matchMedia(
+    "(min-width: 769px)"
+);
+
+function loadMainVisualSvg() {
+
+    const svgPath = pcMediaQuery.matches
+        ? "../images/main-visual-pc.svg"
+        : "../images/main-visual.svg";
+
+    if (
+        mainVisualSvg.getAttribute("data") === svgPath &&
+        initializedSvgDocument === mainVisualSvg.contentDocument
+    ) {
+        return;
+    }
+
+    svgReady = false;
+    initializedSvgDocument = null;
+
+    mainVisualSvg.setAttribute("data", svgPath);
+
+    console.log("読み込みSVG:", svgPath);
+}
+
+
+// 初回読み込み
+loadMainVisualSvg();
+
+
+// PC・スマホの表示幅が切り替わった場合
+pcMediaQuery.addEventListener("change", function () {
+    loadMainVisualSvg();
+});
 
 /* =====================================
    PC・スマホ別SVG読み込み
