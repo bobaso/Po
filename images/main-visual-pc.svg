@@ -32,6 +32,15 @@
       .st6 {
         fill: url(#_名称未設定グラデーション);
       }
+            /* バーの色を左から右へ切り替える */
+      .screen-dot .active-fill {
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path 0.5s ease;
+      }
+
+      .screen-dot.is-active .active-fill {
+        clip-path: inset(0 0 0 0);
+      }
     </style>
     <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="960" y1="227.15" x2="960" y2="1216.67" gradientTransform="translate(0 1224) scale(1 -1)" gradientUnits="userSpaceOnUse">
       <stop offset=".16" stop-color="#004f8c"/>
