@@ -89,7 +89,12 @@ function startScreenSlideshow() {
     const screenDots = svgDocument
         ? svgDocument.querySelectorAll(".screen-dot")
         : [];
-
+console.log("===== バー取得チェック =====");
+console.log("SVG document:", svgDocument);
+console.log("バーの取得数:", screenDots.length);
+console.log("スライド画像数:", screenImages.length);
+console.log("スライドショー開始状態:", screenSlideshowStarted);
+   
     // バーの選択状態を更新
     function updateScreenDots(index) {
 
@@ -212,7 +217,16 @@ function startScreenSlideshow() {
             showImage(index);
 
         });
+screenDots.forEach(function (dot, index) {
 
+    dot.addEventListener("click", function () {
+
+        console.log("バーがクリックされました:", index);
+
+        showImage(index);
+
+    });
+       
         // キーボード操作にも対応
         dot.addEventListener("keydown", function (event) {
 
