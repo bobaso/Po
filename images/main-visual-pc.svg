@@ -87,53 +87,45 @@
   </g>
     <g id="_レイヤー_21" data-name="レイヤー_2">
 
-    <!-- 画像01 -->
-    <polygon fill="#008296" points="1310.39 873.3 1220.39 873.3 1220.39 913.3 1310.39 913.3 1336.85 873.3 1310.39 873.3">
-      <animate
-        attributeName="fill"
-        values="#3cc8d7;#008296;#008296;#008296;#3cc8d7"
-        keyTimes="0;0.25;0.5;0.75;1"
-        calcMode="discrete"
-        dur="32s"
-        repeatCount="indefinite"
-      />
-    </polygon>
+       <!-- 画像01 -->
+    <g class="screen-dot is-active" data-index="0"
+       role="button" tabindex="0" aria-label="画像01へ切り替え"
+       style="cursor:pointer">
+      <polygon fill="#008296"
+        points="1310.39 873.3 1220.39 873.3 1220.39 913.3 1310.39 913.3 1336.85 873.3 1310.39 873.3"/>
+      <polygon class="active-fill" fill="#3cc8d7"
+        points="1310.39 873.3 1220.39 873.3 1220.39 913.3 1310.39 913.3 1336.85 873.3 1310.39 873.3"/>
+    </g>
 
     <!-- 画像02 -->
-    <polygon fill="#008296" points="1501.39 873.3 1411.39 873.3 1384.94 913.3 1411.39 913.3 1501.39 913.3 1527.85 873.3 1501.39 873.3">
-      <animate
-        attributeName="fill"
-        values="#008296;#3cc8d7;#008296;#008296;#008296"
-        keyTimes="0;0.25;0.5;0.75;1"
-        calcMode="discrete"
-        dur="32s"
-        repeatCount="indefinite"
-      />
-    </polygon>
+    <g class="screen-dot" data-index="1"
+       role="button" tabindex="0" aria-label="画像02へ切り替え"
+       style="cursor:pointer">
+      <polygon fill="#008296"
+        points="1501.39 873.3 1411.39 873.3 1384.94 913.3 1411.39 913.3 1501.39 913.3 1527.85 873.3 1501.39 873.3"/>
+      <polygon class="active-fill" fill="#3cc8d7"
+        points="1501.39 873.3 1411.39 873.3 1384.94 913.3 1411.39 913.3 1501.39 913.3 1527.85 873.3 1501.39 873.3"/>
+    </g>
 
     <!-- 画像03 -->
-    <polygon fill="#008296" points="1692.39 873.3 1602.39 873.3 1575.94 913.3 1602.39 913.3 1692.39 913.3 1718.85 873.3 1692.39 873.3">
-      <animate
-        attributeName="fill"
-        values="#008296;#008296;#3cc8d7;#008296;#008296"
-        keyTimes="0;0.25;0.5;0.75;1"
-        calcMode="discrete"
-        dur="32s"
-        repeatCount="indefinite"
-      />
-    </polygon>
+    <g class="screen-dot" data-index="2"
+       role="button" tabindex="0" aria-label="画像03へ切り替え"
+       style="cursor:pointer">
+      <polygon fill="#008296"
+        points="1692.39 873.3 1602.39 873.3 1575.94 913.3 1602.39 913.3 1692.39 913.3 1718.85 873.3 1692.39 873.3"/>
+      <polygon class="active-fill" fill="#3cc8d7"
+        points="1692.39 873.3 1602.39 873.3 1575.94 913.3 1602.39 913.3 1692.39 913.3 1718.85 873.3 1692.39 873.3"/>
+    </g>
 
     <!-- 画像04 -->
-    <polygon fill="#008296" points="1793.39 873.3 1766.94 913.3 1793.39 913.3 1883.39 913.3 1883.39 873.3 1793.39 873.3">
-      <animate
-        attributeName="fill"
-        values="#008296;#008296;#008296;#3cc8d7;#008296"
-        keyTimes="0;0.25;0.5;0.75;1"
-        calcMode="discrete"
-        dur="32s"
-        repeatCount="indefinite"
-      />
-    </polygon>
+    <g class="screen-dot" data-index="3"
+       role="button" tabindex="0" aria-label="画像04へ切り替え"
+       style="cursor:pointer">
+      <polygon fill="#008296"
+        points="1793.39 873.3 1766.94 913.3 1793.39 913.3 1883.39 913.3 1883.39 873.3 1793.39 873.3"/>
+      <polygon class="active-fill" fill="#3cc8d7"
+        points="1793.39 873.3 1766.94 913.3 1793.39 913.3 1883.39 913.3 1883.39 873.3 1793.39 873.3"/>
+    </g>
 
   </g>
    <g id="_レイヤー_31" data-name="レイヤー_3" clip-path="url(#progress-clip)">
