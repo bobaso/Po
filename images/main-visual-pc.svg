@@ -51,12 +51,13 @@
     <clipPath id="progress-clip" clipPathUnits="userSpaceOnUse">
       <rect x="438.84" y="873.3" width="0" height="40">
         <animate
-          attributeName="width"
-          from="0"
-          to="715.74"
-          dur="8s"
-          repeatCount="indefinite"
-        />
+    id="progress-animation"
+    attributeName="width"
+    from="0"
+    to="715.74"
+    dur="8s"
+    repeatCount="indefinite"
+/>
       </rect>
     </clipPath>
     
