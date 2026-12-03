@@ -83,10 +83,10 @@ function startScreenSlideshow() {
     let slideshowTimer = null;
     let cleanupTimer = null;
 
-        // SVG内の4つのバーを取得
+            // SVG内の4つのバーを取得
     const svgDocument = mainVisualSvg.contentDocument;
 
-    console.log("===== SVG内部の確認 =====");
+    console.log("===== SVG実ファイル確認 =====");
 
     console.log(
         "読み込み先:",
@@ -94,22 +94,31 @@ function startScreenSlideshow() {
     );
 
     console.log(
-        "screen-dotという文字列が存在するか:",
-        svgDocument.documentElement.outerHTML.includes("screen-dot")
+        "SVGのルート要素:",
+        svgDocument.documentElement.outerHTML.substring(0, 500)
     );
 
     console.log(
-        "data-index属性を持つ要素数:",
+        "SVG内のレイヤー名:",
+        Array.from(svgDocument.querySelectorAll("g[id]"))
+            .map(function(element) {
+                return element.id;
+            })
+    );
+
+    console.log(
+        "SVG内の全グループ数:",
+        svgDocument.querySelectorAll("g").length
+    );
+
+    console.log(
+        "SVG内のscreen-dot数:",
+        svgDocument.querySelectorAll(".screen-dot").length
+    );
+
+    console.log(
+        "SVG内のdata-index数:",
         svgDocument.querySelectorAll("[data-index]").length
-    );
-
-    console.log(
-        "data-index属性を持つ要素:",
-        Array.from(
-            svgDocument.querySelectorAll("[data-index]")
-        ).map(function(element) {
-            return element.outerHTML;
-        })
     );
 
     const screenDots = svgDocument
@@ -117,7 +126,6 @@ function startScreenSlideshow() {
         : [];
 
     console.log("===== バー取得チェック =====");
-    console.log("SVG document:", svgDocument);
     console.log("バーの取得数:", screenDots.length);
     console.log("スライド画像数:", screenImages.length);
     console.log("スライドショー開始状態:", screenSlideshowStarted);
