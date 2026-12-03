@@ -240,18 +240,33 @@ function startScreenSlideshow() {
    両方のアニメーションを同時に開始
 ===================================== */
 
+
 function startSynchronizedAnimations() {
 
     if (!visualStartRequested || !svgReady) return;
 
+    const svgDocument =
+        mainVisualSvg.contentDocument;
+
+    if (!svgDocument) return;
+
     const svgRoot =
-        mainVisualSvg.contentDocument.documentElement;
+        svgDocument.documentElement;
 
-    svgRoot.setCurrentTime(0);
-    svgRoot.unpauseAnimations();
+    // 対応している環境だけSVGアニメーションを制御
+    if (typeof svgRoot.setCurrentTime === "function") {
+        svgRoot.setCurrentTime(0);
+    }
 
+    if (typeof svgRoot.unpauseAnimations === "function") {
+        svgRoot.unpauseAnimations();
+    }
+
+    // SVGアニメーション制御の対応状況に関係なく
+    // スライドショーとバーのクリック処理を開始
     startScreenSlideshow();
 }
+
 
 
 /* =====================================
@@ -272,13 +287,20 @@ function initializeMainVisualSvg() {
 
     initializedSvgDocument = svgDocument;
 
-    const svgRoot =
-        svgDocument.documentElement;
+    
+const svgRoot =
+    svgDocument.documentElement;
 
+// SafariなどでSVGアニメーション制御に対応している場合のみ実行
+if (typeof svgRoot.pauseAnimations === "function") {
     svgRoot.pauseAnimations();
-    svgRoot.setCurrentTime(0);
+}
 
-    svgReady = true;
+if (typeof svgRoot.setCurrentTime === "function") {
+    svgRoot.setCurrentTime(0);
+}
+
+svgReady = true;
 
     startSynchronizedAnimations();
 }
