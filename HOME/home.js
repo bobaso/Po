@@ -61,6 +61,7 @@ let screenSlideshowStarted = false;
    screen-object01 スライドショー
 ===================================== */
 
+
 function startScreenSlideshow() {
 
     if (screenSlideshowStarted) return;
@@ -75,48 +76,101 @@ function startScreenSlideshow() {
         "https://bobaso.github.io/Po/work/works/work01/index.html"
     ];
 
-    let currentIndex = 0;
-
     const zoomDuration = 8000;
     const blurDuration = 1500;
 
-    screenImages.forEach(function (image) {
-        image.classList.remove(
-            "active",
-            "zoom-out",
-            "blur-out"
-        );
-    });
+    let currentIndex = 0;
+    let slideshowTimer = null;
+    let cleanupTimer = null;
 
-    screenLink.href = urls[0];
+    // SVG内の4つのバーを取得
+    const svgDocument = mainVisualSvg.contentDocument;
 
-    screenImages[0].classList.add(
-        "active",
-        "zoom-out"
-    );
+    const screenDots = svgDocument
+        ? svgDocument.querySelectorAll(".screen-dot")
+        : [];
 
-    function showNextImage() {
+    // バーの選択状態を更新
+    function updateScreenDots(index) {
+
+        screenDots.forEach(function (dot, i) {
+
+            dot.classList.toggle(
+                "is-active",
+                i === index
+            );
+
+        });
+
+    }
+
+    // 次の自動切り替えを予約
+    function scheduleNextImage() {
+
+        clearTimeout(slideshowTimer);
+
+        slideshowTimer = setTimeout(function () {
+
+            showImage(
+                (currentIndex + 1) % screenImages.length
+            );
+
+        }, zoomDuration);
+
+    }
+
+    // 画像切り替え
+    function showImage(index) {
+
+        clearTimeout(slideshowTimer);
+        clearTimeout(cleanupTimer);
+
+        // 現在の画像と同じ場合はタイマーだけ再設定
+        if (index === currentIndex) {
+            scheduleNextImage();
+            return;
+        }
 
         const currentImage =
             screenImages[currentIndex];
 
-        currentIndex =
-            (currentIndex + 1) % screenImages.length;
-
         const nextImage =
-            screenImages[currentIndex];
+            screenImages[index];
 
-        screenLink.href = urls[currentIndex];
+        // 古い切り替え状態を整理
+        screenImages.forEach(function (image) {
 
+            if (image !== currentImage) {
+                image.classList.remove(
+                    "active",
+                    "zoom-out",
+                    "blur-out"
+                );
+            }
+
+        });
+
+        // 次の画像を表示
         nextImage.classList.add("active");
 
         void nextImage.offsetWidth;
 
         nextImage.classList.add("zoom-out");
 
+        // 現在の画像をぼかして消す
         currentImage.classList.add("blur-out");
 
-        setTimeout(function () {
+        // リンク先を更新
+        screenLink.href = urls[index];
+
+        // 現在の番号を更新
+        currentIndex = index;
+
+        // バーの色を更新
+        updateScreenDots(currentIndex);
+
+        // 古い画像を非表示にする
+        cleanupTimer = setTimeout(function () {
 
             currentImage.classList.remove(
                 "active",
@@ -126,11 +180,61 @@ function startScreenSlideshow() {
 
         }, blurDuration);
 
-        setTimeout(showNextImage, zoomDuration);
+        // 次の自動切り替え
+        scheduleNextImage();
     }
 
-    setTimeout(showNextImage, zoomDuration);
+    // 初期画像の設定
+    screenImages.forEach(function (image) {
+
+        image.classList.remove(
+            "active",
+            "zoom-out",
+            "blur-out"
+        );
+
+    });
+
+    screenImages[0].classList.add(
+        "active",
+        "zoom-out"
+    );
+
+    screenLink.href = urls[0];
+
+    updateScreenDots(0);
+
+    // バーのクリック・タップ操作
+    screenDots.forEach(function (dot, index) {
+
+        dot.addEventListener("click", function () {
+
+            showImage(index);
+
+        });
+
+        // キーボード操作にも対応
+        dot.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                showImage(index);
+
+            }
+
+        });
+
+    });
+
+    // 最初の自動切り替え
+    scheduleNextImage();
 }
+
 
 /* =====================================
    両方のアニメーションを同時に開始
