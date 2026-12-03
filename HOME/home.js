@@ -171,12 +171,29 @@ mainVisualSvg.addEventListener("load", function () {
     startSynchronizedAnimations();
 });
 
-/* SVGファイルを読み込む */
+/* =====================================
+   PC・スマホ別SVG読み込み
+===================================== */
 
-mainVisualSvg.data =
-    window.matchMedia("(min-width: 769px)").matches
+function loadMainVisualSvg() {
+
+    const isPC = window.matchMedia(
+        "(min-width: 769px)"
+    ).matches;
+
+    const svgPath = isPC
         ? "../images/main-visual-pc.svg"
         : "../images/main-visual.svg";
+
+    mainVisualSvg.data = svgPath;
+
+    console.log(
+        "読み込みSVG:",
+        svgPath
+    );
+}
+
+loadMainVisualSvg();
 
 
     console.log("bootScreen:", bootScreen);
