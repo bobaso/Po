@@ -412,45 +412,7 @@ pcMediaQuery.addEventListener("change", function () {
     loadMainVisualSvg();
 });
 
-/* =====================================
-   PC・スマホ別SVG読み込み
-===================================== */
 
-const pcMediaQuery = window.matchMedia(
-    "(min-width: 769px)"
-);
-
-function loadMainVisualSvg() {
-
-    const svgPath = pcMediaQuery.matches
-        ? "../images/main-visual-pc.svg"
-        : "../images/main-visual.svg";
-
-    // 同じSVGがすでに指定されていれば再読み込みしない
-    if (mainVisualSvg.getAttribute("data") === svgPath) {
-        return;
-    }
-
-    // 読み込み状態をリセット
-    svgReady = false;
-
-    mainVisualSvg.setAttribute("data", svgPath);
-
-    console.log(
-        "読み込みSVG:",
-        svgPath
-    );
-}
-
-// 初回読み込み
-loadMainVisualSvg();
-   // すでに読み込み済みの場合も初期化する
-initializeMainVisualSvg();
-
-// PC・スマホの表示幅が切り替わった場合も再判定
-pcMediaQuery.addEventListener("change", function () {
-    loadMainVisualSvg();
-});
 
     /* =====================================
        起動画面の文字
