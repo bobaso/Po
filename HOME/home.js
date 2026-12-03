@@ -125,6 +125,24 @@ function startScreenSlideshow() {
         ? svgDocument.querySelectorAll(".screen-dot")
         : [];
 
+// SVG内の白いプログレスゲージを取得
+const progressAnimation = svgDocument
+    ? svgDocument.getElementById("progress-animation")
+    : null;
+
+
+// 白いゲージを最初から再スタート
+function restartProgressGauge() {
+
+    if (
+        progressAnimation &&
+        typeof progressAnimation.beginElement === "function"
+    ) {
+        progressAnimation.beginElement();
+    }
+
+}
+   
     console.log("===== バー取得チェック =====");
     console.log("バーの取得数:", screenDots.length);
     console.log("スライド画像数:", screenImages.length);
@@ -164,7 +182,9 @@ function startScreenSlideshow() {
 
         clearTimeout(slideshowTimer);
         clearTimeout(cleanupTimer);
-
+    // 画像の切り替えに合わせてゲージも再スタート
+    restartProgressGauge();
+       
         // 現在の画像と同じ場合はタイマーだけ再設定
         if (index === currentIndex) {
             scheduleNextImage();
