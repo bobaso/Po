@@ -253,16 +253,24 @@ function startSynchronizedAnimations() {
     startScreenSlideshow();
 }
 
+
 /* =====================================
    SVG読み込み
 ===================================== */
 
-mainVisualSvg.addEventListener("load", function () {
+let initializedSvgDocument = null;
+
+function initializeMainVisualSvg() {
 
     const svgDocument =
         mainVisualSvg.contentDocument;
 
     if (!svgDocument) return;
+
+    // 同じSVGを二重に初期化しない
+    if (initializedSvgDocument === svgDocument) return;
+
+    initializedSvgDocument = svgDocument;
 
     const svgRoot =
         svgDocument.documentElement;
@@ -273,7 +281,14 @@ mainVisualSvg.addEventListener("load", function () {
     svgReady = true;
 
     startSynchronizedAnimations();
-});
+}
+
+// SVGの読み込み完了時
+mainVisualSvg.addEventListener(
+    "load",
+    initializeMainVisualSvg
+);
+
 
 
 /* =====================================
@@ -308,6 +323,8 @@ function loadMainVisualSvg() {
 
 // 初回読み込み
 loadMainVisualSvg();
+   // すでに読み込み済みの場合も初期化する
+initializeMainVisualSvg();
 
 // PC・スマホの表示幅が切り替わった場合も再判定
 pcMediaQuery.addEventListener("change", function () {
