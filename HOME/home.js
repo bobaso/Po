@@ -210,23 +210,17 @@ console.log("スライドショー開始状態:", screenSlideshowStarted);
     updateScreenDots(0);
 
     // バーのクリック・タップ操作
+
     screenDots.forEach(function (dot, index) {
 
         dot.addEventListener("click", function () {
 
+            console.log("バーがクリックされました:", index);
+
             showImage(index);
 
         });
-screenDots.forEach(function (dot, index) {
 
-    dot.addEventListener("click", function () {
-
-        console.log("バーがクリックされました:", index);
-
-        showImage(index);
-
-    });
-       
         // キーボード操作にも対応
         dot.addEventListener("keydown", function (event) {
 
@@ -247,6 +241,7 @@ screenDots.forEach(function (dot, index) {
 
     // 最初の自動切り替え
     scheduleNextImage();
+
 }
 
 
