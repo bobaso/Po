@@ -745,6 +745,25 @@ background-image:
 
     pointer-events: none;
 }
+
+/* =========================================
+   images-text01.svg
+========================================= */
+.main-visual-text01 {
+    position: absolute;
+
+    left: 15.2083%;
+    top: 24%;
+
+    width: 4.4444%;
+    height: auto;
+
+    display: block;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
 /* =========================================
    スマホ版 新しいボタン
    基準サイズ：1440 × 675
