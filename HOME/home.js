@@ -85,7 +85,11 @@ function startScreenSlideshow() {
 
     // SVG内の4つのバーを取得
     const svgDocument = mainVisualSvg.contentDocument;
-
+console.log("===== SVG確認 =====");
+console.log("読み込み先:", mainVisualSvg.getAttribute("data"));
+console.log("SVG内のscreen-dot:", svgDocument.querySelectorAll(".screen-dot").length);
+console.log("SVG内のscreen-dotを含む要素:", svgDocument.querySelectorAll('[class*="screen-dot"]').length);
+   
     const screenDots = svgDocument
         ? svgDocument.querySelectorAll(".screen-dot")
         : [];
