@@ -73,7 +73,8 @@ function startScreenSlideshow() {
         "https://bobaso.github.io/Po/work/works/work02/index.html",
         "https://bobaso.github.io/Po/work/works/work07/index.html",
         "https://bobaso.github.io/Po/work/works/work06/index.html",
-        "https://bobaso.github.io/Po/work/works/work01/index.html"
+        "https://bobaso.github.io/Po/work/works/work01/index.html",
+       "https://bobaso.github.io/Po/work/works/work06/index.html"
     ];
 
     const zoomDuration = 8000;
@@ -87,9 +88,13 @@ function startScreenSlideshow() {
     const svgDocument = mainVisualSvg.contentDocument;
 
     const screenDots = svgDocument
-    ? svgDocument.querySelectorAll(
-        '#blue-buttons [id^="blue-button-"]'
-    )
+    ? (
+        pcMediaQuery.matches
+            ? svgDocument.querySelectorAll(
+                '#blue-buttons [id^="blue-button-"]'
+            )
+            : svgDocument.querySelectorAll(".screen-dot")
+      )
     : [];
 
 // SVG内の白いプログレスゲージを取得
