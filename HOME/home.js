@@ -4,7 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("JavaScript START");
+
 
 
     /* =====================================
@@ -86,41 +86,6 @@ function startScreenSlideshow() {
             // SVG内の4つのバーを取得
     const svgDocument = mainVisualSvg.contentDocument;
 
-    console.log("===== SVG実ファイル確認 =====");
-
-    console.log(
-        "読み込み先:",
-        mainVisualSvg.getAttribute("data")
-    );
-
-    console.log(
-        "SVGのルート要素:",
-        svgDocument.documentElement.outerHTML.substring(0, 500)
-    );
-
-    console.log(
-        "SVG内のレイヤー名:",
-        Array.from(svgDocument.querySelectorAll("g[id]"))
-            .map(function(element) {
-                return element.id;
-            })
-    );
-
-    console.log(
-        "SVG内の全グループ数:",
-        svgDocument.querySelectorAll("g").length
-    );
-
-    console.log(
-        "SVG内のscreen-dot数:",
-        svgDocument.querySelectorAll(".screen-dot").length
-    );
-
-    console.log(
-        "SVG内のdata-index数:",
-        svgDocument.querySelectorAll("[data-index]").length
-    );
-
     const screenDots = svgDocument
         ? svgDocument.querySelectorAll(".screen-dot")
         : [];
@@ -134,23 +99,16 @@ const progressAnimation = svgDocument
 // 白いゲージを最初から再スタート
 function restartProgressGauge() {
 
-    if (!progressAnimation) {
-        console.log("プログレスゲージが見つかりません");
-        return;
-    }
-
     if (
+        !progressAnimation ||
         typeof progressAnimation.beginElement !== "function"
     ) {
-        console.log("beginElementに対応していません");
         return;
     }
 
     try {
 
         progressAnimation.beginElement();
-
-        console.log("プログレスゲージを再スタートしました");
 
     } catch (error) {
 
