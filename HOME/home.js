@@ -134,11 +134,31 @@ const progressAnimation = svgDocument
 // 白いゲージを最初から再スタート
 function restartProgressGauge() {
 
+    if (!progressAnimation) {
+        console.log("プログレスゲージが見つかりません");
+        return;
+    }
+
     if (
-        progressAnimation &&
-        typeof progressAnimation.beginElement === "function"
+        typeof progressAnimation.beginElement !== "function"
     ) {
+        console.log("beginElementに対応していません");
+        return;
+    }
+
+    try {
+
         progressAnimation.beginElement();
+
+        console.log("プログレスゲージを再スタートしました");
+
+    } catch (error) {
+
+        console.error(
+            "プログレスゲージ再スタートエラー:",
+            error
+        );
+
     }
 
 }
