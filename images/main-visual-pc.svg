@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1920 1000">
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #004f8c;
+      }
+
+      .st1 {
+        fill: #294089;
+      }
+
+      .st2, .st3 {
+        fill: #3cc8d7;
+      }
+
+      .st3 {
+        fill-opacity: 0;
+      }
+
+      .st4, .st5 {
+        fill: #fff;
+      }
+
+      .st5, .st6 {
+        stroke: #3cc8d7;
+        stroke-miterlimit: 10;
+        stroke-width: 5px;
+      }
+
+      .st6 {
+        fill: none;
+      }
+
+      .st7 {
+        fill: #008296;
+      }
+
+      .st8 {
+        fill: url(#_名称未設定グラデーション);
+      }
+
+      .st9 {
+        opacity: 0;
+      }
+    </style>
+    <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="959.17" y1="368.12" x2="959.17" y2="-623.47" gradientTransform="translate(0 628.72)" gradientUnits="userSpaceOnUse">
+      <stop offset=".16" stop-color="#004f8c"/>
+      <stop offset="1" stop-color="#00648c"/>
+    </linearGradient>
+  </defs>
+  <g id="_レイヤー_1" data-name="レイヤー_1">
+    <g>
+      <rect class="st8" x="2.1" y="5.25" width="1914.15" height="991.59"/>
+      <path class="st2" d="M1912.49,8.42v985.24H5.85V8.42h1906.64ZM1920,2.09H-1.66v997.91h1921.66V2.09h0Z"/>
+    </g>
+    <rect class="st5" x="405.93" y="64.87" width="1510.32" height="817.6"/>
+    <rect class="st6" x="3.75" y="64.87" width="402.18" height="882.29"/>
+    <rect class="st6" x="1187.49" y="882.46" width="728.76" height="70.73"/>
+    <g>
+      <rect class="st7" x="2.29" y="953.19" width="1915.43" height="44.51"/>
+      <path class="st2" d="M1915.43,955.48v39.95H4.57v-39.95h1910.86ZM1920,950.91H0v49.09h1920v-49.09h0Z"/>
+    </g>
+    <g>
+      <g>
+        <rect class="st7" x="2.29" y="2.29" width="1915.43" height="44.51"/>
+        <path class="st2" d="M1915.43,4.57v39.95H4.57V4.57h1910.86ZM1920,0H0v49.09h1920V0h0Z"/>
+      </g>
+      <g>
+        <path class="st1" d="M37.55,14.62l-11.46,19.84c-.71,1.24.18,2.79,1.61,2.79h22.91c1.43,0,2.32-1.55,1.6-2.79l-11.46-19.84c-.71-1.24-2.5-1.24-3.21,0h0Z"/>
+        <path class="st1" d="M107.46,14.62l-11.46,19.84c-.72,1.24.18,2.79,1.6,2.79h22.91c1.43,0,2.32-1.55,1.6-2.79l-11.46-19.84c-.72-1.24-2.5-1.24-3.21,0h.01Z"/>
+        <path class="st1" d="M75.73,34.46l11.46-19.84c.72-1.24-.18-2.79-1.6-2.79h-22.91c-1.43,0-2.32,1.55-1.6,2.79l11.46,19.84c.72,1.24,2.5,1.24,3.21,0h-.01Z"/>
+      </g>
+    </g>
+    <g>
+      <g>
+        <circle class="st2" cx="1881.65" cy="975.45" r="12.38"/>
+        <circle class="st2" cx="1838.05" cy="975.45" r="12.37"/>
+        <circle class="st2" cx="1794.44" cy="975.45" r="12.38"/>
+      </g>
+      <g class="st9">
+        <circle class="st2" cx="1881.65" cy="975.45" r="12.38"/>
+        <circle class="st2" cx="1838.05" cy="975.45" r="12.37"/>
+        <circle class="st2" cx="1794.44" cy="975.45" r="12.38"/>
+      </g>
+    </g>
+  </g>
+  <g id="blue-buttons">
+    <g id="blue-button-01" data-index="0">
+      <polygon class="st7" points="1299.71 898.65 1209.71 898.65 1209.71 938.65 1299.71 938.65 1326.17 898.65 1299.71 898.65"/>
+      <polygon class="st2" points="1299.71 898.65 1209.71 898.65 1209.71 938.65 1299.71 938.65 1326.17 898.65 1299.71 898.65"/>
+    </g>
+    <g id="blue-button-02" data-index="1">
+      <polygon class="st7" points="1448.29 898.65 1358.29 898.65 1331.84 938.65 1358.29 938.65 1448.29 938.65 1474.75 898.65 1448.29 898.65"/>
+      <polygon class="st3" points="1448.29 898.65 1358.29 898.65 1331.84 938.65 1358.29 938.65 1448.29 938.65 1474.75 898.65 1448.29 898.65"/>
+    </g>
+    <g id="blue-button-03" data-index="2">
+      <polygon class="st7" points="1745.45 898.65 1655.45 898.65 1629 938.65 1655.45 938.65 1745.45 938.65 1771.91 898.65 1745.45 898.65"/>
+      <polygon class="st3" points="1745.45 898.65 1655.45 898.65 1629 938.65 1655.45 938.65 1745.45 938.65 1771.91 898.65 1745.45 898.65"/>
+    </g>
+    <g id="blue-button-04" data-index="2">
+      <polygon class="st7" points="1596.87 898.65 1506.87 898.65 1480.42 938.65 1506.87 938.65 1596.87 938.65 1623.33 898.65 1596.87 898.65"/>
+      <polygon class="st3" points="1596.87 898.65 1506.87 898.65 1480.42 938.65 1506.87 938.65 1596.87 938.65 1623.33 898.65 1596.87 898.65"/>
+    </g>
+    <g id="blue-button-05" data-index="3">
+      <polygon class="st7" points="1804.03 898.65 1777.58 938.65 1804.03 938.65 1894.03 938.65 1894.03 898.65 1804.03 898.65"/>
+      <polygon class="st3" points="1804.03 898.65 1777.58 938.65 1804.03 938.65 1894.03 938.65 1894.03 898.65 1804.03 898.65"/>
+    </g>
+  </g>
+  <g id="progress-bar">
+    <g id="progress-group">
+      <g id="_レイヤー_31">
+        <g id="_レイヤー_4">
+          <g>
+            <rect class="st4" x="1128.08" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="1145.75" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="1110.4" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="1092.73" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="1075.05" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="1057.38" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="1039.71" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="1022.04" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="1004.37" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="986.69" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="969.02" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="951.35" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="933.67" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="916" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="898.33" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="880.65" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="862.98" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="845.31" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="827.64" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="809.97" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="792.29" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="774.62" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="756.95" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="739.28" y="895.63" width="8.83" height="40"/>
+            <rect class="st4" x="721.6" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="703.93" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="686.25" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="668.58" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="650.91" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="633.24" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="615.57" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="597.89" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="580.22" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="562.55" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="544.88" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="527.2" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="509.53" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="491.85" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="474.18" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="456.51" y="895.63" width="8.84" height="40"/>
+            <rect class="st4" x="438.84" y="895.63" width="8.84" height="40"/>
+          </g>
+        </g>
+      </g>
+      <rect class="st0" x="423.99" y="890.59" width="737.1" height="52.13"/>
+    </g>
+  </g>
+</svg>
