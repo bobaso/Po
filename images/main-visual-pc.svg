@@ -44,7 +44,28 @@
       .st9 {
         opacity: 0;
       }
+            /* スライド切り替えボタン */
+      .blue-button {
+        cursor: pointer;
+        pointer-events: all;
+      }
+
+      .blue-button .button-face {
+        fill-opacity: 0;
+      }
+
+      .blue-button.is-active .button-face {
+        fill-opacity: 1;
+      }
     </style>
+        <clipPath id="progress-clip">
+      <rect
+        x="423.99"
+        y="890.59"
+        width="737.1"
+        height="52.13"
+      />
+    </clipPath>
     <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="959.17" y1="368.12" x2="959.17" y2="-623.47" gradientTransform="translate(0 628.72)" gradientUnits="userSpaceOnUse">
       <stop offset=".16" stop-color="#004f8c"/>
       <stop offset="1" stop-color="#00648c"/>
@@ -87,26 +108,26 @@
     </g>
   </g>
   <g id="blue-buttons">
-    <g id="blue-button-01" data-index="0">
-      <polygon class="st7" points="1299.71 898.65 1209.71 898.65 1209.71 938.65 1299.71 938.65 1326.17 898.65 1299.71 898.65"/>
-      <polygon class="st2" points="1299.71 898.65 1209.71 898.65 1209.71 938.65 1299.71 938.65 1326.17 898.65 1299.71 898.65"/>
-    </g>
-    <g id="blue-button-02" data-index="1">
-      <polygon class="st7" points="1448.29 898.65 1358.29 898.65 1331.84 938.65 1358.29 938.65 1448.29 938.65 1474.75 898.65 1448.29 898.65"/>
-      <polygon class="st3" points="1448.29 898.65 1358.29 898.65 1331.84 938.65 1358.29 938.65 1448.29 938.65 1474.75 898.65 1448.29 898.65"/>
-    </g>
-    <g id="blue-button-03" data-index="2">
-      <polygon class="st7" points="1745.45 898.65 1655.45 898.65 1629 938.65 1655.45 938.65 1745.45 938.65 1771.91 898.65 1745.45 898.65"/>
-      <polygon class="st3" points="1745.45 898.65 1655.45 898.65 1629 938.65 1655.45 938.65 1745.45 938.65 1771.91 898.65 1745.45 898.65"/>
-    </g>
-    <g id="blue-button-04" data-index="2">
-      <polygon class="st7" points="1596.87 898.65 1506.87 898.65 1480.42 938.65 1506.87 938.65 1596.87 938.65 1623.33 898.65 1596.87 898.65"/>
-      <polygon class="st3" points="1596.87 898.65 1506.87 898.65 1480.42 938.65 1506.87 938.65 1596.87 938.65 1623.33 898.65 1596.87 898.65"/>
-    </g>
-    <g id="blue-button-05" data-index="3">
-      <polygon class="st7" points="1804.03 898.65 1777.58 938.65 1804.03 938.65 1894.03 938.65 1894.03 898.65 1804.03 898.65"/>
-      <polygon class="st3" points="1804.03 898.65 1777.58 938.65 1804.03 938.65 1894.03 938.65 1894.03 898.65 1804.03 898.65"/>
-    </g>
+    <g id="blue-button-01" class="blue-button is-active" data-index="0" role="button" tabindex="0" aria-label="スライド1を表示">
+  <polygon class="st7" points="1299.71 898.65 1209.71 898.65 1209.71 938.65 1299.71 938.65 1326.17 898.65 1299.71 898.65"/>
+  <polygon class="st2 button-face" points="1299.71 898.65 1209.71 898.65 1209.71 938.65 1299.71 938.65 1326.17 898.65 1299.71 898.65"/>
+</g>
+    <g id="blue-button-02" class="blue-button" data-index="1" role="button" tabindex="0" aria-label="スライド2を表示">
+  <polygon class="st7" points="1448.29 898.65 1358.29 898.65 1331.84 938.65 1358.29 938.65 1448.29 938.65 1474.75 898.65 1448.29 898.65"/>
+  <polygon class="st3 button-face" points="1448.29 898.65 1358.29 898.65 1331.84 938.65 1358.29 938.65 1448.29 938.65 1474.75 898.65 1448.29 898.65"/>
+</g>
+    <g id="blue-button-03" class="blue-button" data-index="2" role="button" tabindex="0" aria-label="スライド3を表示">
+  <polygon class="st7" points="1745.45 898.65 1655.45 898.65 1629 938.65 1655.45 938.65 1745.45 938.65 1771.91 898.65 1745.45 898.65"/>
+  <polygon class="st3 button-face" points="1745.45 898.65 1655.45 898.65 1629 938.65 1655.45 938.65 1745.45 938.65 1771.91 898.65 1745.45 898.65"/>
+</g>
+    <g id="blue-button-04" class="blue-button" data-index="3" role="button" tabindex="0" aria-label="スライド4を表示">
+  <polygon class="st7" points="1596.87 898.65 1506.87 898.65 1480.42 938.65 1506.87 938.65 1596.87 938.65 1623.33 898.65 1596.87 898.65"/>
+  <polygon class="st3 button-face" points="1596.87 898.65 1506.87 898.65 1480.42 938.65 1506.87 938.65 1596.87 938.65 1623.33 898.65 1596.87 898.65"/>
+</g>
+    <g id="blue-button-05" class="blue-button" data-index="4" role="button" tabindex="0" aria-label="スライド5を表示">
+  <polygon class="st7" points="1804.03 898.65 1777.58 938.65 1804.03 938.65 1894.03 938.65 1894.03 898.65 1804.03 898.65"/>
+  <polygon class="st3 button-face" points="1804.03 898.65 1777.58 938.65 1804.03 938.65 1894.03 938.65 1894.03 898.65 1804.03 898.65"/>
+</g>
   </g>
   <g id="progress-bar">
     <g id="progress-group">
