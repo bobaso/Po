@@ -121,10 +121,6 @@ function restartProgressGauge() {
 
 }
    
-    console.log("===== バー取得チェック =====");
-    console.log("バーの取得数:", screenDots.length);
-    console.log("スライド画像数:", screenImages.length);
-    console.log("スライドショー開始状態:", screenSlideshowStarted);
    
     // バーの選択状態を更新
     function updateScreenDots(index) {
@@ -247,8 +243,6 @@ function restartProgressGauge() {
     screenDots.forEach(function (dot, index) {
 
         dot.addEventListener("click", function () {
-
-            console.log("バーがクリックされました:", index);
 
             showImage(index);
 
