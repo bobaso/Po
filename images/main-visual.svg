@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1440 675">
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #004f8c;
+      }
+
+      .st1 {
+        fill: #294089;
+      }
+
+      .st2, .st3 {
+        fill: #3cc8d7;
+      }
+
+      .st3 {
+        fill-opacity: 0;
+      }
+
+      .st4, .st5 {
+        fill: #fff;
+      }
+
+      .st5, .st6 {
+        stroke: #3cc8d7;
+        stroke-miterlimit: 10;
+        stroke-width: 5px;
+      }
+
+      .st6 {
+        fill: none;
+      }
+
+      .st7 {
+        fill: #008296;
+      }
+
+      .st8 {
+        fill: url(#_名称未設定グラデーション);
+      }
+    </style>
+    <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="720" y1="536.83" x2="720" y2="-20.48" gradientTransform="translate(0 80.72)" gradientUnits="userSpaceOnUse">
+      <stop offset=".16" stop-color="#004f8c"/>
+      <stop offset="1" stop-color="#00648c"/>
+    </linearGradient>
+  </defs>
+  <g id="_レイヤー_1" data-name="レイヤー_1">
+    <rect class="st8" x="82.5" y="60.24" width="1275" height="557.31"/>
+    <path class="st2" d="M1355,62.74v552.3H85V62.74h1270ZM1360,57.74H80v562.3h1280V57.74h0Z"/>
+    <rect class="st5" x="359.27" y="106.67" width="995.73" height="418.75"/>
+    <rect class="st6" x="883.35" y="525.42" width="474.15" height="55.98"/>
+    <rect class="st6" x="82.5" y="106.67" width="276.77" height="474.73"/>
+    <g>
+      <g>
+        <rect class="st7" x="82.5" y="581.4" width="1275" height="36.75"/>
+        <path class="st2" d="M1355,583.28v32.98H85v-32.98s1270,0,1270,0ZM1360,579.51H80v40.53h1280v-40.53h0Z"/>
+      </g>
+      <circle class="st2" cx="1328.2" cy="597.57" r="8.25"/>
+      <circle class="st2" cx="1299.13" cy="597.57" r="8.25"/>
+      <circle class="st2" cx="1270.06" cy="597.57" r="8.25"/>
+    </g>
+    <g>
+      <rect class="st7" x="82.5" y="56.85" width="1275" height="36.75"/>
+      <path class="st2" d="M1355,58.73v32.98H85v-32.98s1270,0,1270,0ZM1360,54.96H80v40.53h1280v-40.53h0Z"/>
+    </g>
+    <g>
+      <path class="st1" d="M103.84,65.39l-11.37,19.69c-.71,1.23.18,2.77,1.59,2.77h22.73c1.42,0,2.3-1.54,1.59-2.77l-11.37-19.69c-.71-1.23-2.48-1.23-3.19,0Z"/>
+      <path class="st1" d="M173.2,65.39l-11.37,19.69c-.71,1.23.18,2.77,1.59,2.77h22.73c1.42,0,2.3-1.54,1.59-2.77l-11.37-19.69c-.71-1.23-2.48-1.23-3.19,0h0Z"/>
+      <path class="st1" d="M141.72,85.06l11.37-19.69c.71-1.23-.18-2.77-1.59-2.77h-22.73c-1.42,0-2.3,1.54-1.59,2.77l11.37,19.69c.71,1.23,2.48,1.23,3.19,0h0Z"/>
+    </g>
+  </g>
+  <g id="_レイヤー_2" data-name="レイヤー_2">
+    <g>
+      <g id="blue-button-01" data-index="0">
+        <polygon class="st7" points="956.82 540.43 898.43 540.43 898.43 566.38 956.82 566.38 973.99 540.43 956.82 540.43"/>
+        <polygon class="st2" points="956.82 540.43 898.43 540.43 898.43 566.38 956.82 566.38 973.99 540.43 956.82 540.43"/>
+      </g>
+      <g id="blue-button-02" data-index="1">
+        <polygon class="st7" points="1053.22 540.43 994.83 540.43 977.67 566.38 994.83 566.38 1053.22 566.38 1070.39 540.43 1053.22 540.43"/>
+        <polygon class="st3" points="1053.22 540.43 994.83 540.43 977.67 566.38 994.83 566.38 1053.22 566.38 1070.39 540.43 1053.22 540.43"/>
+      </g>
+      <g id="blue-button-03" data-index="2">
+        <polygon class="st7" points="1246.02 540.43 1187.63 540.43 1170.47 566.38 1187.63 566.38 1246.02 566.38 1263.19 540.43 1246.02 540.43"/>
+        <polygon class="st3" points="1246.02 540.43 1187.63 540.43 1170.47 566.38 1187.63 566.38 1246.02 566.38 1263.19 540.43 1246.02 540.43"/>
+      </g>
+      <g id="blue-button-04" data-index="2">
+        <polygon class="st7" points="1149.62 540.43 1091.23 540.43 1074.07 566.38 1091.23 566.38 1149.62 566.38 1166.79 540.43 1149.62 540.43"/>
+        <polygon class="st3" points="1149.62 540.43 1091.23 540.43 1074.07 566.38 1091.23 566.38 1149.62 566.38 1166.79 540.43 1149.62 540.43"/>
+      </g>
+      <g id="blue-button-05" data-index="3">
+        <polygon class="st7" points="1284.03 540.43 1266.87 566.38 1284.03 566.38 1342.42 566.38 1342.42 540.43 1284.03 540.43"/>
+        <polygon class="st3" points="1284.03 540.43 1266.87 566.38 1284.03 566.38 1342.42 566.38 1342.42 540.43 1284.03 540.43"/>
+      </g>
+    </g>
+  </g>
+  <g id="_レイヤー_3" data-name="レイヤー_3">
+    <g id="_レイヤー_31" data-name="_レイヤー_3">
+      <g id="uuid-9ea4a014-fc2d-4057-8f82-7aa7aa2f7098" data-name="_レイヤー_31">
+        <g id="_レイヤー_4">
+          <g>
+            <rect class="st4" x="833.96" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="845.3" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="822.62" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="811.28" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="799.93" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="788.59" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="777.25" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="765.91" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="754.58" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="743.23" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="731.89" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="720.55" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="709.21" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="697.87" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="686.53" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="675.18" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="663.84" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="652.5" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="641.16" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="629.82" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="618.48" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="607.14" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="595.8" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="584.46" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="573.11" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="561.77" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="550.43" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="539.09" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="527.75" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="516.41" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="505.07" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="493.73" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="482.39" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="471.05" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="459.71" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="448.36" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="437.02" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="425.68" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="414.34" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="403" y="540.57" width="5.67" height="25.67"/>
+            <rect class="st4" x="391.66" y="540.57" width="5.67" height="25.67"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <rect class="st0" x="374.68" y="535.96" width="493.27" height="34.89"/>
+  </g>
+</svg>
