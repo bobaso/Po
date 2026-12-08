@@ -386,7 +386,7 @@ function initializeMainVisualSvg() {
     "SVG内のボタン取得数:",
     svgDocument.querySelectorAll('[id^="blue-button-"]').length
 );
-    );
+    
 
     svgReady = true;
 
