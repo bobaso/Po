@@ -129,8 +129,8 @@
   <polygon class="st3 button-face" points="1804.03 898.65 1777.58 938.65 1804.03 938.65 1894.03 938.65 1894.03 898.65 1804.03 898.65"/>
 </g>
   </g>
-  <g id="progress-bar">
-    <g id="progress-group">
+    <g id="progress-bar">
+    <g id="progress-group" clip-path="url(#progress-clip)">
       <g id="_レイヤー_31">
         <g id="_レイヤー_4">
           <g>
@@ -178,7 +178,25 @@
           </g>
         </g>
       </g>
-      <rect class="st0" x="423.99" y="890.59" width="737.1" height="52.13"/>
+            <rect
+        class="st0"
+        x="423.99"
+        y="890.59"
+        width="737.1"
+        height="52.13"
+      >
+        <animateTransform
+          id="progress-animation"
+          attributeName="transform"
+          type="translate"
+          from="0 0"
+          to="737.1 0"
+          dur="8s"
+          begin="0s"
+          repeatCount="1"
+          fill="freeze"
+        />
+      </rect>
     </g>
   </g>
 </svg>
