@@ -88,10 +88,23 @@ function startScreenSlideshow() {
     const svgDocument = mainVisualSvg.contentDocument;
 
 const screenDots = svgDocument
-    ? svgDocument.querySelectorAll(
-        '[id^="blue-button-"]'
+    ? (
+        pcMediaQuery.matches
+            ? svgDocument.querySelectorAll(
+                '#blue-buttons [id^="blue-button-"]'
+              )
+            : svgDocument.querySelectorAll(
+                '#_レイヤー_2 [id^="blue-button-"]'
+              )
       )
     : [];
+
+console.log(
+    "ボタン取得数:",
+    screenDots.length,
+    "表示モード:",
+    pcMediaQuery.matches ? "PC" : "モバイル"
+);
 
 // SVG内の白いプログレスゲージを取得
 const progressAnimation = svgDocument
