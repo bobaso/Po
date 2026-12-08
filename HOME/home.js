@@ -11,21 +11,51 @@ window.addEventListener("pageshow", function (event) {
     console.log("BFCacheからの復帰:", event.persisted);
 
     const mainVisual = document.querySelector(".main-visual");
+    const mainVisualSvg = document.getElementById("main-visual-svg");
 
-    console.log(
-        "メインビジュアル:",
-        mainVisual
-    );
-
-    console.log(
-        "is-visible:",
+    console.log("is-visible:",
         mainVisual
             ? mainVisual.classList.contains("is-visible")
             : "要素なし"
     );
 
-});
+    if (mainVisual) {
 
+        const style = window.getComputedStyle(mainVisual);
+
+        console.log("メインビジュアル opacity:", style.opacity);
+        console.log("メインビジュアル visibility:", style.visibility);
+        console.log("メインビジュアル display:", style.display);
+
+        console.log(
+            "メインビジュアルのサイズ:",
+            mainVisual.getBoundingClientRect()
+        );
+
+    }
+
+    if (mainVisualSvg) {
+
+        console.log("SVG object:", mainVisualSvg);
+        console.log("SVG objectのサイズ:",
+            mainVisualSvg.getBoundingClientRect()
+        );
+
+        console.log(
+            "SVG contentDocument:",
+            mainVisualSvg.contentDocument
+        );
+
+        console.log(
+            "SVG読み込み状態:",
+            mainVisualSvg.contentDocument
+                ? mainVisualSvg.contentDocument.documentElement.tagName
+                : "未読み込み"
+        );
+
+    }
+
+});
 document.addEventListener("DOMContentLoaded", function () {
 
 
