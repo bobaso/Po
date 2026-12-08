@@ -87,13 +87,9 @@ function startScreenSlideshow() {
             // SVG内の4つのバーを取得
     const svgDocument = mainVisualSvg.contentDocument;
 
-    const screenDots = svgDocument
-    ? (
-        pcMediaQuery.matches
-            ? svgDocument.querySelectorAll(
-                '#blue-buttons [id^="blue-button-"]'
-            )
-            : svgDocument.querySelectorAll(".screen-dot")
+const screenDots = svgDocument
+    ? svgDocument.querySelectorAll(
+        '[id^="blue-button-"]'
       )
     : [];
 
