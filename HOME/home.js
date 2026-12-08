@@ -1,61 +1,59 @@
 /* =========================================
    ローディング処理
 ========================================= */
+
 /* =====================================
-   ブラウザの戻る操作による復帰確認
+   ブラウザの戻る操作によるSVG表示復元
 ===================================== */
 
 window.addEventListener("pageshow", function (event) {
 
-    console.log("ページ復帰を検出");
-    console.log("BFCacheからの復帰:", event.persisted);
+    if (!event.persisted) return;
+
+    console.log("BFCacheからHOMEに復帰しました");
 
     const mainVisual = document.querySelector(".main-visual");
     const mainVisualSvg = document.getElementById("main-visual-svg");
 
-    console.log("is-visible:",
-        mainVisual
-            ? mainVisual.classList.contains("is-visible")
-            : "要素なし"
-    );
+    if (!mainVisual || !mainVisualSvg) return;
 
-    if (mainVisual) {
+    // メインビジュアルの表示状態を維持
+    mainVisual.classList.add("is-visible");
 
-        const style = window.getComputedStyle(mainVisual);
+    // SVG内部のアニメーションを再開
+    const restoreSvg = function () {
 
-        console.log("メインビジュアル opacity:", style.opacity);
-        console.log("メインビジュアル visibility:", style.visibility);
-        console.log("メインビジュアル display:", style.display);
+        const svgDocument = mainVisualSvg.contentDocument;
 
-        console.log(
-            "メインビジュアルのサイズ:",
-            mainVisual.getBoundingClientRect()
-        );
+        if (!svgDocument) return;
 
-    }
+        const svgRoot = svgDocument.documentElement;
 
-    if (mainVisualSvg) {
+        if (!svgRoot || svgRoot.tagName.toLowerCase() !== "svg") {
+            return;
+        }
 
-        console.log("SVG object:", mainVisualSvg);
-        console.log("SVG objectのサイズ:",
-            mainVisualSvg.getBoundingClientRect()
-        );
+        if (typeof svgRoot.unpauseAnimations === "function") {
+            svgRoot.unpauseAnimations();
+        }
 
-        console.log(
-            "SVG contentDocument:",
-            mainVisualSvg.contentDocument
-        );
+        // 描画更新を促す
+        mainVisualSvg.style.visibility = "hidden";
 
-        console.log(
-            "SVG読み込み状態:",
-            mainVisualSvg.contentDocument
-                ? mainVisualSvg.contentDocument.documentElement.tagName
-                : "未読み込み"
-        );
+        requestAnimationFrame(function () {
 
-    }
+            mainVisualSvg.style.visibility = "visible";
+
+        });
+
+        console.log("SVG表示復元処理を実行しました");
+
+    };
+
+    restoreSvg();
 
 });
+
 document.addEventListener("DOMContentLoaded", function () {
 
 
