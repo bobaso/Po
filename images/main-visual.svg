@@ -40,7 +40,28 @@
       .st8 {
         fill: url(#_名称未設定グラデーション);
       }
+          .blue-button {
+        cursor: pointer;
+        pointer-events: all;
+      }
+
+      .blue-button .button-face {
+        fill-opacity: 0;
+      }
+
+      .blue-button.is-active .button-face {
+        fill-opacity: 1;
+      }
     </style>
+
+    <clipPath id="progress-clip">
+      <rect
+        x="374.68"
+        y="535.96"
+        width="493.27"
+        height="34.89"
+      />
+    </clipPath>
     <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="720" y1="536.83" x2="720" y2="-20.48" gradientTransform="translate(0 80.72)" gradientUnits="userSpaceOnUse">
       <stop offset=".16" stop-color="#004f8c"/>
       <stop offset="1" stop-color="#00648c"/>
@@ -73,29 +94,64 @@
   </g>
   <g id="_レイヤー_2" data-name="レイヤー_2">
     <g>
-      <g id="blue-button-01" data-index="0">
-        <polygon class="st7" points="956.82 540.43 898.43 540.43 898.43 566.38 956.82 566.38 973.99 540.43 956.82 540.43"/>
-        <polygon class="st2" points="956.82 540.43 898.43 540.43 898.43 566.38 956.82 566.38 973.99 540.43 956.82 540.43"/>
-      </g>
-      <g id="blue-button-02" data-index="1">
-        <polygon class="st7" points="1053.22 540.43 994.83 540.43 977.67 566.38 994.83 566.38 1053.22 566.38 1070.39 540.43 1053.22 540.43"/>
-        <polygon class="st3" points="1053.22 540.43 994.83 540.43 977.67 566.38 994.83 566.38 1053.22 566.38 1070.39 540.43 1053.22 540.43"/>
-      </g>
-      <g id="blue-button-03" data-index="2">
-        <polygon class="st7" points="1246.02 540.43 1187.63 540.43 1170.47 566.38 1187.63 566.38 1246.02 566.38 1263.19 540.43 1246.02 540.43"/>
-        <polygon class="st3" points="1246.02 540.43 1187.63 540.43 1170.47 566.38 1187.63 566.38 1246.02 566.38 1263.19 540.43 1246.02 540.43"/>
-      </g>
-      <g id="blue-button-04" data-index="2">
-        <polygon class="st7" points="1149.62 540.43 1091.23 540.43 1074.07 566.38 1091.23 566.38 1149.62 566.38 1166.79 540.43 1149.62 540.43"/>
-        <polygon class="st3" points="1149.62 540.43 1091.23 540.43 1074.07 566.38 1091.23 566.38 1149.62 566.38 1166.79 540.43 1149.62 540.43"/>
-      </g>
-      <g id="blue-button-05" data-index="3">
-        <polygon class="st7" points="1284.03 540.43 1266.87 566.38 1284.03 566.38 1342.42 566.38 1342.42 540.43 1284.03 540.43"/>
-        <polygon class="st3" points="1284.03 540.43 1266.87 566.38 1284.03 566.38 1342.42 566.38 1342.42 540.43 1284.03 540.43"/>
-      </g>
+      <g
+  id="blue-button-01"
+  class="blue-button is-active"
+  data-index="0"
+  role="button"
+  tabindex="0"
+  aria-label="スライド1"
+>
+  <polygon class="st7" points="956.82 540.43 898.43 540.43 898.43 566.38 956.82 566.38 973.99 540.43 956.82 540.43"/>
+  <polygon class="st2 button-face" points="956.82 540.43 898.43 540.43 898.43 566.38 956.82 566.38 973.99 540.43 956.82 540.43"/>
+</g>
+      <g
+  id="blue-button-02"
+  class="blue-button"
+  data-index="1"
+  role="button"
+  tabindex="0"
+  aria-label="スライド2"
+>
+  <polygon class="st7" points="1053.22 540.43 994.83 540.43 977.67 566.38 994.83 566.38 1053.22 566.38 1070.39 540.43 1053.22 540.43"/>
+  <polygon class="st3 button-face" points="1053.22 540.43 994.83 540.43 977.67 566.38 994.83 566.38 1053.22 566.38 1070.39 540.43 1053.22 540.43"/>
+</g>
+      <g
+  id="blue-button-03"
+  class="blue-button"
+  data-index="2"
+  role="button"
+  tabindex="0"
+  aria-label="スライド3"
+>
+  <polygon class="st7" points="1246.02 540.43 1187.63 540.43 1170.47 566.38 1187.63 566.38 1246.02 566.38 1263.19 540.43 1246.02 540.43"/>
+  <polygon class="st3 button-face" points="1246.02 540.43 1187.63 540.43 1170.47 566.38 1187.63 566.38 1246.02 566.38 1263.19 540.43 1246.02 540.43"/>
+</g>
+      <g
+  id="blue-button-04"
+  class="blue-button"
+  data-index="3"
+  role="button"
+  tabindex="0"
+  aria-label="スライド4"
+>
+  <polygon class="st7" points="1149.62 540.43 1091.23 540.43 1074.07 566.38 1091.23 566.38 1149.62 566.38 1166.79 540.43 1149.62 540.43"/>
+  <polygon class="st3 button-face" points="1149.62 540.43 1091.23 540.43 1074.07 566.38 1091.23 566.38 1149.62 566.38 1166.79 540.43 1149.62 540.43"/>
+</g>
+      <g
+  id="blue-button-05"
+  class="blue-button"
+  data-index="4"
+  role="button"
+  tabindex="0"
+  aria-label="スライド5"
+>
+  <polygon class="st7" points="1284.03 540.43 1266.87 566.38 1284.03 566.38 1342.42 566.38 1342.42 540.43 1284.03 540.43"/>
+  <polygon class="st3 button-face" points="1284.03 540.43 1266.87 566.38 1284.03 566.38 1342.42 566.38 1342.42 540.43 1284.03 540.43"/>
+</g>
     </g>
   </g>
-  <g id="_レイヤー_3" data-name="レイヤー_3">
+  <g id="_レイヤー_3" data-name="_レイヤー_3" clip-path="url(#progress-clip)">
     <g id="_レイヤー_31" data-name="_レイヤー_3">
       <g id="uuid-9ea4a014-fc2d-4057-8f82-7aa7aa2f7098" data-name="_レイヤー_31">
         <g id="_レイヤー_4">
@@ -145,6 +201,18 @@
         </g>
       </g>
     </g>
-    <rect class="st0" x="374.68" y="535.96" width="493.27" height="34.89"/>
+    <rect class="st0" x="374.68" y="535.96" width="493.27" height="34.89">
+  <animateTransform
+    id="progress-animation"
+    attributeName="transform"
+    type="translate"
+    from="0 0"
+    to="493.27 0"
+    dur="8s"
+    begin="0s"
+    repeatCount="1"
+    fill="freeze"
+  />
+</rect>
   </g>
 </svg>
