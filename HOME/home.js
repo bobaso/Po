@@ -64,8 +64,19 @@ let screenSlideshowStarted = false;
 
 function startScreenSlideshow() {
 
-    if (screenSlideshowStarted) return;
-    if (!screenImages.length || !screenLink) return;
+    console.log("スライドショー開始関数が呼び出されました");
+    console.log("画像数:", screenImages.length);
+    console.log("リンク:", screenLink);
+
+    if (screenSlideshowStarted) {
+        console.log("既にスライドショーは開始済みです");
+        return;
+    }
+
+    if (!screenImages.length || !screenLink) {
+        console.log("開始できません：画像またはリンクが取得できていません");
+        return;
+    }
 
     screenSlideshowStarted = true;
 
@@ -296,11 +307,6 @@ function restartProgressGauge() {
 
 }
 
-console.log("スライドショー開始");
-
-console.log("画像数:", screenImages.length);
-
-console.log("リンク:", screenLink);
 /* =====================================
    両方のアニメーションを同時に開始
 ===================================== */
@@ -377,8 +383,9 @@ function initializeMainVisualSvg() {
     );
 
     console.log(
-        "SVG内のバー取得数:",
-        svgDocument.querySelectorAll(".screen-dot").length
+    "SVG内のボタン取得数:",
+    svgDocument.querySelectorAll('[id^="blue-button-"]').length
+);
     );
 
     svgReady = true;
