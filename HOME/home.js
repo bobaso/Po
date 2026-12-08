@@ -1,6 +1,30 @@
 /* =========================================
    ローディング処理
 ========================================= */
+/* =====================================
+   ブラウザの戻る操作による復帰確認
+===================================== */
+
+window.addEventListener("pageshow", function (event) {
+
+    console.log("ページ復帰を検出");
+    console.log("BFCacheからの復帰:", event.persisted);
+
+    const mainVisual = document.querySelector(".main-visual");
+
+    console.log(
+        "メインビジュアル:",
+        mainVisual
+    );
+
+    console.log(
+        "is-visible:",
+        mainVisual
+            ? mainVisual.classList.contains("is-visible")
+            : "要素なし"
+    );
+
+});
 
 document.addEventListener("DOMContentLoaded", function () {
 
