@@ -98,7 +98,14 @@ const screenDots = svgDocument
               )
       )
     : [];
+console.log("SVG文書:", svgDocument);
 
+console.log("SVG内のボタン数:", screenDots.length);
+
+console.log(
+    "取得したボタン:",
+    Array.from(screenDots).map(dot => dot.id)
+);
 console.log(
     "ボタン取得数:",
     screenDots.length,
@@ -260,9 +267,11 @@ function restartProgressGauge() {
 
         dot.addEventListener("click", function () {
 
-            showImage(index);
+    console.log("クリック検出:", dot.id, index);
 
-        });
+    showImage(index);
+
+});
 
         // キーボード操作にも対応
         dot.addEventListener("keydown", function (event) {
@@ -287,7 +296,11 @@ function restartProgressGauge() {
 
 }
 
+console.log("スライドショー開始");
 
+console.log("画像数:", screenImages.length);
+
+console.log("リンク:", screenLink);
 /* =====================================
    両方のアニメーションを同時に開始
 ===================================== */
