@@ -108,6 +108,7 @@ const screenLink =
 let svgReady = false;
 let visualStartRequested = false;
 let screenSlideshowStarted = false;
+   let showScreenImage = null;
 
 /* =====================================
    screen-object01 スライドショー
@@ -120,8 +121,67 @@ function startScreenSlideshow() {
     console.log("画像数:", screenImages.length);
     console.log("リンク:", screenLink);
 
+        // 現在読み込まれているSVGのボタンを取得
+    const svgDocument = mainVisualSvg.contentDocument;
+
+    const screenDots = svgDocument
+        ? (
+            pcMediaQuery.matches
+                ? svgDocument.querySelectorAll(
+                    '#blue-buttons [id^="blue-button-"]'
+                  )
+                : svgDocument.querySelectorAll(
+                    '#_レイヤー_2 [id^="blue-button-"]'
+                  )
+          )
+        : [];
+
+    // ドットボタンにイベントを登録
+    function bindScreenDots(handler) {
+
+        screenDots.forEach(function (dot, index) {
+
+            // 同じボタンへの二重登録を防止
+            if (dot.__screenSlideBound) return;
+
+            dot.__screenSlideBound = true;
+
+            dot.addEventListener("click", function () {
+
+                console.log("クリック検出:", dot.id, index);
+
+                handler(index);
+
+            });
+
+            dot.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+
+                    event.preventDefault();
+
+                    handler(index);
+
+                }
+
+            });
+
+        });
+
+    }
+
+    // スライドショー開始済みならボタンだけ再登録
     if (screenSlideshowStarted) {
-        console.log("既にスライドショーは開始済みです");
+
+        console.log("既存スライドショーのボタンを再接続");
+
+        if (typeof showScreenImage === "function") {
+            bindScreenDots(showScreenImage);
+        }
+
         return;
     }
 
@@ -147,20 +207,7 @@ function startScreenSlideshow() {
     let slideshowTimer = null;
     let cleanupTimer = null;
 
-            // SVG内の4つのバーを取得
-    const svgDocument = mainVisualSvg.contentDocument;
-
-const screenDots = svgDocument
-    ? (
-        pcMediaQuery.matches
-            ? svgDocument.querySelectorAll(
-                '#blue-buttons [id^="blue-button-"]'
-              )
-            : svgDocument.querySelectorAll(
-                '#_レイヤー_2 [id^="blue-button-"]'
-              )
-      )
-    : [];
+            
 console.log("SVG文書:", svgDocument);
 
 console.log("SVG内のボタン数:", screenDots.length);
@@ -209,9 +256,22 @@ function restartProgressGauge() {
    
    
     // バーの選択状態を更新
-    function updateScreenDots(index) {
+        function updateScreenDots(index) {
 
-        screenDots.forEach(function (dot, i) {
+        const currentSvgDocument =
+            mainVisualSvg.contentDocument;
+
+        if (!currentSvgDocument) return;
+
+        const currentScreenDots = pcMediaQuery.matches
+            ? currentSvgDocument.querySelectorAll(
+                '#blue-buttons [id^="blue-button-"]'
+              )
+            : currentSvgDocument.querySelectorAll(
+                '#_レイヤー_2 [id^="blue-button-"]'
+              );
+
+        currentScreenDots.forEach(function (dot, i) {
 
             dot.classList.toggle(
                 "is-active",
@@ -324,35 +384,11 @@ function restartProgressGauge() {
 
     updateScreenDots(0);
 
-    // バーのクリック・タップ操作
+        // 現在のスライド切り替え関数を保存
+    showScreenImage = showImage;
 
-    screenDots.forEach(function (dot, index) {
-
-        dot.addEventListener("click", function () {
-
-    console.log("クリック検出:", dot.id, index);
-
-    showImage(index);
-
-});
-
-        // キーボード操作にも対応
-        dot.addEventListener("keydown", function (event) {
-
-            if (
-                event.key === "Enter" ||
-                event.key === " "
-            ) {
-
-                event.preventDefault();
-
-                showImage(index);
-
-            }
-
-        });
-
-    });
+    // ドットボタンにイベント登録
+    bindScreenDots(showScreenImage);
 
     // 最初の自動切り替え
     scheduleNextImage();
