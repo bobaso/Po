@@ -876,17 +876,35 @@ background-image:
     opacity: 1;
 }
 
-/* カーソル：初期状態 */
-.button01 #_x30_6_x5F_TYPING_x5F_CURSOR,
-.button02 #_x30_6_x5F_TYPING_x5F_CURSOR {
+
+/* =========================================
+   WORK・PROFILE共通
+   カーソル初期状態
+========================================= */
+
+.button01 #typing-cursor-1,
+.button01 #typing-cursor-2,
+.button01 #typing-cursor-3,
+.button01 #typing-cursor-4,
+.button02 #typing-cursor-1,
+.button02 #typing-cursor-2,
+.button02 #typing-cursor-3,
+.button02 #typing-cursor-4 {
     opacity: 0;
 }
 
-/* カーソル：点滅 */
-.button01 #_x30_6_x5F_TYPING_x5F_CURSOR.is-visible,
-.button02 #_x30_6_x5F_TYPING_x5F_CURSOR.is-visible {
+/* カーソル点滅 */
+.button01 #typing-cursor-1.is-visible,
+.button01 #typing-cursor-2.is-visible,
+.button01 #typing-cursor-3.is-visible,
+.button01 #typing-cursor-4.is-visible,
+.button02 #typing-cursor-1.is-visible,
+.button02 #typing-cursor-2.is-visible,
+.button02 #typing-cursor-3.is-visible,
+.button02 #typing-cursor-4.is-visible {
     animation: commonButtonCursorBlink 0.7s steps(1) infinite;
 }
+
 
 /* PROFILE：通常時の文字を表示 */
 .button02 #_x30_4_x5F_Profile_x5F_TEXT {
