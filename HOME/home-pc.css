@@ -214,7 +214,7 @@
 
 /* 通常時は非表示 */
 .button01 #_x30_6_x5F_TYPING_x5F_CURSOR {
-    opacity: 0;
+    opacity: 1;
 }
 
 /* タイピング完了後に点滅 */
