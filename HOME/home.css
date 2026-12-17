@@ -724,21 +724,15 @@ background-image:
    スクロールオブジェクトの中央に配置
 ========================================= */
 
+
 .screen-object01-text {
     position: absolute;
-
-    left: 59.4444%;
-    top: 47.6296%;
-
-    width: 25.9674%;
-    height: auto;
-
-    transform: translate(-50%, -50%);
-
+    left: 46.529%;
+    top: 42.3295%;
+    width: 27.7696%;
+    height: 9.6591%;
+    z-index: 6;
     display: block;
-
-    z-index: 11;
-
     pointer-events: none;
 }
 
