@@ -32,12 +32,19 @@
     object-fit: fill;
 }
 
+/* =========================================
+   PC版 screen object01
+========================================= */
+
 .screen-object01 {
     position: absolute;
-    left: 7.5%;
-    top: 3.1%;
-    width: 27.6042%;
-    height: 26.7%;
+
+    left: 144px;
+    top: 31px;
+
+    width: 530px;
+    height: 267px;
+
     overflow: hidden;
     z-index: 5;
 }
