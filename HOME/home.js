@@ -915,8 +915,8 @@ if (skipLoading) {
 document.addEventListener("DOMContentLoaded", function () {
 
     const buttons = document.querySelectorAll(
-        ".main-visual-button.button01, .main-visual-button.button02"
-    );
+    ".main-visual-button.button01"
+);
 
     const isPC = window.matchMedia(
         "(hover: hover) and (pointer: fine)"
