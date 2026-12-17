@@ -1011,8 +1011,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        }
-
         // PC：マウスホバー
         if (isPC) {
 
