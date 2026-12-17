@@ -34,10 +34,11 @@
 
 .screen-object01 {
     position: absolute;
-    left: 21.25%;
-    top: 8.9%;
-    width: 78.5%;
-    height: 76%;
+    left: 7.5%;
+    top: 3.1%;
+    width: 27.6042%;
+    height: 26.7%;
+}
     overflow: hidden;
     z-index: 5;
 }
