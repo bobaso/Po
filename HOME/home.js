@@ -998,16 +998,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // 文字とカーソルを同時に順番に表示
             typingChars.forEach(function (char, index) {
+    const timer = setTimeout(function () {
 
-                const timer = setTimeout(function () {
+        // 文字を追加表示
+        char.classList.add("is-visible");
 
-                    char.classList.add("is-visible");
-                    typingCursors[index].classList.add("is-visible");
+        // すべてのカーソルを一度非表示にする
+        typingCursors.forEach(function (cursor) {
+            cursor.classList.remove("is-visible");
+        });
 
-                }, startDelay + characterDelay * index);
+        // 現在の文字の後ろにあるカーソルだけ表示
+        typingCursors[index].classList.add("is-visible");
 
-                typingTimers.push(timer);
-            });
+    }, startDelay + characterDelay * index);
+
+    typingTimers.push(timer);
+});
         }
 
 
