@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1920 1000">
+  <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #294089;
+      }
+
+      .st1 {
+        fill: #3cc8d7;
+      }
+
+      .st2 {
+        fill: #fff;
+      }
+
+      .st2, .st3 {
+        stroke: #3cc8d7;
+        stroke-miterlimit: 10;
+        stroke-width: 5px;
+      }
+
+      .st3 {
+        fill: none;
+      }
+
+      .st4 {
+        fill: #008296;
+      }
+
+      .st5 {
+        fill: url(#_名称未設定グラデーション);
+      }
+
+      .st6 {
+        opacity: 0;
+      }
+    </style>
+    <linearGradient id="_名称未設定グラデーション" data-name="名称未設定グラデーション" x1="959.17" y1="-35.88" x2="959.17" y2="-1027.47" gradientTransform="translate(0 1032.7199)" gradientUnits="userSpaceOnUse">
+      <stop offset=".16" stop-color="#004f8c"/>
+      <stop offset="1" stop-color="#00648c"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect class="st5" x="2.1" y="5.25" width="1914.15" height="991.59"/>
+    <path class="st1" d="M1912.49,8.42v985.24H5.85V8.42h1906.64ZM1920,2.09H-1.66v997.91h1921.66V2.09h0Z"/>
+  </g>
+  <rect class="st2" x="405.93" y="64.87" width="1510.32" height="888.32"/>
+  <rect class="st3" x="3.75" y="64.87" width="402.18" height="888.32"/>
+  <g>
+    <rect class="st4" x="2.29" y="953.19" width="1915.43" height="44.51"/>
+    <path class="st1" d="M1915.43,955.48v39.95H4.57v-39.95h1910.86ZM1920,950.91H0v49.09h1920v-49.09h0Z"/>
+  </g>
+  <g>
+    <g>
+      <rect class="st4" x="2.29" y="2.29" width="1915.43" height="44.51"/>
+      <path class="st1" d="M1915.43,4.57v39.95H4.57V4.57h1910.86ZM1920,0H0v49.09h1920V0h0Z"/>
+    </g>
+    <g>
+      <path class="st0" d="M37.55,14.62l-11.46,19.84c-.71,1.24.18,2.79,1.61,2.79h22.91c1.43,0,2.32-1.55,1.6-2.79l-11.46-19.84c-.71-1.24-2.5-1.24-3.21,0h0Z"/>
+      <path class="st0" d="M107.46,14.62l-11.46,19.84c-.72,1.24.18,2.79,1.6,2.79h22.91c1.43,0,2.32-1.55,1.6-2.79l-11.46-19.84c-.72-1.24-2.5-1.24-3.21,0,0,0,.02,0,.02,0Z"/>
+      <path class="st0" d="M75.73,34.46l11.46-19.84c.72-1.24-.18-2.79-1.6-2.79h-22.91c-1.43,0-2.32,1.55-1.6,2.79l11.46,19.84c.72,1.24,2.5,1.24,3.21,0h-.02Z"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <circle class="st1" cx="1881.65" cy="975.45" r="12.38"/>
+      <circle class="st1" cx="1838.05" cy="975.45" r="12.37"/>
+      <circle class="st1" cx="1794.44" cy="975.45" r="12.38"/>
+    </g>
+    <g class="st6">
+      <circle class="st1" cx="1881.65" cy="975.45" r="12.38"/>
+      <circle class="st1" cx="1838.05" cy="975.45" r="12.37"/>
+      <circle class="st1" cx="1794.44" cy="975.45" r="12.38"/>
+    </g>
+  </g>
+</svg>
