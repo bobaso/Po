@@ -924,6 +924,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     buttons.forEach(function (button) {
 
+        
+        // 文字パーツを取得
         const typingChars = [
             button.querySelector("#typing-char-1"),
             button.querySelector("#typing-char-2"),
@@ -931,11 +933,18 @@ document.addEventListener("DOMContentLoaded", function () {
             button.querySelector("#typing-char-4")
         ];
 
-        const cursor = button.querySelector(
-            "#_x30_6_x5F_TYPING_x5F_CURSOR"
-        );
+        // 文字ごとのカーソルを取得
+        const typingCursors = [
+            button.querySelector("#typing-cursor-1"),
+            button.querySelector("#typing-cursor-2"),
+            button.querySelector("#typing-cursor-3"),
+            button.querySelector("#typing-cursor-4")
+        ];
 
-        if (typingChars.some(char => !char) || !cursor) {
+        if (
+            typingChars.some(char => !char) ||
+            typingCursors.some(cursor => !cursor)
+        ) {
             console.log("Button typing elements not found");
             return;
         }
@@ -951,7 +960,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             typingTimers = [];
-
         }
 
         // 通常状態に戻す
@@ -965,8 +973,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 char.classList.remove("is-visible");
             });
 
-            cursor.classList.remove("is-visible");
-
+            typingCursors.forEach(function (cursor) {
+                cursor.classList.remove("is-visible");
+            });
         }
 
         // タイピング開始
@@ -980,29 +989,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 char.classList.remove("is-visible");
             });
 
-            cursor.classList.remove("is-visible");
+            typingCursors.forEach(function (cursor) {
+                cursor.classList.remove("is-visible");
+            });
 
             const startDelay = 200;
             const characterDelay = 140;
 
+            // 文字とカーソルを同時に順番に表示
             typingChars.forEach(function (char, index) {
 
                 const timer = setTimeout(function () {
+
                     char.classList.add("is-visible");
+                    typingCursors[index].classList.add("is-visible");
+
                 }, startDelay + characterDelay * index);
 
                 typingTimers.push(timer);
-
             });
+        }
 
-            // 全文字表示後にカーソルを表示
-            const cursorTimer = setTimeout(function () {
-
-                cursor.classList.add("is-visible");
-
-            }, startDelay + characterDelay * typingChars.length);
-
-            typingTimers.push(cursorTimer);
 
         }
 
