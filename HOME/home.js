@@ -994,7 +994,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             const startDelay = 200;
-            const characterDelay = 140;
+            const characterDelay = 160;
 
             // 文字とカーソルを同時に順番に表示
             typingChars.forEach(function (char, index) {
