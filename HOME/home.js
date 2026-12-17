@@ -907,16 +907,18 @@ if (skipLoading) {
 });
 
 
+
 /* =========================================
    WORK・PROFILE共通
+   外部SVG対応
    PC：ホバー / スマホ：タップ
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const buttons = document.querySelectorAll(
-    ".main-visual-button.button01"
-);
+        ".main-visual-button"
+    );
 
     const isPC = window.matchMedia(
         "(hover: hover) and (pointer: fine)"
@@ -924,133 +926,182 @@ document.addEventListener("DOMContentLoaded", function () {
 
     buttons.forEach(function (button) {
 
-        
-        // 文字パーツを取得
-        const typingChars = [
-            button.querySelector("#typing-char-1"),
-            button.querySelector("#typing-char-2"),
-            button.querySelector("#typing-char-3"),
-            button.querySelector("#typing-char-4")
-        ];
+        const svgObject = button.querySelector(
+            ".main-visual-button-svg"
+        );
 
-        // 文字ごとのカーソルを取得
-        const typingCursors = [
-            button.querySelector("#typing-cursor-1"),
-            button.querySelector("#typing-cursor-2"),
-            button.querySelector("#typing-cursor-3"),
-            button.querySelector("#typing-cursor-4")
-        ];
-
-        if (
-            typingChars.some(char => !char) ||
-            typingCursors.some(cursor => !cursor)
-        ) {
-            console.log("Button typing elements not found");
+        if (!svgObject) {
+            console.log("外部SVGが見つかりません:", button);
             return;
         }
 
         let typingTimers = [];
         let navigationTimer = null;
+        let initialized = false;
 
-        // タイマーを停止
-        function clearTypingTimers() {
+        // 外部SVGの読み込み完了後に初期化
+        function initializeButtonSvg() {
 
-            typingTimers.forEach(function (timer) {
-                clearTimeout(timer);
-            });
+            if (initialized) return;
 
-            typingTimers = [];
+            const svgDocument = svgObject.contentDocument;
+
+            if (!svgDocument) {
+                console.log("ボタンSVGを取得できません:", button);
+                return;
+            }
+
+            const svgRoot = svgDocument.documentElement;
+
+            if (
+                !svgRoot ||
+                svgRoot.tagName.toLowerCase() !== "svg"
+            ) {
+                return;
+            }
+
+            const typingChars = [
+                svgDocument.getElementById("typing-char-1"),
+                svgDocument.getElementById("typing-char-2"),
+                svgDocument.getElementById("typing-char-3"),
+                svgDocument.getElementById("typing-char-4")
+            ];
+
+            const typingCursors = [
+                svgDocument.getElementById("typing-cursor-1"),
+                svgDocument.getElementById("typing-cursor-2"),
+                svgDocument.getElementById("typing-cursor-3"),
+                svgDocument.getElementById("typing-cursor-4")
+            ];
+
+            if (
+                typingChars.some(char => !char) ||
+                typingCursors.some(cursor => !cursor)
+            ) {
+                console.log(
+                    "文字またはカーソルが見つかりません:",
+                    button
+                );
+                return;
+            }
+
+            initialized = true;
+
+            // タイマーを停止
+            function clearTypingTimers() {
+
+                typingTimers.forEach(function (timer) {
+                    clearTimeout(timer);
+                });
+
+                typingTimers = [];
+            }
+
+            // 通常状態に戻す
+            function resetTyping() {
+
+                clearTypingTimers();
+
+                button.classList.remove("is-active");
+                svgRoot.classList.remove("is-active");
+
+                typingChars.forEach(function (char) {
+                    char.classList.remove("is-visible");
+                });
+
+                typingCursors.forEach(function (cursor) {
+                    cursor.classList.remove("is-visible");
+                });
+            }
+
+            // タイピング開始
+            function startTyping() {
+
+                clearTypingTimers();
+
+                button.classList.add("is-active");
+                svgRoot.classList.add("is-active");
+
+                typingChars.forEach(function (char) {
+                    char.classList.remove("is-visible");
+                });
+
+                typingCursors.forEach(function (cursor) {
+                    cursor.classList.remove("is-visible");
+                });
+
+                const startDelay = 200;
+                const characterDelay = 180;
+
+                typingChars.forEach(function (char, index) {
+
+                    const timer = setTimeout(function () {
+
+                        char.classList.add("is-visible");
+
+                        typingCursors.forEach(function (cursor) {
+                            cursor.classList.remove("is-visible");
+                        });
+
+                        typingCursors[index].classList.add("is-visible");
+
+                    }, startDelay + characterDelay * index);
+
+                    typingTimers.push(timer);
+                });
+            }
+
+            // PC：マウスホバー
+            if (isPC) {
+
+                button.addEventListener(
+                    "mouseenter",
+                    startTyping
+                );
+
+                button.addEventListener(
+                    "mouseleave",
+                    resetTyping
+                );
+
+            }
+
+            // スマホ：タップ
+            else {
+
+                button.addEventListener("click", function (event) {
+
+                    event.preventDefault();
+
+                    clearTimeout(navigationTimer);
+
+                    startTyping();
+
+                    navigationTimer = setTimeout(function () {
+
+                        window.location.href = button.href;
+
+                    }, 900);
+
+                });
+
+            }
+
+            console.log(
+                "ボタンSVG初期化完了:",
+                svgObject.getAttribute("data")
+            );
         }
 
-        // 通常状態に戻す
-        function resetTyping() {
+        // SVG読み込み完了時
+        svgObject.addEventListener(
+            "load",
+            initializeButtonSvg
+        );
 
-            clearTypingTimers();
-
-            button.classList.remove("is-active");
-
-            typingChars.forEach(function (char) {
-                char.classList.remove("is-visible");
-            });
-
-            typingCursors.forEach(function (cursor) {
-                cursor.classList.remove("is-visible");
-            });
-        }
-
-        // タイピング開始
-        function startTyping() {
-
-            clearTypingTimers();
-
-            button.classList.add("is-active");
-
-            typingChars.forEach(function (char) {
-                char.classList.remove("is-visible");
-            });
-
-            typingCursors.forEach(function (cursor) {
-                cursor.classList.remove("is-visible");
-            });
-
-            const startDelay = 200;
-            const characterDelay = 180;
-
-            // 文字とカーソルを同時に順番に表示
-            typingChars.forEach(function (char, index) {
-    const timer = setTimeout(function () {
-
-        // 文字を追加表示
-        char.classList.add("is-visible");
-
-        // すべてのカーソルを一度非表示にする
-        typingCursors.forEach(function (cursor) {
-            cursor.classList.remove("is-visible");
-        });
-
-        // 現在の文字の後ろにあるカーソルだけ表示
-        typingCursors[index].classList.add("is-visible");
-
-    }, startDelay + characterDelay * index);
-
-    typingTimers.push(timer);
-});
-        }
-
-
-        // PC：マウスホバー
-        if (isPC) {
-
-            button.addEventListener("mouseenter", startTyping);
-
-            button.addEventListener("mouseleave", resetTyping);
-
-        }
-
-        // スマホ：タップ
-        else {
-
-            button.addEventListener("click", function (event) {
-
-                event.preventDefault();
-
-                clearTimeout(navigationTimer);
-
-                startTyping();
-
-                // タイピング完了後にページ遷移
-                navigationTimer = setTimeout(function () {
-
-                    window.location.href = button.href;
-
-                }, 900);
-
-            });
-
-        }
+        // すでに読み込み済みの場合
+        initializeButtonSvg();
 
     });
 
 });
-
-
