@@ -6,9 +6,6 @@
 const profilePages =
     document.querySelectorAll(".profile-page");
 
-const canvasWidth = 1920;
-const canvasHeight = 1000;
-
 let currentPage = 0;
 
 let isScrolling = false;
@@ -18,32 +15,36 @@ let isScrolling = false;
    画面サイズに合わせて縮尺変更
 ========================================= */
 
+
 function resizeProfilePages() {
 
-    const scaleX =
-        window.innerWidth / canvasWidth;
+    const isPC = window.matchMedia("(min-width: 769px)").matches;
 
-    const scaleY =
-        window.innerHeight / canvasHeight;
+    // PCとスマホで基準サイズを分ける
+    const canvasWidth = isPC ? 1920 : 1440;
+    const canvasHeight = isPC ? 1000 : 675;
 
-    const scale =
-        Math.min(scaleX, scaleY);
+    // PC版はHOMEと同じ表示サイズ計算
+    const scaleX = isPC
+        ? (window.innerWidth * 0.9) / canvasWidth
+        : window.innerWidth / canvasWidth;
 
+    const scaleY = isPC
+        ? (window.innerHeight * 0.9) / canvasHeight
+        : window.innerHeight / canvasHeight;
+
+    const scale = Math.min(scaleX, scaleY);
 
     profilePages.forEach((page, index) => {
 
-const moveY =
-    (index - currentPage) *
-    window.innerHeight;
+        const moveY = (index - currentPage) * window.innerHeight;
 
-page.style.transform =
-    `translateY(${moveY}px) scale(${scale})`;
+        page.style.transform =
+            `translateY(${moveY}px) scale(${scale})`;
 
-page.style.transformOrigin =
-    "center center";
+        page.style.transformOrigin = "center center";
 
     });
-
 }
 
 
