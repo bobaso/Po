@@ -562,3 +562,258 @@ profileButtons.forEach(function (button) {
 
 });
 
+
+/* =========================================
+   PROFILE ボタンアニメーション
+========================================= */
+
+const profileButtons =
+    document.querySelectorAll(
+        ".profile-page .main-visual-button"
+    );
+
+profileButtons.forEach((button) => {
+
+    const svgObject =
+        button.querySelector(
+            ".main-visual-button-svg"
+        );
+
+    if (!svgObject) return;
+
+    let typingTimers = [];
+
+    let isAnimating = false;
+
+    /* SVG内の要素を取得 */
+    function getTypingElements() {
+
+        const svgDocument =
+            svgObject.contentDocument;
+
+        if (!svgDocument) return null;
+
+        const svgRoot =
+            svgDocument.documentElement;
+
+        const typingGroup =
+            svgRoot.querySelector(
+                "#_x30_5_x5F_TYPING_x5F_TEXT"
+            );
+
+        const cursorGroup =
+            svgRoot.querySelector(
+                "#_x30_6_x5F_TYPING_x5F_CURSOR"
+            );
+
+        if (!typingGroup || !cursorGroup) {
+            return null;
+        }
+
+        const chars =
+            Array.from(
+                typingGroup.querySelectorAll("path")
+            );
+
+        const cursors =
+            Array.from(
+                cursorGroup.querySelectorAll("rect")
+            );
+
+        return {
+            svgRoot,
+            chars,
+            cursors
+        };
+    }
+
+
+    /* タイピング演出をリセット */
+    function resetTyping() {
+
+        typingTimers.forEach(clearTimeout);
+        typingTimers = [];
+
+        const elements =
+            getTypingElements();
+
+        if (!elements) return;
+
+        const {
+            svgRoot,
+            chars,
+            cursors
+        } = elements;
+
+        button.classList.remove("is-active");
+        svgRoot.classList.remove("is-active");
+
+        chars.forEach((char) => {
+            char.classList.remove("is-visible");
+        });
+
+        cursors.forEach((cursor) => {
+            cursor.classList.remove("is-visible");
+        });
+
+        isAnimating = false;
+    }
+
+
+    /* タイピング演出開始 */
+    function startTyping() {
+
+        if (isAnimating) return;
+
+        const elements =
+            getTypingElements();
+
+        if (!elements) return;
+
+        const {
+            svgRoot,
+            chars,
+            cursors
+        } = elements;
+
+        if (chars.length === 0) return;
+
+        isAnimating = true;
+
+        button.classList.add("is-active");
+        svgRoot.classList.add("is-active");
+
+        chars.forEach((char) => {
+            char.classList.remove("is-visible");
+        });
+
+        cursors.forEach((cursor) => {
+            cursor.classList.remove("is-visible");
+        });
+
+        /* HOW TO MAKEは18文字なので短い間隔にする */
+        const startDelay = 200;
+
+        const characterDelay =
+            chars.length > 4 ? 35 : 180;
+
+        /* HOW TO MAKEのカーソルは全体を点滅 */
+        if (cursors.length > 4) {
+
+            cursors.forEach((cursor) => {
+                cursor.classList.add("is-visible");
+            });
+
+        }
+
+        /* 文字を順番に表示 */
+        chars.forEach((char, index) => {
+
+            const timer = setTimeout(() => {
+
+                char.classList.add("is-visible");
+
+                /* WORK・PROFILEのカーソル */
+                if (cursors.length <= 4 && cursors[index]) {
+
+                    cursors[index].classList.add(
+                        "is-visible"
+                    );
+
+                }
+
+            }, startDelay + index * characterDelay);
+
+            typingTimers.push(timer);
+
+        });
+    }
+
+
+    /* SVG読み込み後にイベント設定 */
+    function setupButton() {
+
+        if (button.dataset.animationReady === "true") {
+            return;
+        }
+
+        const elements =
+            getTypingElements();
+
+        if (!elements) return;
+
+        button.dataset.animationReady = "true";
+
+        const isPC =
+            window.matchMedia(
+                "(hover: hover) and (pointer: fine)"
+            ).matches;
+
+        if (isPC) {
+
+            /* PC：マウスを乗せる */
+            button.addEventListener(
+                "mouseenter",
+                startTyping
+            );
+
+            /* PC：マウスを離す */
+            button.addEventListener(
+                "mouseleave",
+                resetTyping
+            );
+
+        } else {
+
+            /* スマホ：タップ */
+            button.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    startTyping();
+
+                    const elements =
+                        getTypingElements();
+
+                    const characterCount =
+                        elements ? elements.chars.length : 0;
+
+                    const characterDelay =
+                        characterCount > 4 ? 35 : 180;
+
+                    const animationTime =
+                        200 +
+                        Math.max(0, characterCount - 1) *
+                        characterDelay +
+                        200;
+
+                    setTimeout(() => {
+                        window.location.href =
+                            button.href;
+                    }, Math.max(900, animationTime));
+
+                }
+            );
+
+        }
+    }
+
+
+    /* SVGの読み込みを待つ */
+    svgObject.addEventListener(
+        "load",
+        setupButton
+    );
+
+    /* すでに読み込み済みの場合 */
+    if (svgObject.contentDocument &&
+        svgObject.contentDocument.documentElement) {
+
+        setupButton();
+
+    }
+
+});
+
