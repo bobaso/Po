@@ -16,15 +16,14 @@ let isScrolling = false;
 ========================================= */
 
 
+
 function resizeProfilePages() {
 
     const isPC = window.matchMedia("(min-width: 769px)").matches;
 
-    // PCとスマホで基準サイズを分ける
     const canvasWidth = isPC ? 1920 : 1440;
     const canvasHeight = isPC ? 1000 : 675;
 
-    // PC版はHOMEと同じ表示サイズ計算
     const scaleX = isPC
         ? (window.innerWidth * 0.9) / canvasWidth
         : window.innerWidth / canvasWidth;
@@ -39,14 +38,17 @@ function resizeProfilePages() {
 
         const moveY = (index - currentPage) * window.innerHeight;
 
-        page.style.transform =
-            `translateY(${moveY}px) scale(${scale})`;
+        if (isPC) {
+            page.style.transform =
+                `translate(-50%, -50%) translateY(${moveY}px) scale(${scale})`;
+        } else {
+            page.style.transform =
+                `translateY(${moveY}px) scale(${scale})`;
+        }
 
         page.style.transformOrigin = "center center";
-
     });
 }
-
 
 /* =========================================
    初期表示
