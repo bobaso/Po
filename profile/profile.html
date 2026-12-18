@@ -12,7 +12,15 @@
 
     <title>PROFILE</title>
 
-    <link rel="stylesheet" href="profile.css">
+    <!-- スマホ版・共通CSS -->
+<link rel="stylesheet" href="profile.css">
+
+<!-- PC版専用CSS -->
+<link
+    rel="stylesheet"
+    href="profile-pc.css"
+    media="screen and (min-width: 769px)"
+>
 
 </head>
 
@@ -30,11 +38,13 @@
 
         <!-- メインビジュアル -->
 
-        <img
-            src="../images/profile-main-visual.png"
-            alt="PROFILE"
-            class="main-visual-image"
-        >
+        <object
+    id="profile-main-visual-svg-01"
+    type="image/svg+xml"
+    data="../images/main-visual-pc-profile.svg"
+    class="main-visual-image"
+    aria-label="PROFILE"
+></object>
 <!-- =========================================
      スクロール案内
 ========================================= -->
@@ -187,11 +197,13 @@
 
         <!-- メインビジュアル -->
 
-        <img
-            src="../images/profile-main-visual.png"
-            alt="PROFILE"
-            class="main-visual-image"
-        >
+        <object
+    id="profile-main-visual-svg-01"
+    type="image/svg+xml"
+    data="../images/main-visual-pc-profile.svg"
+    class="main-visual-image"
+    aria-label="PROFILE"
+></object>
 <!-- =========================================
      スクロール案内
 ========================================= -->
