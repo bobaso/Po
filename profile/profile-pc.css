@@ -68,3 +68,18 @@
     height: 100%;
     object-fit: fill;
 }
+
+
+/* =========================================
+   PC版 PROFILE ボタン画像の配置リセット
+   位置は親リンク側で管理する
+========================================= */
+
+.profile-button01-link img,
+.profile-button02-link img {
+    position: static;
+    left: auto;
+    top: auto;
+    margin: 0;
+    transform: none;
+}
