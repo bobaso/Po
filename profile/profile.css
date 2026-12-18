@@ -2,40 +2,23 @@
    PROFILE 画面
 ========================================= */
 
+/* PROFILEページの基本サイズ（スマホ・共通） */
 .profile-page {
-    position: fixed;
+    width: 1440px;
+    height: 675px;
+}
 
-    top: 50%;
-    left: 50%;
-
-    width: 1920px;
-    height: 1000px;
-
-    margin-left: -960px;
-    margin-top: -500px;
+/* メインビジュアル */
+.profile-page .main-visual {
+    width: 1440px;
+    height: 675px;
 }
 
 /* =========================================
    メインビジュアル
 ========================================= */
 
-.profile-page .main-visual {
-    position: absolute;
 
-    top: 0;
-    left: 0;
-
-    width: 1920px;
-    height: 1000px;
-
-    opacity: 0;
-
-    transform: translateX(-100px);
-
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease;
-}
 .main-visual.is-visible {
     opacity: 1;
     transform: translateX(0);
