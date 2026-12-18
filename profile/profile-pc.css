@@ -53,33 +53,14 @@
     height: 10.4%;
 }
 
-/* ボタン画像 */
-.profile-button01-link picture,
-.profile-button02-link picture {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.profile-button01-link img,
-.profile-button02-link img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-}
-
-
 /* =========================================
-   PC版 PROFILE ボタン画像の配置リセット
-   位置は親リンク側で管理する
+   PC版 PROFILE ボタンSVG
 ========================================= */
 
-.profile-button01-link img,
-.profile-button02-link img {
-    position: static;
-    left: auto;
-    top: auto;
-    margin: 0;
-    transform: none;
+.profile-button01-link .main-visual-button-svg,
+.profile-button02-link .main-visual-button-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
