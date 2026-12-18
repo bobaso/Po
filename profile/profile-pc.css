@@ -24,3 +24,47 @@
     width: 100%;
     height: 100%;
 }
+
+/* =========================================
+   PC版 PROFILE ボタン配置
+   HOME PC版と同じ位置・サイズ
+========================================= */
+
+.profile-button01-link,
+.profile-button02-link {
+    position: absolute;
+    display: block;
+    z-index: 6;
+}
+
+/* WORK */
+.profile-button01-link {
+    left: 2.1875%;
+    top: 26.6%;
+    width: 16.7708%;
+    height: 10.4%;
+}
+
+/* PROFILE */
+.profile-button02-link {
+    left: 2.1875%;
+    top: 39.5%;
+    width: 16.7708%;
+    height: 10.4%;
+}
+
+/* ボタン画像 */
+.profile-button01-link picture,
+.profile-button02-link picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.profile-button01-link img,
+.profile-button02-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
