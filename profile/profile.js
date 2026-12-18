@@ -280,3 +280,285 @@ window.addEventListener(
 );
 
 
+/* =========================================
+   PROFILE ボタンアニメーション
+   HOMEと共通の動作
+========================================= */
+
+const profileButtons =
+    document.querySelectorAll(
+        ".profile-page .main-visual-button"
+    );
+
+
+profileButtons.forEach(function (button) {
+
+    const svgObject =
+        button.querySelector(
+            ".main-visual-button-svg"
+        );
+
+    if (!svgObject) return;
+
+
+    let svgRoot = null;
+
+    let typingTimers = [];
+
+    let navigationTimer = null;
+
+
+    /* =====================================
+       SVG内部の要素を取得
+    ===================================== */
+
+    function setupButtonAnimation() {
+
+        const svgDocument =
+            svgObject.contentDocument;
+
+        if (!svgDocument) return;
+
+        svgRoot =
+            svgDocument.documentElement;
+
+        if (!svgRoot) return;
+
+        /* 二重初期化を防止 */
+
+        if (button.dataset.animationReady === "true") {
+            return;
+        }
+
+        button.dataset.animationReady = "true";
+
+
+        /* =================================
+           タイピング文字・カーソル取得
+        ================================= */
+
+        const typingChars = [];
+
+        const typingCursors = [];
+
+        for (let i = 1; i <= 4; i++) {
+
+            typingChars.push(
+                svgDocument.getElementById(
+                    "typing-char-" + i
+                )
+            );
+
+            typingCursors.push(
+                svgDocument.getElementById(
+                    "typing-cursor-" + i
+                )
+            );
+
+        }
+
+
+        /* =================================
+           アニメーションリセット
+        ================================= */
+
+        function resetTyping() {
+
+            typingTimers.forEach(function (timer) {
+                clearTimeout(timer);
+            });
+
+            typingTimers = [];
+
+
+            clearTimeout(navigationTimer);
+
+
+            svgRoot.classList.remove(
+                "is-active"
+            );
+
+
+            typingChars.forEach(function (char) {
+
+                if (char) {
+                    char.classList.remove(
+                        "is-visible"
+                    );
+                }
+
+            });
+
+
+            typingCursors.forEach(function (cursor) {
+
+                if (cursor) {
+                    cursor.classList.remove(
+                        "is-visible"
+                    );
+                }
+
+            });
+
+        }
+
+
+        /* =================================
+           タイピング開始
+        ================================= */
+
+        function startTyping() {
+
+            resetTyping();
+
+
+            /* SVG全体をアクティブにする */
+
+            svgRoot.classList.add(
+                "is-active"
+            );
+
+
+            const startDelay = 200;
+
+            const characterDelay = 180;
+
+
+            typingChars.forEach(function (char, index) {
+
+                const timer = setTimeout(function () {
+
+                    /* 文字を表示 */
+
+                    if (char) {
+                        char.classList.add(
+                            "is-visible"
+                        );
+                    }
+
+
+                    /* カーソルを切り替える */
+
+                    typingCursors.forEach(
+                        function (cursor) {
+
+                            if (cursor) {
+                                cursor.classList.remove(
+                                    "is-visible"
+                                );
+                            }
+
+                        }
+                    );
+
+
+                    if (typingCursors[index]) {
+
+                        typingCursors[index].classList.add(
+                            "is-visible"
+                        );
+
+                    }
+
+                }, startDelay + characterDelay * index);
+
+
+                typingTimers.push(timer);
+
+            });
+
+        }
+
+
+        /* =================================
+           PC版：マウスホバー
+        ================================= */
+
+        button.addEventListener(
+            "mouseenter",
+            function () {
+
+                const isPC =
+                    window.matchMedia(
+                        "(hover: hover) and (pointer: fine)"
+                    ).matches;
+
+                if (!isPC) return;
+
+                startTyping();
+
+            }
+        );
+
+
+        button.addEventListener(
+            "mouseleave",
+            function () {
+
+                const isPC =
+                    window.matchMedia(
+                        "(hover: hover) and (pointer: fine)"
+                    ).matches;
+
+                if (!isPC) return;
+
+                resetTyping();
+
+            }
+        );
+
+
+        /* =================================
+           スマホ版：タップ
+        ================================= */
+
+        button.addEventListener(
+            "click",
+            function (event) {
+
+                const isPC =
+                    window.matchMedia(
+                        "(hover: hover) and (pointer: fine)"
+                    ).matches;
+
+                if (isPC) return;
+
+
+                event.preventDefault();
+
+
+                startTyping();
+
+
+                navigationTimer = setTimeout(
+                    function () {
+
+                        window.location.href =
+                            button.href;
+
+                    },
+                    900
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================
+       SVG読み込み完了後に初期化
+    ===================================== */
+
+    svgObject.addEventListener(
+        "load",
+        setupButtonAnimation
+    );
+
+
+    /* 読み込み済みの場合にも対応 */
+
+    setupButtonAnimation();
+
+});
+
