@@ -2,6 +2,7 @@
    ローディング処理
 ========================================= */
 
+let restoreScreenSlideshow = null;
 /* =====================================
    ブラウザの戻る操作によるSVG表示復元
 ===================================== */
@@ -50,7 +51,20 @@ window.addEventListener("pageshow", function (event) {
 
     };
 
-    restoreSvg();
+        restoreSvg();
+
+    // スライドショーの表示状態も復元
+    requestAnimationFrame(function () {
+
+        if (typeof restoreScreenSlideshow === "function") {
+
+            restoreScreenSlideshow();
+
+            console.log("スライドショーの表示を復元しました");
+
+        }
+
+    });
 
 });
 
@@ -363,7 +377,54 @@ function restartProgressGauge() {
         // 次の自動切り替え
         scheduleNextImage();
     }
+    // ブラウザの戻る操作後にスライドショーを復元
+    restoreScreenSlideshow = function () {
 
+        if (!screenImages.length || !screenLink) return;
+
+        // 既存のタイマーを停止
+        clearTimeout(slideshowTimer);
+        clearTimeout(cleanupTimer);
+
+        // すべての画像の表示状態をリセット
+        screenImages.forEach(function (image) {
+
+            image.classList.remove(
+                "active",
+                "zoom-out",
+                "blur-out"
+            );
+
+        });
+
+        // 現在の画像を再表示
+        const currentImage = screenImages[currentIndex];
+
+        currentImage.classList.add("active");
+
+        void currentImage.offsetWidth;
+
+        currentImage.classList.add("zoom-out");
+
+        // リンク先を現在の画像に合わせる
+        screenLink.href = urls[currentIndex];
+
+        // ボタンとプログレスゲージを復元
+        updateScreenDots(currentIndex);
+
+        restartProgressGauge();
+
+        // 自動切り替えを再開
+        scheduleNextImage();
+
+        console.log(
+            "復元した画像:",
+            currentIndex,
+            "画像読み込み幅:",
+            currentImage.naturalWidth
+        );
+
+    };
     // 初期画像の設定
     screenImages.forEach(function (image) {
 
