@@ -188,21 +188,11 @@ function startScreenSlideshow() {
     }
 
     
-// スライドショー開始済みならボタンの状態とイベントを復元
+// スライドショー開始済みならボタンだけ再登録
 if (screenSlideshowStarted) {
 
     console.log("既存スライドショーのボタンを再接続");
 
-    // 現在のスライド番号を新しいSVGに反映
-    const currentActiveImage = Array.from(screenImages).findIndex(
-        image => image.classList.contains("active")
-    );
-
-    if (currentActiveImage !== -1) {
-        updateScreenDots(currentActiveImage);
-    }
-
-    // ボタンのイベントを再登録
     if (typeof showScreenImage === "function") {
         bindScreenDots(showScreenImage);
     }
