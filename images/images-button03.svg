@@ -22,10 +22,83 @@
       .st4 {
         fill: #008296;
       }
+      /* =========================================
+   ボタン背景のアニメーション
+========================================= */
+
+#hover-fill {
+    clip-path: polygon(
+        -200% 0,
+        -20% 0,
+        -40% 100%,
+        -200% 100%
+    );
+    transition: clip-path 0.5s ease;
+}
+
+svg.is-active #hover-fill {
+    clip-path: polygon(
+        -200% 0,
+        120% 0,
+        100% 100%,
+        -200% 100%
+    );
+}
+
+
+/* =========================================
+   通常文字の切り替え
+========================================= */
+
+#_x30_4_x5F_HowtoMake_x5F_TEXT {
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+svg.is-active #_x30_4_x5F_HowtoMake_x5F_TEXT {
+    opacity: 0;
+}
+
+
+/* =========================================
+   タイピング文字
+========================================= */
+
+#_x30_5_x5F_TYPING_x5F_TEXT path {
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+#_x30_5_x5F_TYPING_x5F_TEXT path.is-visible {
+    opacity: 1;
+}
+
+
+/* =========================================
+   タイピングカーソル
+========================================= */
+
+#_x30_6_x5F_TYPING_x5F_CURSOR rect {
+    opacity: 0;
+}
+
+#_x30_6_x5F_TYPING_x5F_CURSOR rect.is-visible {
+    animation: howtoCursorBlink 0.7s steps(1) infinite;
+}
+
+@keyframes howtoCursorBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+
+    50%, 100% {
+        opacity: 0;
+    }
+}
     </style>
   </defs>
   <g id="_x30_1_x5F_BASE_x5F_DESIGN">
-    <polygon class="st1" points="-.14 -.43 -.14 88.59 41.51 129.57 399.86 129.57 399.86 40.54 358.22 -.43 -.14 -.43"/>
+    <polygon id="hover-fill" class="st1" points="-.14 -.43 -.14 88.59 41.51 129.57 399.86 129.57 399.86 40.54 358.22 -.43 -.14 -.43"/>
     <polygon class="st4" points="43.56 124.57 4.87 86.5 4.87 4.57 356.17 4.57 394.87 42.64 394.87 124.57 43.56 124.57"/>
     <path class="st1" d="M1.86,103.74l24.22,23.83H1.86v-23.83h0ZM-.14,98.97v30.6h31.11L-.14,98.97H-.14Z"/>
     <path class="st1" d="M397.86,1.57v23.83l-24.22-23.83s24.22,0,24.22,0ZM399.86-.43h-31.1l31.1,30.6V-.43h0Z"/>
