@@ -187,17 +187,29 @@ function startScreenSlideshow() {
 
     }
 
-    // スライドショー開始済みならボタンだけ再登録
-    if (screenSlideshowStarted) {
+    
+// スライドショー開始済みならボタンの状態とイベントを復元
+if (screenSlideshowStarted) {
 
-        console.log("既存スライドショーのボタンを再接続");
+    console.log("既存スライドショーのボタンを再接続");
 
-        if (typeof showScreenImage === "function") {
-            bindScreenDots(showScreenImage);
-        }
+    // 現在のスライド番号を新しいSVGに反映
+    const currentActiveImage = Array.from(screenImages).findIndex(
+        image => image.classList.contains("active")
+    );
 
-        return;
+    if (currentActiveImage !== -1) {
+        updateScreenDots(currentActiveImage);
     }
+
+    // ボタンのイベントを再登録
+    if (typeof showScreenImage === "function") {
+        bindScreenDots(showScreenImage);
+    }
+
+    return;
+}
+
 
     if (!screenImages.length || !screenLink) {
         console.log("開始できません：画像またはリンクが取得できていません");
