@@ -6,8 +6,8 @@
 const profilePages =
     document.querySelectorAll(".profile-page");
 
-const canvasWidth = 1440;
-const canvasHeight = 675;
+const canvasWidth = 1920;
+const canvasHeight = 1000;
 
 let currentPage = 0;
 
