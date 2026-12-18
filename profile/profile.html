@@ -39,7 +39,7 @@
         <!-- メインビジュアル -->
 
         <object
-    id="profile-main-visual-svg-01"
+    id="profile-main-visual-svg-02"
     type="image/svg+xml"
     data="../images/main-visual-pc-profile.svg"
     class="main-visual-image"
@@ -156,7 +156,9 @@
 
         </a>
 
+    </section>
 
+</div>
 
 <!-- =========================================
      PROFILE 画面2
@@ -388,38 +390,50 @@
     </div>
 </div>       
 <!-- =========================================
-             button01 WORK
+     button01 WORK
 ========================================= -->
 
-        <a href="../work/work.html">
+<a href="../work/work.html" class="profile-button01-link">
 
-            <img
-                src="../images/images-button01.png"
-                alt="WORK"
-                class="profile-button01"
-            >
+    <picture>
+        <source
+            media="(min-width: 769px)"
+            srcset="../images/images-button01.svg"
+        >
 
-        </a>
+        <img
+            src="../images/images-button01.png"
+            alt="WORK"
+            class="profile-button01"
+        >
+    </picture>
+
+</a>
 
 
 <!-- =========================================
-             button02 PROFILE
+     button02 PROFILE
 ========================================= -->
 
-        <a href="profile.html">
+<a href="../profile/profile.html" class="profile-button02-link">
 
-            <img
-                src="../images/images-button02.png"
-                alt="PROFILE"
-                class="profile-button02"
-            >
+    <picture>
+        <source
+            media="(min-width: 769px)"
+            srcset="../images/images-button02.svg"
+        >
 
-        </a>
+        <img
+            src="../images/images-button02.png"
+            alt="PROFILE"
+            class="profile-button02"
+        >
+    </picture>
 
-    </section>
+</a>
+ </section>
 
 </div>
-
 
 
 <!-- =========================================
