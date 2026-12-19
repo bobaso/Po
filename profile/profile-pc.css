@@ -135,7 +135,10 @@
 
     width: 1504px;
     height: 883px;
-
+   
+    padding: 10px;
+    box-sizing: border-box;
+   
     box-sizing: border-box;
     z-index: 50;
 
@@ -143,7 +146,7 @@
 
     color: #ffffff;
     font-family: "DotGothic16", sans-serif;
-    font-size: 32px;
+    font-size: 25px;
     line-height: 1.5;
     text-align: left;
     overflow: hidden;
