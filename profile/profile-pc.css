@@ -162,3 +162,28 @@
     top: 372px;
 
 }
+/* =========================================
+   画面2 PROFILE タイトル（PC版）
+   1920 × 1000 基準
+========================================= */
+
+.profile-page01 .images-text02 {
+
+    position: absolute;
+
+    left: 431px;
+    top: 82px;
+
+    width: 395px;
+    height: 64px;
+
+}
+
+.profile-page01 .images-text02 img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+}
