@@ -124,16 +124,50 @@
 }
 /* =========================================
    PROFILE 文章表示範囲
+   PC版新基準：677 × 352px
    画面1・画面2共通
-   基準サイズ：677 × 352px
 ========================================= */
 
+/* 文章エリア：新しい基準サイズ */
+.profile-text-area {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 677px;
+    height: 352px;
+
+    box-sizing: border-box;
+
+    z-index: 5;
+
+    overflow: visible;
+}
+
+/* 文章全体 */
+.profile-text {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 677px;
+    height: 352px;
+
+    box-sizing: border-box;
+}
+
+/* 文章の表示範囲 */
 .profile-text-content {
     position: absolute;
 
-    left: 16.8390%;
-    top: 6.5341%;
+    left: 114px;
+    top: 23px;
 
-    width: 78.4343%;
-    height: 88.3523%;
+    width: 531px;
+    height: 311px;
+
+    box-sizing: border-box;
+    overflow: hidden;
 }
