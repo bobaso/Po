@@ -828,3 +828,27 @@ font-family:
         translateY(-4px);
 }
 
+/* =========================================
+   HOMEへ戻るボタン
+   基準サイズ：677px × 352px
+========================================= */
+
+.profile-home-link {
+    position: absolute;
+
+    left: 7.3855%;
+    top: 1.1364%;
+
+    width: 6.3515%;
+    height: 2.5568%;
+
+    display: block;
+    z-index: 10;
+}
+
+.profile-home-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
