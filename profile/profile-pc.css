@@ -172,3 +172,13 @@
     overflow: hidden;
 }
 
+.profile-text-object04-wrap {
+    position: absolute;
+    left: 23.23%;
+    top: -4.5%;
+    width: 15.21%;
+    height: 38.4%;
+    margin: 0;
+    float: none;
+    z-index: 1;
+}
