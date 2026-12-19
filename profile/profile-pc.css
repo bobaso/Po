@@ -124,19 +124,19 @@
 }
 
 /* =========================================
-   仮表示：文章の表示範囲確認
+   仮表示：赤い範囲確認ライン
 ========================================= */
 
 .profile-page01 .profile-test-area {
     position: absolute;
 
-    left: 144px;
-    top: 23px;
+    left: 409px;
+    top: 66px;
 
-    width: 531px;
-    height: 311px;
+    width: 1504px;
+    height: 883px;
 
-    background: rgba(255, 0, 0, 0.25);
+    background: transparent;
     border: 2px solid red;
 
     box-sizing: border-box;
