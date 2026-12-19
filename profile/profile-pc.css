@@ -161,24 +161,11 @@
 /* 実際の文章表示範囲 */
 .profile-text-content {
     position: absolute;
-
-    left: 0;
-    top: 0;
-
-    width: 100%;
-    height: 100%;
-
+    left: 7.5%;
+    top: 2.3%;
+    width: 27.65625%;
+    height: 31.1%;
     box-sizing: border-box;
     overflow: hidden;
 }
 
-.profile-text-object04-wrap {
-    position: absolute;
-    left: 23.23%;
-    top: -4.5%;
-    width: 15.21%;
-    height: 38.4%;
-    margin: 0;
-    float: none;
-    z-index: 1;
-}
