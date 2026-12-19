@@ -123,4 +123,23 @@
     height: 100%;
 }
 
+/* =========================================
+   仮表示：プロフィール文章の範囲確認
+========================================= */
+
+.profile-page01 .profile-text-area {
+    position: absolute;
+
+    left: 144px;
+    top: 23px;
+
+    width: 531px;
+    height: 311px;
+
+    background: rgba(255, 0, 0, 0.25);
+    border: 2px solid red;
+
+    box-sizing: border-box;
+    z-index: 50;
+}
 
