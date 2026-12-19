@@ -52,7 +52,17 @@
     width: 16.7708%;
     height: 10.4%;
 }
+/* How To */
 
+.images-button03 {
+    position: absolute;
+    left: 2.0680%;
+    top: 52.8409%;
+    width: 16.6913%;
+    height: 10.5114%;
+    display: block;
+    z-index: 6;
+}
 /* =========================================
    PC版 PROFILE ボタンSVG
 ========================================= */
