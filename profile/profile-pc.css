@@ -124,7 +124,7 @@
 }
 
 /* =========================================
-   仮表示：赤い範囲確認ライン
+   PROFILE 画面1 文章表示エリア
 ========================================= */
 
 .profile-page01 .profile-test-area {
@@ -136,10 +136,16 @@
     width: 1504px;
     height: 883px;
 
+    box-sizing: border-box;
+    z-index: 50;
+
     background: transparent;
     border: 2px solid red;
 
-    box-sizing: border-box;
-    z-index: 50;
+    color: #ffffff;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 32px;
+    line-height: 1.5;
+    text-align: left;
+    overflow: hidden;
 }
-
