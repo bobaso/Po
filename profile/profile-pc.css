@@ -172,3 +172,10 @@
     overflow: hidden;
 }
 
+/* =========================================
+   PROFILE 本文の回り込み解除
+========================================= */
+
+.profile-page .profile-text-object04-wrap {
+    float: none;
+}
