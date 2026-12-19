@@ -1,3 +1,17 @@
+
+/* =========================================
+   PROFILE専用フォント：DotGothic16
+========================================= */
+
+@font-face {
+    font-family: "DotGothic16";
+    src: url("../fonts/DotGothic16-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
 /* =========================================
    PROFILE 画面
 ========================================= */
@@ -44,6 +58,8 @@ body {
 
 body {
     min-height: 100vh;
+
+    font-family: "DotGothic16", sans-serif;
 
     background:
         linear-gradient(
@@ -222,9 +238,7 @@ body::before {
 
     color: #ffffff;
 
-font-family:
-    "ＭＳ ゴシック",
-    sans-serif;
+font-family: "DotGothic16", sans-serif;
 
     font-size: 18px;
 
@@ -766,9 +780,7 @@ font-family:
 
     color: #ffffff;
 
-font-family:
-    "ＭＳ ゴシック",
-    sans-serif;
+font-family: "DotGothic16", sans-serif;
 
     font-size: 16px;
     line-height: 1.4;
