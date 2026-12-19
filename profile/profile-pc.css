@@ -64,3 +64,26 @@
     height: 100%;
     pointer-events: none;
 }
+/* =========================================
+   images-text01 HOMEリンク
+========================================= */
+
+.images-text01 {
+    position: absolute;
+
+    left: 7.3855%;
+    top: 1.1364%;
+
+    width: 6.3515%;
+    height: 2.5568%;
+
+    display: block;
+    z-index: 10;
+}
+
+.images-text01 object {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
