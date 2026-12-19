@@ -124,10 +124,10 @@
 }
 
 /* =========================================
-   仮表示：プロフィール文章の範囲確認
+   仮表示：文章の表示範囲確認
 ========================================= */
 
-.profile-page01 .profile-text-area {
+.profile-page01 .profile-test-area {
     position: absolute;
 
     left: 144px;
