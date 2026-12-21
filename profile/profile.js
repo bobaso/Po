@@ -440,9 +440,14 @@ chars.forEach((char, index) => {
         });
 
         /* 現在の位置のカーソルだけ表示 */
-        if (cursors[index]) {
-            cursors[index].classList.add("is-visible");
-        }
+const cursorIndex =
+    cursors.length > 4
+        ? cursors.length - 1 - index
+        : index;
+
+if (cursors[cursorIndex]) {
+    cursors[cursorIndex].classList.add("is-visible");
+}
 
     }, startDelay + index * characterDelay);
 
