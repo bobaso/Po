@@ -433,14 +433,14 @@ profileButtons.forEach((button) => {
 
                 char.classList.add("is-visible");
 
-                /* WORK・PROFILEのカーソル */
-                if (cursors.length <= 4 && cursors[index]) {
+                /* 文字に合わせてカーソルを1つずつ表示 */
+if (cursors[index]) {
 
-                    cursors[index].classList.add(
-                        "is-visible"
-                    );
+    cursors[index].classList.add(
+        "is-visible"
+    );
 
-                }
+}
 
             }, startDelay + index * characterDelay);
 
