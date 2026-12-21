@@ -442,7 +442,7 @@ chars.forEach((char, index) => {
         /* 現在の位置のカーソルだけ表示 */
 const cursorIndex =
     cursors.length > 4
-        ? cursors.length - 1 - index
+        ? Math.max(0, cursors.length - 1 - index)
         : index;
 
 if (cursors[cursorIndex]) {
