@@ -163,11 +163,10 @@
 
 }
 /* =========================================
-   画面2 PROFILE タイトル（PC版）
-   1920 × 1000 基準
+   画面1 PROFILE タイトル（PC版）
 ========================================= */
 
-.profile-page01 .images-text02 {
+.profile-page01 .profile-text02 {
 
     position: absolute;
 
@@ -177,9 +176,11 @@
     width: 395px;
     height: 64px;
 
+    z-index: 21;
+
 }
 
-.profile-page01 .images-text02 img {
+.profile-page01 .profile-text02 img {
 
     display: block;
 
