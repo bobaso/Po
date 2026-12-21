@@ -426,27 +426,29 @@ profileButtons.forEach((button) => {
 
         }
 
-        /* 文字を順番に表示 */
-        chars.forEach((char, index) => {
+        /* 文字とカーソルを順番に表示 */
+chars.forEach((char, index) => {
 
-            const timer = setTimeout(() => {
+    const timer = setTimeout(() => {
 
-                char.classList.add("is-visible");
+        /* 文字を表示 */
+        char.classList.add("is-visible");
 
-                /* 文字に合わせてカーソルを1つずつ表示 */
-if (cursors[index]) {
-
-    cursors[index].classList.add(
-        "is-visible"
-    );
-
-}
-
-            }, startDelay + index * characterDelay);
-
-            typingTimers.push(timer);
-
+        /* すべてのカーソルを一旦非表示 */
+        cursors.forEach((cursor) => {
+            cursor.classList.remove("is-visible");
         });
+
+        /* 現在の位置のカーソルだけ表示 */
+        if (cursors[index]) {
+            cursors[index].classList.add("is-visible");
+        }
+
+    }, startDelay + index * characterDelay);
+
+    typingTimers.push(timer);
+
+});
     }
 
 
