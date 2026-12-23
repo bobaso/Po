@@ -486,7 +486,7 @@ profileButtons.forEach((button) => {
         showCursors(elements, 0, 0);
 
         const startDelay = 200;
-        const characterDelay = 35;
+        const characterDelay = 180;
 
         const maxCharacters = Math.max(
             topChars.length,
