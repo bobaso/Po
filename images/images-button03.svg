@@ -3,26 +3,78 @@
   <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
   <defs>
     <style>
-      .st0 {
-        fill: #004f8c;
-      }
+  .st0 {
+    fill: #004f8c;
+  }
 
-      .st1 {
-        fill: #3cc8d7;
-      }
+  .st1 {
+    fill: #3cc8d7;
+  }
 
-      .st2 {
-        isolation: isolate;
-      }
+  .st2 {
+    isolation: isolate;
+  }
 
-      .st3 {
-        fill: #fff;
-      }
+  .st3 {
+    fill: #fff;
+  }
 
-      .st4 {
-        fill: #008296;
-      }
-    </style>
+  .st4 {
+    fill: #008296;
+  }
+
+  /* =========================================
+     ホバー時のカラー切り替え
+  ========================================= */
+
+  #hover-fill {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  svg.is-active #hover-fill {
+    opacity: 1;
+  }
+
+  /* =========================================
+     通常テキスト
+  ========================================= */
+
+  #_x30_4_x5F_NORMAL_x5F_TEXT {
+    opacity: 1;
+    transition: opacity 0.15s ease;
+  }
+
+  svg.is-active #_x30_4_x5F_NORMAL_x5F_TEXT {
+    opacity: 0;
+  }
+
+  /* =========================================
+     タイピング文字
+  ========================================= */
+
+  #_x30_5_x5F_TYPING_x5F_TEXT path {
+    opacity: 0;
+    transition: opacity 0.1s ease;
+  }
+
+  #_x30_5_x5F_TYPING_x5F_TEXT path.is-visible {
+    opacity: 1;
+  }
+
+  /* =========================================
+     タイピングカーソル
+  ========================================= */
+
+  #_x30_6_x5F_TYPING_x5F_CURSOR rect {
+    opacity: 0;
+    transition: opacity 0.1s ease;
+  }
+
+  #_x30_6_x5F_TYPING_x5F_CURSOR rect.is-visible {
+    opacity: 1;
+  }
+</style>
   </defs>
   <g id="_x30_1_x5F_BASE_x5F_DESIGN">
     <polygon class="st1" points="-.14 -.43 -.14 88.59 41.51 129.57 399.86 129.57 399.86 40.54 358.22 -.43 -.14 -.43"/>
