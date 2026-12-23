@@ -493,40 +493,53 @@ profileButtons.forEach((button) => {
             bottomChars.length
         );
 
-        /* 文字を順番に表示 */
+        
+/* 文字を順番に表示 */
 
-        for (let i = 0; i < maxCharacters; i++) {
+for (let i = 0; i < maxCharacters; i++) {
 
-            const timer = setTimeout(() => {
+    /* 文字の表示 */
 
-                if (topChars[i]) {
-                    topChars[i].classList.add("is-visible");
-                }
+    const charTimer = setTimeout(() => {
 
-                if (bottomChars[i]) {
-                    bottomChars[i].classList.add("is-visible");
-                }
-
-                const topCursorIndex = Math.min(
-                    i + 1,
-                    topCursors.length - 1
-                );
-
-                const bottomCursorIndex = Math.min(
-                    i + 1,
-                    bottomCursors.length - 1
-                );
-
-                showCursors(
-                    elements,
-                    topCursorIndex,
-                    bottomCursorIndex
-                );
-
-            }, startDelay + i * characterDelay);
-
-            typingTimers.push(timer);
+        if (topChars[i]) {
+            topChars[i].classList.add("is-visible");
         }
+
+        if (bottomChars[i]) {
+            bottomChars[i].classList.add("is-visible");
+        }
+
+    }, startDelay + i * characterDelay);
+
+    typingTimers.push(charTimer);
+
+
+    /* カーソルの移動 */
+
+    const cursorTimer = setTimeout(() => {
+
+        const topCursorIndex = Math.min(
+            i + 1,
+            topCursors.length - 1
+        );
+
+        const bottomCursorIndex = Math.min(
+            i + 1,
+            bottomCursors.length - 1
+        );
+
+        showCursors(
+            elements,
+            topCursorIndex,
+            bottomCursorIndex
+        );
+
+    }, startDelay + i * characterDelay + 120);
+
+    typingTimers.push(cursorTimer);
+}
+
     }
 
 
