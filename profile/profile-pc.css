@@ -184,3 +184,22 @@
     width: 100%;
     height: 100%;
 }
+
+/* =========================================
+   画面2 PROFILE タイトル（PC版）
+========================================= */
+
+.profile-page02 .profile-text02 {
+    position: absolute;
+    left: 355px;
+    top: 82px;
+    width: 395px;
+    height: 64px;
+    z-index: 21;
+}
+
+.profile-page02 .profile-text02 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
