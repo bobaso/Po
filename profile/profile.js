@@ -288,6 +288,7 @@ window.addEventListener(
    PROFILE ボタンアニメーション
 ========================================= */
 
+
 const profileButtons =
     document.querySelectorAll(
         ".profile-page .main-visual-button"
@@ -295,203 +296,173 @@ const profileButtons =
 
 profileButtons.forEach((button) => {
 
-    const svgObject =
-        button.querySelector(
-            ".main-visual-button-svg"
-        );
+    const svgObject = button.querySelector(
+        ".main-visual-button-svg"
+    );
 
     if (!svgObject) return;
 
     let typingTimers = [];
     let isAnimating = false;
 
-    /* =====================================
-       SVG内の文字・カーソルを取得
-    ===================================== */
+
+    /* =========================================
+       SVG内のアニメーション要素を取得
+    ========================================= */
 
     function getTypingElements() {
 
-        const svgDocument =
-            svgObject.contentDocument;
+        const svgDocument = svgObject.contentDocument;
 
         if (!svgDocument) return null;
 
-        const svgRoot =
-            svgDocument.documentElement;
+        const svgRoot = svgDocument.documentElement;
 
-        const hoverFill =
-            svgRoot.querySelector("#hover-fill");
+        let topChars = [];
+        let bottomChars = [];
+        let topCursors = [];
+        let bottomCursors = [];
 
-        const topChars = [];
-        const bottomChars = [];
+        /* ボタン03：HOW TO MAKE */
 
-        const topCursors = [];
-        const bottomCursors = [];
+        if (button.classList.contains("images-button03")) {
 
-        /* 上段の文字：1～8 */
-        for (let i = 1; i <= 8; i++) {
+            for (let i = 1; i <= 8; i++) {
+                topChars.push(
+                    svgRoot.querySelector(`#typing-top-${i}`)
+                );
+            }
 
-            topChars.push(
-                svgRoot.querySelector(
-                    `#typing-top-${i}`
-                )
-            );
+            for (let i = 1; i <= 9; i++) {
+                bottomChars.push(
+                    svgRoot.querySelector(`#typing-bottom-${i}`)
+                );
+            }
 
+            for (let i = 1; i <= 9; i++) {
+                topCursors.push(
+                    svgRoot.querySelector(`#cursor-top-${i}`)
+                );
+            }
+
+            for (let i = 1; i <= 9; i++) {
+                bottomCursors.push(
+                    svgRoot.querySelector(`#cursor-bottom-${i}`)
+                );
+            }
+
+        } else {
+
+            /* ボタン01・02：WORK / PROFILE */
+
+            for (let i = 1; i <= 4; i++) {
+                topChars.push(
+                    svgRoot.querySelector(`#typing-char-${i}`)
+                );
+
+                topCursors.push(
+                    svgRoot.querySelector(`#typing-cursor-${i}`)
+                );
+            }
         }
 
-        /* 下段の文字：1～9 */
-        for (let i = 1; i <= 9; i++) {
+        const allChars = [
+            ...topChars,
+            ...bottomChars
+        ];
 
-            bottomChars.push(
-                svgRoot.querySelector(
-                    `#typing-bottom-${i}`
-                )
-            );
-
-        }
-
-        /* 上段のカーソル：1～9 */
-        for (let i = 1; i <= 9; i++) {
-
-            topCursors.push(
-                svgRoot.querySelector(
-                    `#cursor-top-${i}`
-                )
-            );
-
-        }
-
-        /* 下段のカーソル：1～9 */
-        for (let i = 1; i <= 9; i++) {
-
-            bottomCursors.push(
-                svgRoot.querySelector(
-                    `#cursor-bottom-${i}`
-                )
-            );
-
-        }
+        const allCursors = [
+            ...topCursors,
+            ...bottomCursors
+        ];
 
         if (
-            topChars.some(el => !el) ||
-            bottomChars.some(el => !el) ||
-            topCursors.some(el => !el) ||
-            bottomCursors.some(el => !el)
+            allChars.some(el => !el) ||
+            allCursors.some(el => !el)
         ) {
             return null;
         }
 
         return {
             svgRoot,
-            hoverFill,
             topChars,
             bottomChars,
             topCursors,
-            bottomCursors
+            bottomCursors,
+            allChars,
+            allCursors
         };
-
     }
 
 
-    /* =====================================
-       カーソルをすべて非表示
-    ===================================== */
+    /* =========================================
+       カーソル表示
+    ========================================= */
 
     function hideAllCursors(elements) {
 
-        [
-            ...elements.topCursors,
-            ...elements.bottomCursors
-        ].forEach((cursor) => {
-
+        elements.allCursors.forEach(cursor => {
             cursor.classList.remove("is-visible");
-
         });
-
     }
 
 
-    /* =====================================
-       カーソルを指定位置に表示
-    ===================================== */
-
-    function showCursors(
-        elements,
-        topIndex,
-        bottomIndex
-    ) {
+    function showCursors(elements, topIndex, bottomIndex) {
 
         hideAllCursors(elements);
 
-        elements.topCursors[topIndex]
-            ?.classList.add("is-visible");
+        if (elements.topCursors[topIndex]) {
+            elements.topCursors[topIndex].classList.add("is-visible");
+        }
 
-        elements.bottomCursors[bottomIndex]
-            ?.classList.add("is-visible");
-
+        if (elements.bottomCursors[bottomIndex]) {
+            elements.bottomCursors[bottomIndex].classList.add("is-visible");
+        }
     }
 
 
-    /* =====================================
-       タイピング演出をリセット
-    ===================================== */
+    /* =========================================
+       アニメーションリセット
+    ========================================= */
 
     function resetTyping() {
 
-        typingTimers.forEach(clearTimeout);
+        typingTimers.forEach(timer => {
+            clearTimeout(timer);
+        });
+
         typingTimers = [];
 
-        const elements =
-            getTypingElements();
+        const elements = getTypingElements();
 
         if (!elements) return;
 
-        const {
-            svgRoot,
-            topChars,
-            bottomChars,
-            topCursors,
-            bottomCursors
-        } = elements;
-
         button.classList.remove("is-active");
-        svgRoot.classList.remove("is-active");
+        elements.svgRoot.classList.remove("is-active");
 
-        [
-            ...topChars,
-            ...bottomChars
-        ].forEach((char) => {
-
+        elements.allChars.forEach(char => {
             char.classList.remove("is-visible");
-
         });
 
-        [
-            ...topCursors,
-            ...bottomCursors
-        ].forEach((cursor) => {
-
-            cursor.classList.remove("is-visible");
-
-        });
+        hideAllCursors(elements);
 
         isAnimating = false;
-
     }
 
 
-    /* =====================================
-       タイピング演出開始
-    ===================================== */
+    /* =========================================
+       タイピングアニメーション
+    ========================================= */
 
     function startTyping() {
 
         if (isAnimating) return;
 
-        const elements =
-            getTypingElements();
+        const elements = getTypingElements();
 
         if (!elements) return;
+
+        isAnimating = true;
 
         const {
             svgRoot,
@@ -501,82 +472,50 @@ profileButtons.forEach((button) => {
             bottomCursors
         } = elements;
 
-        isAnimating = true;
-
         button.classList.add("is-active");
         svgRoot.classList.add("is-active");
 
-        /* 文字をリセット */
-
-        [
-            ...topChars,
-            ...bottomChars
-        ].forEach((char) => {
-
+        elements.allChars.forEach(char => {
             char.classList.remove("is-visible");
-
         });
-
-        /* カーソルをリセット */
 
         hideAllCursors(elements);
 
-        /* 最初のカーソルを表示 */
+        /* 最初のカーソル位置 */
 
         showCursors(elements, 0, 0);
-
-        /* =================================
-           タイピング速度
-        ================================= */
 
         const startDelay = 200;
         const characterDelay = 35;
 
-        /* =================================
-           上段・下段を同時に表示
-        ================================= */
+        const maxCharacters = Math.max(
+            topChars.length,
+            bottomChars.length
+        );
 
-        const maxCharacters =
-            Math.max(
-                topChars.length,
-                bottomChars.length
-            );
+        /* 文字を順番に表示 */
 
-        for (
-            let i = 0;
-            i < maxCharacters;
-            i++
-        ) {
+        for (let i = 0; i < maxCharacters; i++) {
 
             const timer = setTimeout(() => {
 
-                /* 上段の文字を表示 */
-
                 if (topChars[i]) {
-
-                    topChars[i].classList.add(
-                        "is-visible"
-                    );
-
+                    topChars[i].classList.add("is-visible");
                 }
-
-                /* 下段の文字を表示 */
 
                 if (bottomChars[i]) {
-
-                    bottomChars[i].classList.add(
-                        "is-visible"
-                    );
-
+                    bottomChars[i].classList.add("is-visible");
                 }
 
-                /* カーソル位置を更新 */
+                const topCursorIndex = Math.min(
+                    i + 1,
+                    topCursors.length - 1
+                );
 
-                const topCursorIndex =
-                    Math.min(i + 1, 8);
-
-                const bottomCursorIndex =
-                    Math.min(i + 1, 8);
+                const bottomCursorIndex = Math.min(
+                    i + 1,
+                    bottomCursors.length - 1
+                );
 
                 showCursors(
                     elements,
@@ -584,117 +523,70 @@ profileButtons.forEach((button) => {
                     bottomCursorIndex
                 );
 
-            },
-            startDelay + i * characterDelay);
+            }, startDelay + i * characterDelay);
 
             typingTimers.push(timer);
-
         }
-
-        /* =================================
-           最後のカーソル位置へ移動
-        ================================= */
-
-        const finalTimer = setTimeout(() => {
-
-            showCursors(elements, 8, 8);
-
-        },
-        startDelay + maxCharacters * characterDelay);
-
-        typingTimers.push(finalTimer);
-
     }
 
 
-    /* =====================================
-       SVG読み込み後にイベント設定
-    ===================================== */
+    /* =========================================
+       ボタンイベント設定
+    ========================================= */
 
     function setupButton() {
 
-        if (
-            button.dataset.animationReady === "true"
-        ) {
+        if (button.dataset.animationReady === "true") {
             return;
         }
 
-        const elements =
-            getTypingElements();
+        const elements = getTypingElements();
 
         if (!elements) return;
 
         button.dataset.animationReady = "true";
 
-        const isPC =
-            window.matchMedia(
-                "(hover: hover) and (pointer: fine)"
-            ).matches;
+        const isPC = window.matchMedia(
+            "(hover: hover) and (pointer: fine)"
+        ).matches;
 
         if (isPC) {
 
-            /* PC：マウスを乗せる */
+            button.addEventListener("mouseenter", startTyping);
 
-            button.addEventListener(
-                "mouseenter",
-                startTyping
-            );
-
-            /* PC：マウスを離す */
-
-            button.addEventListener(
-                "mouseleave",
-                resetTyping
-            );
+            button.addEventListener("mouseleave", resetTyping);
 
         } else {
 
-            /* スマホ：タップ */
+            button.addEventListener("click", function(event) {
 
-            button.addEventListener(
-                "click",
-                function (event) {
+                event.preventDefault();
 
-                    event.preventDefault();
+                startTyping();
 
-                    startTyping();
+                const animationTime =
+                    200 + 9 * 35 + 200;
 
-                    const animationTime =
-                        200 + 9 * 35 + 200;
+                setTimeout(() => {
+                    window.location.href = button.href;
+                }, Math.max(900, animationTime));
 
-                    setTimeout(() => {
-
-                        window.location.href =
-                            button.href;
-
-                    }, Math.max(900, animationTime));
-
-                }
-            );
-
+            });
         }
-
     }
 
 
-    /* =====================================
-       SVGの読み込みを待つ
-    ===================================== */
+    /* =========================================
+       SVG読み込み完了後にイベント設定
+    ========================================= */
 
-    svgObject.addEventListener(
-        "load",
-        setupButton
-    );
-
-    /* すでに読み込み済みの場合 */
+    svgObject.addEventListener("load", setupButton);
 
     if (
         svgObject.contentDocument &&
         svgObject.contentDocument.documentElement
     ) {
-
         setupButton();
-
     }
 
 });
