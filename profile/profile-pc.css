@@ -268,3 +268,91 @@
     width: 153px;
     height: 153px;
 }
+
+/* =========================================
+   PROFILE 画面2 パラメータバー（PC版）
+   1920 × 1000 基準
+========================================= */
+
+.profile-page02-parameter {
+    position: absolute;
+
+    left: 622px;
+    top: 409px;
+
+    width: 485px;
+    height: 102px;
+
+    z-index: 5;
+}
+
+/* 下バー */
+
+.profile-page02-parameter-base {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* 上バーの表示範囲 */
+
+.profile-page02-parameter-fill {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 0;
+    height: 100%;
+
+    overflow: hidden;
+
+    transition: width 1.5s ease;
+}
+
+/* 上バー本体 */
+
+.profile-page02-parameter-top {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    display: block;
+
+    width: 485px;
+    height: 102px;
+}
+
+/* =========================================
+   パラメータバー02
+========================================= */
+
+.profile-page02-parameter.parameter02 {
+    left: 622px;
+    top: 672px;
+}
+
+/* =========================================
+   パラメータバー03
+========================================= */
+
+.profile-page02-parameter.parameter03 {
+    left: 1380px;
+    top: 409px;
+}
+
+/* =========================================
+   パラメータバー04
+========================================= */
+
+.profile-page02-parameter.parameter04 {
+    left: 1380px;
+    top: 672px;
+}
