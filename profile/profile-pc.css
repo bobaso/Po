@@ -356,3 +356,39 @@
     left: 1380px;
     top: 672px;
 }
+
+/* =========================================
+   PROFILE 画面2 ツールチップ ホバー範囲（PC版）
+========================================= */
+
+/* ① AI */
+.profile-tooltip01 {
+    left: 451px;
+    top: 382px;
+    width: 153px;
+    height: 153px;
+}
+
+/* ② PR */
+.profile-tooltip02 {
+    left: 445px;
+    top: 646px;
+    width: 153px;
+    height: 153px;
+}
+
+/* ③ PS */
+.profile-tooltip03 {
+    left: 1208px;
+    top: 382px;
+    width: 153px;
+    height: 153px;
+}
+
+/* ④ RINO */
+.profile-tooltip04 {
+    left: 1206px;
+    top: 646px;
+    width: 153px;
+    height: 153px;
+}
