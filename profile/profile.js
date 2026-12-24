@@ -142,9 +142,7 @@ if (currentPage === 1) {
     }
 
 
-    /* =================================
-       全バーを初期状態にリセット
-    ================================= */
+    /* 全バーを初期状態にリセット */
 
     parameterFills.forEach((fill, index) => {
 
@@ -160,9 +158,7 @@ if (currentPage === 1) {
     });
 
 
-    /* =================================
-       4本のバーを同時にカウントアップ
-    ================================= */
+    /* 4本のバーを同時にカウントアップ */
 
     const startTime = performance.now();
 
@@ -179,14 +175,13 @@ if (currentPage === 1) {
 
             const targetPercent = targetPercents[index];
 
-            /* バーの幅 */
-
             const targetWidth =
                 barWidth * targetPercent / 100;
 
+            /* バーの幅 */
+
             fill.style.width =
                 `${targetWidth * progress}px`;
-
 
             /* 数値のカウントアップ */
 
@@ -233,37 +228,6 @@ if (currentPage === 1) {
 
     parameterAnimationFrame =
         requestAnimationFrame(animateParameters);
-
-}
-    /* =========================================
-       2〜4本目：既存の動作を維持
-    ========================================= */
-
-    const parameterWidths = [
-        "223px",
-        "81px",
-        "171px"
-    ];
-
-    parameterFills.forEach(
-        (parameterFill, index) => {
-
-            if (index === 0) return;
-
-            parameterFill.style.transition = "none";
-
-            parameterFill.style.width = "0px";
-
-            parameterFill.offsetWidth;
-
-            parameterFill.style.transition =
-                "width 1.5s ease";
-
-            parameterFill.style.width =
-                parameterWidths[index - 1];
-
-        }
-    );
 
 }
 
