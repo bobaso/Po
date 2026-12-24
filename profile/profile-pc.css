@@ -232,3 +232,39 @@
 
     overflow: hidden;
 }
+
+/* =========================================
+   PROFILE 画面2 アイコン配置（PC版）
+========================================= */
+
+.profile-page02-aiicon {
+    position: absolute;
+    left: 451px;
+    top: 382px;
+    width: 153px;
+    height: 153px;
+}
+
+.profile-page02-pricon {
+    position: absolute;
+    left: 445px;
+    top: 646px;
+    width: 153px;
+    height: 153px;
+}
+
+.profile-page02-psicon {
+    position: absolute;
+    left: 1208px;
+    top: 382px;
+    width: 153px;
+    height: 153px;
+}
+
+.profile-page02-rinoicon {
+    position: absolute;
+    left: 1206px;
+    top: 646px;
+    width: 153px;
+    height: 153px;
+}
