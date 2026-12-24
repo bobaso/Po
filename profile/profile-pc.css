@@ -403,3 +403,44 @@
     height: 153px;
     z-index: 20;
 }
+
+/* =========================================
+   PROFILE 画面2 テキスト画像配置（PC版）
+   1920 × 1000 基準
+========================================= */
+
+/* ① text03 */
+.profile-page02-text03 {
+    position: absolute;
+    left: 460px;
+    top: 542px;
+    width: 132px;
+    height: 56px;
+}
+
+/* ② text04 */
+.profile-page02-text04 {
+    position: absolute;
+    left: 445px;
+    top: 813px;
+    width: 162px;
+    height: 56px;
+}
+
+/* ③ text05 */
+.profile-page02-text05 {
+    position: absolute;
+    left: 1209px;
+    top: 542px;
+    width: 147px;
+    height: 62px;
+}
+
+/* ④ text06 */
+.profile-page02-text06 {
+    position: absolute;
+    left: 1183px;
+    top: 825px;
+    width: 199px;
+    height: 22px;
+}
