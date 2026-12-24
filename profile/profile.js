@@ -10,6 +10,9 @@ let currentPage = 0;
 
 let isScrolling = false;
 
+/* パラメータバーのカウントアップ管理 */
+let parameterAnimationFrame = null;
+
 
 /* =========================================
    画面サイズに合わせて縮尺変更
@@ -106,6 +109,11 @@ function changeProfilePage(direction) {
    パラメータバー開始
 ========================================= */
 
+/* =========================================
+   PROFILE 画面2
+   パラメータバー開始
+========================================= */
+
 if (currentPage === 1) {
 
     const parameterFills =
@@ -113,44 +121,131 @@ if (currentPage === 1) {
             ".profile-page02-parameter-fill"
         );
 
+    /* 前回のカウントアップが残っていれば停止 */
+
+    if (parameterAnimationFrame !== null) {
+        cancelAnimationFrame(parameterAnimationFrame);
+        parameterAnimationFrame = null;
+    }
+
+
+    /* =========================================
+       1本目：75％までカウントアップ
+    ========================================= */
+
+    const firstParameterFill = parameterFills[0];
+
+    const firstParameterNumber =
+        document.querySelector(
+            ".profile-page02-parameter-number"
+        );
+
+    const barWidth = 485;
+    const targetPercent = 75;
+    const targetWidth = barWidth * targetPercent / 100;
+
+    const animationDuration = 1500;
+
+    /* 初期状態にリセット */
+
+    firstParameterFill.style.transition = "none";
+    firstParameterFill.style.width = "0px";
+
+    if (firstParameterNumber) {
+        firstParameterNumber.textContent = "0%";
+    }
+
+    /* リセットを反映 */
+
+    firstParameterFill.offsetWidth;
+
+
+    /* カウントアップ開始 */
+
+    const startTime = performance.now();
+
+    function animateFirstParameter(currentTime) {
+
+        const elapsedTime = currentTime - startTime;
+
+        const progress = Math.min(
+            elapsedTime / animationDuration,
+            1
+        );
+
+        /* バーの伸びる幅 */
+
+        const currentWidth =
+            targetWidth * progress;
+
+        firstParameterFill.style.width =
+            `${currentWidth}px`;
+
+
+        /* 数値のカウントアップ */
+
+        const currentPercent = Math.floor(
+            targetPercent * progress
+        );
+
+        if (firstParameterNumber) {
+            firstParameterNumber.textContent =
+                `${currentPercent}%`;
+        }
+
+
+        /* 75％に到達したら停止 */
+
+        if (progress < 1) {
+
+            parameterAnimationFrame =
+                requestAnimationFrame(
+                    animateFirstParameter
+                );
+
+        } else {
+
+            firstParameterFill.style.width =
+                `${targetWidth}px`;
+
+            if (firstParameterNumber) {
+                firstParameterNumber.textContent = "75%";
+            }
+
+            parameterAnimationFrame = null;
+        }
+    }
+
+    parameterAnimationFrame =
+        requestAnimationFrame(animateFirstParameter);
+
+
+    /* =========================================
+       2〜4本目：既存の動作を維持
+    ========================================= */
+
     const parameterWidths = [
-        "292px",
         "223px",
         "81px",
         "171px"
     ];
 
-
     parameterFills.forEach(
         (parameterFill, index) => {
 
-            /* アニメーションを一旦停止 */
+            if (index === 0) return;
 
-            parameterFill.style.transition =
-                "none";
+            parameterFill.style.transition = "none";
 
-
-            /* 0pxへリセット */
-
-            parameterFill.style.width =
-                "0px";
-
-
-            /* リセットを反映 */
+            parameterFill.style.width = "0px";
 
             parameterFill.offsetWidth;
-
-
-            /* アニメーションを再設定 */
 
             parameterFill.style.transition =
                 "width 1.5s ease";
 
-
-            /* 指定位置まで伸ばす */
-
             parameterFill.style.width =
-                parameterWidths[index];
+                parameterWidths[index - 1];
 
         }
     );
