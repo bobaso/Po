@@ -211,8 +211,8 @@
 .profile-page02 .profile-page02-test-area {
     position: absolute;
 
-    left: 424px;
-    top: 189px;
+    left: 409px;
+    top: 66px;
 
     width: 1474px;
     height: 100px;
@@ -245,7 +245,7 @@
     height: 153px;
 }
 
-.profile-page02-pricon {
+.profile-page02-psicon {
     position: absolute;
     left: 445px;
     top: 646px;
@@ -253,7 +253,7 @@
     height: 153px;
 }
 
-.profile-page02-psicon {
+.profile-page02-pricon {
     position: absolute;
     left: 1208px;
     top: 382px;
