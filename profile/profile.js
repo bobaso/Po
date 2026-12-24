@@ -109,11 +109,6 @@ function changeProfilePage(direction) {
    パラメータバー開始
 ========================================= */
 
-/* =========================================
-   PROFILE 画面2
-   パラメータバー開始
-========================================= */
-
 if (currentPage === 1) {
 
     const parameterFills =
@@ -121,7 +116,25 @@ if (currentPage === 1) {
             ".profile-page02-parameter-fill"
         );
 
-    /* 前回のカウントアップが残っていれば停止 */
+    const parameterNumbers =
+        document.querySelectorAll(
+            ".profile-page02-parameter-number"
+        );
+
+    /* 各バーの目標値 */
+
+    const targetPercents = [
+        75,
+        30,
+        45,
+        40
+    ];
+
+    const barWidth = 485;
+    const animationDuration = 1500;
+
+
+    /* 前回のアニメーションを停止 */
 
     if (parameterAnimationFrame !== null) {
         cancelAnimationFrame(parameterAnimationFrame);
@@ -129,42 +142,31 @@ if (currentPage === 1) {
     }
 
 
-    /* =========================================
-       1本目：75％までカウントアップ
-    ========================================= */
+    /* =================================
+       全バーを初期状態にリセット
+    ================================= */
 
-    const firstParameterFill = parameterFills[0];
+    parameterFills.forEach((fill, index) => {
 
-    const firstParameterNumber =
-        document.querySelector(
-            ".profile-page02-parameter-number"
-        );
+        fill.style.transition = "none";
+        fill.style.width = "0px";
 
-    const barWidth = 485;
-    const targetPercent = 75;
-    const targetWidth = barWidth * targetPercent / 100;
+        if (parameterNumbers[index]) {
+            parameterNumbers[index].textContent = "0%";
+        }
 
-    const animationDuration = 1500;
+        fill.offsetWidth;
 
-    /* 初期状態にリセット */
-
-    firstParameterFill.style.transition = "none";
-    firstParameterFill.style.width = "0px";
-
-    if (firstParameterNumber) {
-        firstParameterNumber.textContent = "0%";
-    }
-
-    /* リセットを反映 */
-
-    firstParameterFill.offsetWidth;
+    });
 
 
-    /* カウントアップ開始 */
+    /* =================================
+       4本のバーを同時にカウントアップ
+    ================================= */
 
     const startTime = performance.now();
 
-    function animateFirstParameter(currentTime) {
+    function animateParameters(currentTime) {
 
         const elapsedTime = currentTime - startTime;
 
@@ -173,53 +175,66 @@ if (currentPage === 1) {
             1
         );
 
-        /* バーの伸びる幅 */
+        parameterFills.forEach((fill, index) => {
 
-        const currentWidth =
-            targetWidth * progress;
+            const targetPercent = targetPercents[index];
 
-        firstParameterFill.style.width =
-            `${currentWidth}px`;
+            /* バーの幅 */
 
+            const targetWidth =
+                barWidth * targetPercent / 100;
 
-        /* 数値のカウントアップ */
-
-        const currentPercent = Math.floor(
-            targetPercent * progress
-        );
-
-        if (firstParameterNumber) {
-            firstParameterNumber.textContent =
-                `${currentPercent}%`;
-        }
+            fill.style.width =
+                `${targetWidth * progress}px`;
 
 
-        /* 75％に到達したら停止 */
+            /* 数値のカウントアップ */
+
+            const currentPercent = Math.floor(
+                targetPercent * progress
+            );
+
+            if (parameterNumbers[index]) {
+                parameterNumbers[index].textContent =
+                    `${currentPercent}%`;
+            }
+
+        });
+
+
+        /* アニメーション終了判定 */
 
         if (progress < 1) {
 
             parameterAnimationFrame =
-                requestAnimationFrame(
-                    animateFirstParameter
-                );
+                requestAnimationFrame(animateParameters);
 
         } else {
 
-            firstParameterFill.style.width =
-                `${targetWidth}px`;
+            parameterFills.forEach((fill, index) => {
 
-            if (firstParameterNumber) {
-                firstParameterNumber.textContent = "75%";
-            }
+                const targetPercent = targetPercents[index];
+
+                fill.style.width =
+                    `${barWidth * targetPercent / 100}px`;
+
+                if (parameterNumbers[index]) {
+                    parameterNumbers[index].textContent =
+                        `${targetPercent}%`;
+                }
+
+            });
 
             parameterAnimationFrame = null;
+
         }
+
     }
 
     parameterAnimationFrame =
-        requestAnimationFrame(animateFirstParameter);
+        requestAnimationFrame(animateParameters);
 
-
+}
     /* =========================================
        2〜4本目：既存の動作を維持
     ========================================= */
