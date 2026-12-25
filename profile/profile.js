@@ -129,23 +129,14 @@ if (currentPage === 1) {
         40
     ];
 
-    const svgWidth = 1375.57;
-    const animationDuration = 1000;
-
-    console.log("ゲージSVG取得数:", parameterObjects.length);
-    console.log("数値取得数:", parameterNumbers.length);
-
-    /* 前回のアニメーションを停止 */
+    const animationDuration = 1500;
 
     if (parameterAnimationFrame !== null) {
         cancelAnimationFrame(parameterAnimationFrame);
         parameterAnimationFrame = null;
     }
 
-    /* SVGの読み込み完了を待つ */
-
     function waitForSvg(object) {
-
         if (
             object.contentDocument &&
             object.contentDocument.documentElement
@@ -154,7 +145,6 @@ if (currentPage === 1) {
         }
 
         return new Promise((resolve) => {
-
             const timer = setTimeout(() => {
                 resolve(null);
             }, 5000);
@@ -168,7 +158,6 @@ if (currentPage === 1) {
                 clearTimeout(timer);
                 resolve(null);
             }, { once: true });
-
         });
     }
 
@@ -180,40 +169,77 @@ if (currentPage === 1) {
 
         if (currentPage !== 1) return;
 
-        const clipRects = svgDocuments.map((svgDocument) => {
+        const stripeGroups = svgDocuments.map((svgDocument) => {
 
             if (!svgDocument) return null;
 
-            return svgDocument.querySelector(
-                "#stripe-clip-rect"
+            const polygons = Array.from(
+                svgDocument.querySelectorAll("polygon.st1")
             );
 
+            // 各ストライプの中心位置を取得
+            const sortedPolygons = polygons.map((polygon) => {
+
+                const points = polygon
+                    .getAttribute("points")
+                    .trim()
+                    .split(/[\s,]+/)
+                    .map(Number);
+
+                const xPositions = [];
+
+                for (let i = 0; i < points.length; i += 2) {
+                    xPositions.push(points[i]);
+                }
+
+                const centerX =
+                    xPositions.reduce((sum, x) => sum + x, 0) /
+                    xPositions.length;
+
+                polygon.style.opacity = "0";
+
+                return {
+                    polygon,
+                    centerX
+                };
+
+            });
+
+            // 左から右の順番に並べる
+            sortedPolygons.sort(
+                (a, b) => a.centerX - b.centerX
+            );
+
+            return sortedPolygons;
         });
 
         if (
-            clipRects.length !== 4 ||
-            clipRects.some(rect => !rect)
+            stripeGroups.length !== 4 ||
+            stripeGroups.some(group => !group || group.length === 0)
         ) {
             console.error(
-                "ゲージSVGまたはstripe-clip-rectを取得できません。",
-                clipRects
+                "ストライプの取得に失敗しました。",
+                stripeGroups
             );
             return;
         }
 
-        /* 全バーを初期状態に戻す */
+        // 表示するストライプだけを抽出
+        const targetStripes = stripeGroups.map(
+            (stripes, index) => {
 
-        clipRects.forEach((clipRect, index) => {
+                const targetWidth =
+                    1375.57 * targetPercents[index] / 100;
 
-            clipRect.setAttribute("width", "0");
-
-            if (parameterNumbers[index]) {
-                parameterNumbers[index].textContent = "0%";
+                return stripes.filter(
+                    stripe => stripe.centerX <= targetWidth
+                );
             }
+        );
 
+        parameterNumbers.forEach((number) => {
+            number.textContent = "0%";
         });
-
-        /* アニメーション開始 */
 
         const startTime = performance.now();
 
@@ -231,24 +257,23 @@ if (currentPage === 1) {
                 1
             );
 
-            clipRects.forEach((clipRect, index) => {
+            targetStripes.forEach((stripes, index) => {
 
-                const targetPercent = targetPercents[index];
-
-                const targetWidth =
-                    svgWidth * targetPercent / 100;
-
-                /* ストライプの表示幅 */
-
-                clipRect.setAttribute(
-                    "width",
-                    targetWidth * progress
+                // 経過時間に応じて表示する本数を決める
+                const visibleCount = Math.floor(
+                    stripes.length * progress
                 );
 
-                /* 数値のカウントアップ */
+                stripes.forEach((stripe, stripeIndex) => {
 
+                    stripe.polygon.style.opacity =
+                        stripeIndex < visibleCount ? "1" : "0";
+
+                });
+
+                // 数字も同じ速度でカウントアップ
                 const currentPercent = Math.floor(
-                    targetPercent * progress
+                    targetPercents[index] * progress
                 );
 
                 if (parameterNumbers[index]) {
@@ -265,24 +290,19 @@ if (currentPage === 1) {
 
             } else {
 
-                clipRects.forEach((clipRect, index) => {
+                targetStripes.forEach((stripes) => {
+                    stripes.forEach((stripe) => {
+                        stripe.polygon.style.opacity = "1";
+                    });
+                });
 
-                    clipRect.setAttribute(
-                        "width",
-                        svgWidth * targetPercents[index] / 100
-                    );
-
-                    if (parameterNumbers[index]) {
-                        parameterNumbers[index].textContent =
-                            `${targetPercents[index]}%`;
-                    }
-
+                parameterNumbers.forEach((number, index) => {
+                    number.textContent =
+                        `${targetPercents[index]}%`;
                 });
 
                 parameterAnimationFrame = null;
-
             }
-
         }
 
         parameterAnimationFrame =
@@ -290,7 +310,6 @@ if (currentPage === 1) {
     }
 
     startParameterAnimation();
-
 }
 
     setTimeout(() => {
