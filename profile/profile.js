@@ -124,11 +124,11 @@ if (currentPage === 1) {
     /* 各バーの目標値 */
 
     const targetPercents = [
-        75,
-        30,
-        45,
-        40
-    ];
+    75,
+    45,
+    30,
+    40
+];
 
     const barWidth = 485;
     const animationDuration = 1500;
