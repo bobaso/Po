@@ -286,7 +286,6 @@ body::before {
 }
 /* =========================================
    PROFILE 画面2 パラメータバー
-   1440 × 675 基準
 ========================================= */
 
 .profile-page02-parameter {
@@ -295,29 +294,13 @@ body::before {
     left: 494px;
     top: 222px;
 
-    width: 292px;
-    height: 100%;
+    width: 200px;
+    aspect-ratio: 1375.57 / 200;
 
     z-index: 5;
 }
 
-
-/* 下画像 */
-
-.profile-page02-parameter-base {
-    position: absolute;
-
-    left: 0;
-    top: 0;
-
-    display: block;
-
-    width: auto;
-    height: auto;
-}
-
-
-/* 上画像を表示する範囲 */
+/* SVGの表示範囲 */
 
 .profile-page02-parameter-fill {
     position: absolute;
@@ -329,66 +312,34 @@ body::before {
     height: 100%;
 
     overflow: hidden;
-
-    transition: width 1.5s ease;
 }
 
-
-/* 上画像 */
+/* SVG本体 */
 
 .profile-page02-parameter-top {
-    position: absolute;
-
-    left: 0;
-    top: 0;
-
     display: block;
 
-    width: auto;
+    width: 200px;
     height: auto;
+
+    max-width: none;
 }
-/* =========================================
-   PROFILE 画面2 パラメータバー2
-   ========================================= */
+
+/* 2〜4本目 */
 
 .profile-page02-parameter.parameter02 {
     left: 971px;
     top: 222px;
 }
 
-.profile-page02-parameter.parameter02
-.profile-page02-parameter-fill {
-    width: 0;
-}
-
-
-/* =========================================
-   PROFILE 画面2 パラメータバー3
-   ========================================= */
-
 .profile-page02-parameter.parameter03 {
     left: 494px;
     top: 405px;
 }
 
-.profile-page02-parameter.parameter03
-.profile-page02-parameter-fill {
-    width: 0;
-}
-
-
-/* =========================================
-   PROFILE 画面2 パラメータバー4
-   ========================================= */
-
 .profile-page02-parameter.parameter04 {
     left: 971px;
     top: 405px;
-}
-
-.profile-page02-parameter.parameter04
-.profile-page02-parameter-fill {
-    width: 0;
 }
 /* =========================================
    PROFILE 画面2 text03〜06
