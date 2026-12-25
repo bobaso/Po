@@ -599,11 +599,16 @@ background-image:
 ========================================= */
 
 .screen-object01 {
+    position: absolute;
+
     left: 25.0694%;
-    top: 18.5185%;
+    top: 16.1481%;
+
     width: 68.75%;
-    height: 58.2222%;
+    height: 61.1852%;
+
     overflow: hidden;
+
     z-index: 5;
 }
 /* =========================================
