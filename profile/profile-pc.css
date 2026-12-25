@@ -313,10 +313,13 @@
 
 .profile-page02-parameter-number {
     position: absolute;
-    left: 1375px;
+    left: 0;
     top: 205px;
-    z-index: 10;
+    width: 1375px;
+    box-sizing: border-box;
+    text-align: right;
 
+    z-index: 10;
     display: block;
     visibility: visible;
     opacity: 1;
@@ -325,10 +328,7 @@
     font-size: 25px;
     line-height: 1;
     color: #ffffff;
-    text-align: right;
     white-space: nowrap;
-
-    transform: translateX(-100%);
 }
 /* =========================================
    PROFILE 画面2 ツールチップ文字サイズ（PC版）
