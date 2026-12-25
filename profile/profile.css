@@ -619,8 +619,8 @@ body::before {
 /* ② PR */
 
 .profile-tooltip02 {
-    left: 374px;
-    top: 382px;
+    left: 850px;
+    top: 193px;
     width: 412px;
     height: 120px;
 }
@@ -629,8 +629,8 @@ body::before {
 /* ③ PS */
 
 .profile-tooltip03 {
-    left: 850px;
-    top: 193px;
+    left: 374px;
+    top: 382px;
     width: 412px;
     height: 120px;
 }
