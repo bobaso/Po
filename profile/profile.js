@@ -124,7 +124,7 @@ if (currentPage === 1) {
     /* 各バーの目標値 */
 
     const targetPercents = [
-    75,
+    80,
     45,
     30,
     40
