@@ -269,91 +269,49 @@
 
 /* =========================================
    PROFILE 画面2 パラメータバー（PC版）
-   1920 × 1000 基準
 ========================================= */
 
 .profile-page02-parameter {
     position: absolute;
-
     left: 622px;
     top: 409px;
-
     width: 200px;
     aspect-ratio: 1375.57 / 200;
-
     z-index: 5;
 }
 
-/* =========================================
-   水色ゲージ部分
-   幅をJavaScriptで制御
-========================================= */
+/* 水色ベース：常に全幅表示 */
 
-.profile-page02-parameter-fill {
+.profile-page02-parameter-base {
     position: absolute;
-
     left: 0;
     top: 0;
-
-    width: 0;
-    height: 100%;
-
-    overflow: hidden;
+    display: block;
+    width: 200px;
+    height: auto;
+    max-width: none;
     z-index: 1;
 }
 
-/* 水色ゲージSVG */
+/* ストライプ：アニメーション範囲 */
 
-.profile-page02-parameter-fill-image {
-    display: block;
-
-    width: 200px;
-    height: auto;
-
-    max-width: none;
-}
-
-/* =========================================
-   ストライプ部分
-   常に全幅表示
-========================================= */
-
-.profile-page02-parameter-top {
+.profile-page02-parameter-fill {
     position: absolute;
-
     left: 0;
     top: 0;
+    width: 0;
+    height: 100%;
+    overflow: hidden;
+    z-index: 2;
+}
 
+/* ストライプSVG */
+
+.profile-page02-parameter-top {
     display: block;
-
     width: 200px;
     height: auto;
-
     max-width: none;
-
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* 2本目 */
-
-.profile-page02-parameter.parameter02 {
-    left: 622px;
-    top: 672px;
-}
-
-/* 3本目 */
-
-.profile-page02-parameter.parameter03 {
-    left: 1380px;
-    top: 409px;
-}
-
-/* 4本目 */
-
-.profile-page02-parameter.parameter04 {
-    left: 1380px;
-    top: 672px;
 }
 
 /* 数値 */
