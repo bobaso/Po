@@ -313,7 +313,7 @@
 
 .profile-page02-parameter-number {
     position: absolute;
-    right: 0;
+    left: 1375px;
     top: 205px;
     z-index: 10;
 
@@ -327,6 +327,8 @@
     color: #ffffff;
     text-align: right;
     white-space: nowrap;
+
+    transform: translateX(-100%);
 }
 /* =========================================
    PROFILE 画面2 ツールチップ文字サイズ（PC版）
