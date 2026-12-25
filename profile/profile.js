@@ -130,7 +130,7 @@ if (currentPage === 1) {
     ];
 
     const svgWidth = 1375.57;
-    const animationDuration = 1200;
+    const animationDuration = 1000;
 
     console.log("ゲージSVG取得数:", parameterObjects.length);
     console.log("数値取得数:", parameterNumbers.length);
