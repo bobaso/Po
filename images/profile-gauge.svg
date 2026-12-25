@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1375.57 200">
   <!-- Generator: Adobe Illustrator 30.8.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 1)  -->
-  <defs>
+    <defs>
     <style>
       .st0 {
         fill: #3cc8d7;
@@ -11,11 +11,27 @@
         fill: #008296;
       }
     </style>
+
+    <!-- ストライプ表示範囲 -->
+    <clipPath id="stripe-clip">
+      <rect
+        id="stripe-clip-rect"
+        x="0"
+        y="0"
+        width="0"
+        height="200"
+      />
+    </clipPath>
+
   </defs>
   <g id="_レイヤー_1" data-name="レイヤー_1">
     <rect class="st0" width="1375.57" height="200"/>
   </g>
-  <g id="_レイヤー_2" data-name="レイヤー_2">
+   <g
+    id="_レイヤー_2"
+    data-name="レイヤー_2"
+    clip-path="url(#stripe-clip)"
+  >
     <g>
       <g>
         <polygon class="st0" points="506.59 7.81 470.99 7.81 351.46 192.19 387.06 192.19 506.59 7.81"/>
