@@ -271,6 +271,7 @@
    PROFILE 画面2 パラメータバー（PC版）
 ========================================= */
 
+/* パラメータバー共通 */
 .profile-page02-parameter {
     position: absolute;
     left: 622px;
@@ -280,9 +281,26 @@
     z-index: 5;
 }
 
-/* 水色ベース：常に全幅表示 */
+/* ② 左下 */
+.profile-page02-parameter.parameter02 {
+    left: 622px;
+    top: 672px;
+}
 
-.profile-page02-parameter-base {
+/* ③ 右上 */
+.profile-page02-parameter.parameter03 {
+    left: 1380px;
+    top: 409px;
+}
+
+/* ④ 右下 */
+.profile-page02-parameter.parameter04 {
+    left: 1380px;
+    top: 672px;
+}
+
+/* SVG */
+.profile-page02-parameter-svg {
     position: absolute;
     left: 0;
     top: 0;
@@ -293,27 +311,18 @@
     z-index: 1;
 }
 
-/* ストライプ：アニメーション範囲 */
-
-.profile-page02-parameter-fill {
+/* 数値 */
+.profile-page02-parameter-number {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 0;
-    height: 100%;
-    overflow: hidden;
-    z-index: 2;
+    right: 0;
+    top: 34px;
+    font-family: "DotGothic16", sans-serif;
+    font-size: 25px;
+    line-height: 1;
+    color: #ffffff;
+    text-align: right;
+    white-space: nowrap;
 }
-
-/* ストライプSVG */
-
-.profile-page02-parameter-top {
-    display: block;
-    width: 200px;
-    height: auto;
-    max-width: none;
-}
-
 /* 数値 */
 
 .profile-page02-parameter-number {
