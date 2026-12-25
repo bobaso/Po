@@ -41,12 +41,12 @@ function resizeProfilePages() {
 
         const moveY = (index - currentPage) * window.innerHeight;
 
-        if (isPC) {
-            page.style.transform =
-                `translate(-50%, -50%) translateY(${moveY}px) scale(${scale})`;
-        } else {
+       if (isPC) {
     page.style.transform =
-        `translateY(${moveY}px) scale(${scale})`;
+        `translate(-50%, -50%) translateY(${moveY}px) scale(${scale})`;
+} else {
+    page.style.transform =
+        `translateX(-50%) translateY(${moveY}px) scale(${scale})`;
 }
         }
 
