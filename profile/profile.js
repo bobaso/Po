@@ -240,7 +240,12 @@ if (currentPage === 1) {
         parameterNumbers.forEach((number) => {
             number.textContent = "0%";
         });
-
+parameterNumbers.forEach((number) => {
+    number.style.display = "block";
+    number.style.visibility = "visible";
+    number.style.opacity = "1";
+});
+       
         const startTime = performance.now();
 
         function animateParameters(currentTime) {
