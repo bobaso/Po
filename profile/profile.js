@@ -129,8 +129,39 @@ if (currentPage === 1) {
         40
     ];
 
-    const animationDuration = 1500;
+    const animationDuration = 1000;
+/* =========================================
+   数字の配置をSVGの表示サイズに合わせる
+========================================= */
 
+parameterObjects.forEach((object, index) => {
+
+    const number = parameterNumbers[index];
+
+    if (!object || !number) return;
+
+    function updateNumberPosition() {
+
+        const svgRect = object.getBoundingClientRect();
+        const parentRect = object.parentElement.getBoundingClientRect();
+
+        const scale = object.parentElement.offsetWidth > 0
+            ? parentRect.width / object.parentElement.offsetWidth
+            : 1;
+
+        number.style.width = `${svgRect.width / scale}px`;
+        number.style.left = `${(svgRect.left - parentRect.left) / scale}px`;
+        number.style.top = `${(svgRect.bottom - parentRect.top) / scale + 5}px`;
+    }
+
+    updateNumberPosition();
+
+    if (!object.dataset.numberPositionReady) {
+        object.addEventListener("load", updateNumberPosition);
+        object.dataset.numberPositionReady = "true";
+    }
+
+});
     if (parameterAnimationFrame !== null) {
         cancelAnimationFrame(parameterAnimationFrame);
         parameterAnimationFrame = null;
