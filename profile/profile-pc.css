@@ -142,8 +142,6 @@
    
     padding: 10px;
     box-sizing: border-box;
-   
-    box-sizing: border-box;
     z-index: 50;
 
     background: transparent;
@@ -280,27 +278,13 @@
     left: 622px;
     top: 409px;
 
-    width: 485px;
-    height: 102px;
+    width: 200px;
+    aspect-ratio: 1375.57 / 200;
 
     z-index: 5;
 }
 
-/* 下バー */
-
-.profile-page02-parameter-base {
-    position: absolute;
-
-    left: 0;
-    top: 0;
-
-    display: block;
-
-    width: 100%;
-    height: 100%;
-}
-
-/* 上バーの表示範囲 */
+/* SVGの表示範囲 */
 
 .profile-page02-parameter-fill {
     position: absolute;
@@ -312,49 +296,56 @@
     height: 100%;
 
     overflow: hidden;
-
-    transition: width 1.5s ease;
 }
 
-/* 上バー本体 */
+/* SVG本体 */
 
 .profile-page02-parameter-top {
-    position: absolute;
-
-    left: 0;
-    top: 0;
-
     display: block;
 
-    width: 485px;
-    height: 102px;
+    width: 200px;
+    height: auto;
+
+    max-width: none;
 }
 
-/* =========================================
-   パラメータバー02
-========================================= */
+/* 2本目 */
 
 .profile-page02-parameter.parameter02 {
     left: 622px;
     top: 672px;
 }
 
-/* =========================================
-   パラメータバー03
-========================================= */
+/* 3本目 */
 
 .profile-page02-parameter.parameter03 {
     left: 1380px;
     top: 409px;
 }
 
-/* =========================================
-   パラメータバー04
-========================================= */
+/* 4本目 */
 
 .profile-page02-parameter.parameter04 {
     left: 1380px;
     top: 672px;
+}
+
+/* 数値 */
+
+.profile-page02-parameter-number {
+    position: absolute;
+
+    right: 0;
+    top: 34px;
+
+    font-family: "DotGothic16", sans-serif;
+    font-size: 25px;
+    line-height: 1;
+
+    color: #ffffff;
+    text-align: right;
+
+    white-space: nowrap;
 }
 /* =========================================
    PROFILE 画面2 ツールチップ文字サイズ（PC版）
@@ -445,22 +436,3 @@
     height: 22px;
 }
 
-/* =========================================
-   PROFILE 画面2 プログレスバー数値（PC版）
-========================================= */
-
-.profile-page02-parameter-number {
-    position: absolute;
-
-    right: 0;
-    top: 107px;
-
-    font-family: "DotGothic16", sans-serif;
-    font-size: 25px;
-    line-height: 1;
-
-    color: #ffffff;
-    text-align: right;
-
-    white-space: nowrap;
-}
