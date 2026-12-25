@@ -18,9 +18,6 @@
 
 /* PROFILEページの基本サイズ（スマホ・共通） */
 .profile-page {
-    position: relative;
-    left: 50%;
-
     width: 1440px;
     height: 675px;
 }
