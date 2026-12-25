@@ -116,14 +116,15 @@ if (currentPage === 1) {
         document.querySelectorAll(
             ".profile-page02-parameter-fill"
         );
-console.log("ゲージ取得数:", parameterFills.length);
-console.log("数値取得数:", parameterNumbers.length);
    
     const parameterNumbers =
         document.querySelectorAll(
             ".profile-page02-parameter-number"
         );
 
+console.log("ゲージ取得数:", parameterFills.length);
+console.log("数値取得数:", parameterNumbers.length);
+   
     /* 各バーの目標値 */
 
     const targetPercents = [
