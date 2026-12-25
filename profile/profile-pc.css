@@ -274,8 +274,11 @@
 /* パラメータバー共通 */
 .profile-page02-parameter {
     position: absolute;
-    width: 1375px;
-    height: 200px;
+    left: 622px;
+    top: 409px;
+    width: 200px;
+    aspect-ratio: 1375.57 / 200;
+    z-index: 5;
 }
 
 /* ② 左下 */
@@ -310,12 +313,10 @@
 
 .profile-page02-parameter-number {
     position: absolute;
-    left: 0;
-    top: 205px;
-    width: 1375px;
-    text-align: right;
-    z-index: 10;
+    right: 0;
+    top: 34px;
 
+    z-index: 10;
     display: block;
     visibility: visible;
     opacity: 1;
@@ -324,6 +325,7 @@
     font-size: 25px;
     line-height: 1;
     color: #ffffff;
+    text-align: right;
     white-space: nowrap;
 }
 /* =========================================
