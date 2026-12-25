@@ -305,8 +305,8 @@
     left: 0;
     top: 0;
     display: block;
-    width: 200px;
-    height: auto;
+    width: 1375px;
+    height: 200px;
     max-width: none;
     z-index: 1;
 }
