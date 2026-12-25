@@ -284,7 +284,10 @@
     z-index: 5;
 }
 
-/* SVGの表示範囲 */
+/* =========================================
+   水色ゲージ部分
+   幅をJavaScriptで制御
+========================================= */
 
 .profile-page02-parameter-fill {
     position: absolute;
@@ -296,17 +299,40 @@
     height: 100%;
 
     overflow: hidden;
+    z-index: 1;
 }
 
-/* SVG本体 */
+/* 水色ゲージSVG */
 
-.profile-page02-parameter-top {
+.profile-page02-parameter-fill-image {
     display: block;
 
     width: 200px;
     height: auto;
 
     max-width: none;
+}
+
+/* =========================================
+   ストライプ部分
+   常に全幅表示
+========================================= */
+
+.profile-page02-parameter-top {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    display: block;
+
+    width: 200px;
+    height: auto;
+
+    max-width: none;
+
+    z-index: 2;
+    pointer-events: none;
 }
 
 /* 2本目 */
