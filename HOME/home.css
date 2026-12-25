@@ -744,14 +744,15 @@ background-image:
 /* =========================================
    images-text01.svg
 ========================================= */
+
 .main-visual-text01 {
     position: absolute;
 
-    left: 15.2083%;
-    top: 9.8%;
+    left: 8.8889%;
+    top: 9.4815%;
 
-    width: 11.25%;
-    height: auto;
+    width: 7.2222%;
+    height: 3.1111%;
 
     display: block;
 
