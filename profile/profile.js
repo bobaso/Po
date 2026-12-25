@@ -45,8 +45,9 @@ function resizeProfilePages() {
             page.style.transform =
                 `translate(-50%, -50%) translateY(${moveY}px) scale(${scale})`;
         } else {
-            page.style.transform =
-                `translateY(${moveY}px) scale(${scale})`;
+    page.style.transform =
+        `translateY(${moveY}px) scale(${scale})`;
+}
         }
 
         page.style.transformOrigin = "center center";
