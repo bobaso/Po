@@ -104,6 +104,7 @@ function changeProfilePage(direction) {
     resizeProfilePages();
 
 
+
 /* =========================================
    PROFILE 画面2
    パラメータバー開始
@@ -124,13 +125,13 @@ if (currentPage === 1) {
     /* 各バーの目標値 */
 
     const targetPercents = [
-    80,
-    45,
-    30,
-    40
-];
+        80,
+        45,
+        30,
+        40
+    ];
 
-    const barWidth = 485;
+    const barWidth = 200;
     const animationDuration = 1500;
 
 
@@ -152,8 +153,6 @@ if (currentPage === 1) {
         if (parameterNumbers[index]) {
             parameterNumbers[index].textContent = "0%";
         }
-
-        fill.offsetWidth;
 
     });
 
@@ -178,7 +177,7 @@ if (currentPage === 1) {
             const targetWidth =
                 barWidth * targetPercent / 100;
 
-            /* バーの幅 */
+            /* バーの表示幅 */
 
             fill.style.width =
                 `${targetWidth * progress}px`;
@@ -230,7 +229,6 @@ if (currentPage === 1) {
         requestAnimationFrame(animateParameters);
 
 }
-
 
     setTimeout(() => {
         isScrolling = false;
