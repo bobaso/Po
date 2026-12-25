@@ -107,25 +107,20 @@ function changeProfilePage(direction) {
 
 /* =========================================
    PROFILE 画面2
-   パラメータバー開始
+   パラメータバーアニメーション
 ========================================= */
 
 if (currentPage === 1) {
 
-    const parameterFills =
+    const parameterObjects =
         document.querySelectorAll(
-            ".profile-page02-parameter-fill"
+            ".profile-page02-parameter-svg"
         );
-   
+
     const parameterNumbers =
         document.querySelectorAll(
             ".profile-page02-parameter-number"
         );
-
-console.log("ゲージ取得数:", parameterFills.length);
-console.log("数値取得数:", parameterNumbers.length);
-   
-    /* 各バーの目標値 */
 
     const targetPercents = [
         80,
@@ -134,9 +129,11 @@ console.log("数値取得数:", parameterNumbers.length);
         40
     ];
 
-    const barWidth = 200;
+    const svgWidth = 1375.57;
     const animationDuration = 1500;
 
+    console.log("ゲージSVG取得数:", parameterObjects.length);
+    console.log("数値取得数:", parameterNumbers.length);
 
     /* 前回のアニメーションを停止 */
 
@@ -145,91 +142,154 @@ console.log("数値取得数:", parameterNumbers.length);
         parameterAnimationFrame = null;
     }
 
+    /* SVGの読み込み完了を待つ */
 
-    /* 全バーを初期状態にリセット */
+    function waitForSvg(object) {
 
-    parameterFills.forEach((fill, index) => {
-
-        fill.style.transition = "none";
-        fill.style.width = "0px";
-
-        if (parameterNumbers[index]) {
-            parameterNumbers[index].textContent = "0%";
+        if (
+            object.contentDocument &&
+            object.contentDocument.documentElement
+        ) {
+            return Promise.resolve(object.contentDocument);
         }
 
-    });
+        return new Promise((resolve) => {
 
+            const timer = setTimeout(() => {
+                resolve(null);
+            }, 5000);
 
-    /* 4本のバーを同時にカウントアップ */
+            object.addEventListener("load", () => {
+                clearTimeout(timer);
+                resolve(object.contentDocument);
+            }, { once: true });
 
-    const startTime = performance.now();
+            object.addEventListener("error", () => {
+                clearTimeout(timer);
+                resolve(null);
+            }, { once: true });
 
-    function animateParameters(currentTime) {
+        });
+    }
 
-        const elapsedTime = currentTime - startTime;
+    async function startParameterAnimation() {
 
-        const progress = Math.min(
-            elapsedTime / animationDuration,
-            1
+        const svgDocuments = await Promise.all(
+            Array.from(parameterObjects).map(waitForSvg)
         );
 
-        parameterFills.forEach((fill, index) => {
+        if (currentPage !== 1) return;
 
-            const targetPercent = targetPercents[index];
+        const clipRects = svgDocuments.map((svgDocument) => {
 
-            const targetWidth =
-                barWidth * targetPercent / 100;
+            if (!svgDocument) return null;
 
-            /* バーの表示幅 */
-
-            fill.style.width =
-                `${targetWidth * progress}px`;
-
-            /* 数値のカウントアップ */
-
-            const currentPercent = Math.floor(
-                targetPercent * progress
+            return svgDocument.querySelector(
+                "#stripe-clip-rect"
             );
 
+        });
+
+        if (
+            clipRects.length !== 4 ||
+            clipRects.some(rect => !rect)
+        ) {
+            console.error(
+                "ゲージSVGまたはstripe-clip-rectを取得できません。",
+                clipRects
+            );
+            return;
+        }
+
+        /* 全バーを初期状態に戻す */
+
+        clipRects.forEach((clipRect, index) => {
+
+            clipRect.setAttribute("width", "0");
+
             if (parameterNumbers[index]) {
-                parameterNumbers[index].textContent =
-                    `${currentPercent}%`;
+                parameterNumbers[index].textContent = "0%";
             }
 
         });
 
+        /* アニメーション開始 */
 
-        /* アニメーション終了判定 */
+        const startTime = performance.now();
 
-        if (progress < 1) {
+        function animateParameters(currentTime) {
 
-            parameterAnimationFrame =
-                requestAnimationFrame(animateParameters);
+            if (currentPage !== 1) {
+                parameterAnimationFrame = null;
+                return;
+            }
 
-        } else {
+            const elapsedTime = currentTime - startTime;
 
-            parameterFills.forEach((fill, index) => {
+            const progress = Math.min(
+                elapsedTime / animationDuration,
+                1
+            );
+
+            clipRects.forEach((clipRect, index) => {
 
                 const targetPercent = targetPercents[index];
 
-                fill.style.width =
-                    `${barWidth * targetPercent / 100}px`;
+                const targetWidth =
+                    svgWidth * targetPercent / 100;
+
+                /* ストライプの表示幅 */
+
+                clipRect.setAttribute(
+                    "width",
+                    targetWidth * progress
+                );
+
+                /* 数値のカウントアップ */
+
+                const currentPercent = Math.floor(
+                    targetPercent * progress
+                );
 
                 if (parameterNumbers[index]) {
                     parameterNumbers[index].textContent =
-                        `${targetPercent}%`;
+                        `${currentPercent}%`;
                 }
 
             });
 
-            parameterAnimationFrame = null;
+            if (progress < 1) {
+
+                parameterAnimationFrame =
+                    requestAnimationFrame(animateParameters);
+
+            } else {
+
+                clipRects.forEach((clipRect, index) => {
+
+                    clipRect.setAttribute(
+                        "width",
+                        svgWidth * targetPercents[index] / 100
+                    );
+
+                    if (parameterNumbers[index]) {
+                        parameterNumbers[index].textContent =
+                            `${targetPercents[index]}%`;
+                    }
+
+                });
+
+                parameterAnimationFrame = null;
+
+            }
 
         }
 
+        parameterAnimationFrame =
+            requestAnimationFrame(animateParameters);
     }
 
-    parameterAnimationFrame =
-        requestAnimationFrame(animateParameters);
+    startParameterAnimation();
 
 }
 
