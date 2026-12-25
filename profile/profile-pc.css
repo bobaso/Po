@@ -311,33 +311,21 @@
     z-index: 1;
 }
 
-/* 数値 */
 .profile-page02-parameter-number {
     position: absolute;
     right: 0;
     top: 34px;
+    z-index: 10;
+
+    display: block;
+    visibility: visible;
+    opacity: 1;
+
     font-family: "DotGothic16", sans-serif;
     font-size: 25px;
     line-height: 1;
     color: #ffffff;
     text-align: right;
-    white-space: nowrap;
-}
-/* 数値 */
-
-.profile-page02-parameter-number {
-    position: absolute;
-
-    right: 0;
-    top: 34px;
-
-    font-family: "DotGothic16", sans-serif;
-    font-size: 25px;
-    line-height: 1;
-
-    color: #ffffff;
-    text-align: right;
-
     white-space: nowrap;
 }
 /* =========================================
